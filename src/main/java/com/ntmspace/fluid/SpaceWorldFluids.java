@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * HBM declares its own ({@code com.hbm.blocks.fluid.ModWorldFluids}). All three are a {@code GenericFluid} (only the
  * density, viscosity and temperature setters) carried by a {@code GenericFluidBlock}: a {@code BlockFluidClassic}
  * with Forge's defaults (8 quanta, tick rate viscosity / 200, render pass 1, no light) of {@code Material.water}
- * (water physics, so the {@code minecraft:water} fluid tag).
+ * (water physics).
  *
  * <p>The fluids take 1.7's Forge fluid names in this namespace ({@code ntmspace:mercury_fluid}, flowing
  * {@code ntmspace:flowing_mercury_fluid}), which no network fluid ({@code ntmspace:<FluidType key>},

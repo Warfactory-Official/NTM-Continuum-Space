@@ -2,6 +2,7 @@ package com.ntmspace.block.fluid;
 
 import com.hbm.blocks.multiblock.MultiblockSurface;
 import dev.golem.core.Ids;
+import dev.golem.core.fluid.WorldFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -116,7 +116,7 @@ public final class SchrabidicReactions {
         double z = pos.getZ() + random.nextFloat();
         BlockState eroded = erosion(state);
 
-        if (block != SCHRABIDIC && carrier.getFluidState().is(FluidTags.WATER)) {
+        if (block != SCHRABIDIC && WorldFluids.isWater(carrier.getFluidState())) {
             level.setBlockAndUpdate(pos, SLAKED.defaultBlockState());
         } else if ((state.is(BlockTags.LOGS) || state.is(BlockTags.BAMBOO_BLOCKS)) && random.nextInt(4) == 0) {
             change(level, pos, WASTE_LOG.defaultBlockState());
