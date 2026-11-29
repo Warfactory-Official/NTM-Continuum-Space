@@ -198,5 +198,11 @@ public class ContainerOrbitalStationLauncher extends CompatContainerMenu {
             if (!isActive()) return false;
             return stack.getItem() instanceof ItemVOTVdrive;
         }
+
+        // port: hbm-space's SlotDrive can be taken; vanilla's double-click collect would take the ghost copy
+        @Override
+        public boolean mayPickup(Player player) {
+            return false;
+        }
     }
 }

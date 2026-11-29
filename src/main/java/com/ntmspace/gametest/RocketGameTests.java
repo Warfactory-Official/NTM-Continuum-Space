@@ -19,6 +19,8 @@ import com.mojang.serialization.JsonOps;
 import com.ntmspace.entity.rocket.EntityRideableRocket;
 import com.ntmspace.entity.rocket.EntityRideableRocket.RocketState;
 import com.ntmspace.fluid.SpaceFluids;
+import com.ntmspace.inventory.rocket.ContainerMachineRocketAssembly;
+import com.ntmspace.inventory.station.ContainerOrbitalStationLauncher;
 import com.ntmspace.orbit.NavDrives;
 import com.ntmspace.orbit.Orbit;
 import com.ntmspace.orbit.OrbitalStation;
@@ -38,6 +40,7 @@ import com.ntmspace.rocket.RocketTarget;
 import com.ntmspace.tileentity.rocket.TileEntityLaunchPadRocket;
 import com.ntmspace.tileentity.rocket.TileEntityMachineRocketAssembly;
 import com.ntmspace.tileentity.station.TileEntityOrbitalStation;
+import com.ntmspace.tileentity.station.TileEntityOrbitalStationLauncher;
 import com.ntmspace.world.SolarSystem;
 import dev.golem.core.gametest.GameTestHelpers;
 import dev.golem.core.gametest.GameTests;
@@ -52,6 +55,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 
@@ -128,6 +133,10 @@ public final class RocketGameTests {
     /** A boarded rocket waits for its pilot's jump, then launches (1.7 {@code rider.isJumping}). */
     public static final GameTests.Function BOARDING = TESTS.function("rocket_waits_for_jump", 60,
             () -> RocketGameTests::boarding);
+
+    /** The VAB's and station launcher's drive slots hold ghost copies: no slot click, collect-all included, takes one. */
+    public static final GameTests.Function DRIVE_GHOSTS = TESTS.function("rocket_drive_slots_never_taken", 20,
+            () -> RocketGameTests::driveGhosts);
 
     private RocketGameTests() {}
 
@@ -299,6 +308,23 @@ public final class RocketGameTests {
     }
 
     // ---------------------------------------------------------------------------------------- machines
+
+    private static void driveGhosts(GameTestHelper helper) {
+        Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
+        List<AbstractContainerMenu> menus = List.of(
+                new ContainerMachineRocketAssembly(1, player.getInventory(), (TileEntityMachineRocketAssembly) null),
+                new ContainerOrbitalStationLauncher(2, player.getInventory(), (TileEntityOrbitalStationLauncher) null));
+        int[] firstDrive = {TileEntityMachineRocketAssembly.SLOT_DRIVES, TileEntityOrbitalStationLauncher.SLOT_DRIVES};
+        int[] end = {TileEntityMachineRocketAssembly.SLOT_COUNT, TileEntityOrbitalStationLauncher.SLOT_COUNT};
+        for (int m = 0; m < menus.size(); m++) {
+            for (int i = firstDrive[m]; i < end[m]; i++) {
+                Slot slot = menus.get(m).getSlot(i);
+                slot.set(new ItemStack(RocketItems.HARD_DRIVE.get()));
+                helper.assertTrue(!slot.mayPickup(player), menus.get(m).getClass().getSimpleName() + " drive slot " + i + " can be taken");
+            }
+        }
+        helper.succeed();
+    }
 
     private static void vab(GameTestHelper helper) {
         BlockPos core = helper.absolutePos(GameTests.paddedCentre(8, 3));
