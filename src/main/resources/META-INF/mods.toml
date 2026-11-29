@@ -21,14 +21,14 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "golemcore"
 mandatory = true
-versionRange = "[1.0.7,)"
+versionRange = "[${golemcore_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "hbm"
 mandatory = true
-versionRange = "[1.0.7,)"
+versionRange = "[${hbm_version},)"
 ordering = "AFTER"
 side = "BOTH"
 

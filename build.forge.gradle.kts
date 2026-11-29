@@ -111,6 +111,8 @@ val modProps = mapOf(
     "mod_credits" to prop("mod.credits"),
     "mod_description" to prop("mod.description"),
     "minecraft_range" to prop("deps.minecraft_range"),
+    "golemcore_version" to prop("deps.golemcore"),
+    "hbm_version" to prop("deps.hbm"),
     "forge_loader_range" to prop("deps.forge_loader_range"),
     "java_version" to javaVersion.toString(),
     "pack_format" to prop("pack_format"),

@@ -154,6 +154,8 @@ val modProps = mapOf(
     "mod_credits" to prop("mod.credits"),
     "mod_description" to prop("mod.description").replace("\n", "\\n"),
     "minecraft_range" to prop("deps.minecraft_range"),
+    "golemcore_version" to prop("deps.golemcore"),
+    "hbm_version" to prop("deps.hbm"),
     "fabric_loader" to prop("deps.fabric_loader"),
     "java_version" to javaVersion.toString(),
     "pack_format" to prop("pack_format"),

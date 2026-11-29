@@ -1,7 +1,9 @@
 # Builds every node (chiseledBuild) against Golem Core's and NTM - Continuum's main branches (only those nodes of Golem
 # Core) and publishes the release jars, NTM: Space's plus the matching NTM - Continuum and Golem Core jars it was built
 # against, as a GitHub pre-release.
-# Runs on pushes to main that change a build input (see paths below) and on demand.
+# Runs on pushes to main that change a build input (see paths below) and on demand. The jars require the Golem Core and
+# NTM - Continuum versions they are built against (deps.golemcore, deps.hbm), and a build of main commits those
+# requirements to main.
 #
 # Repository secrets: HBM_TOKEN, a fine-grained token with read access to Warfactory-Official/NTM-Continuum while
 # that repository is private (and GOLEM_CORE_TOKEN if Golem Core is private again).
@@ -71,6 +73,19 @@ jobs:
           ref: ${{ inputs.hbm_ref || 'main' }}
           path: NTM-Continuum
           token: ${{ secrets.HBM_TOKEN || github.token }}
+
+      # The jars require the upstream versions they are built against (shipped in the same pre-release), so a version
+      # bump upstream raises the requirement here. On main the change is committed after the build.
+      - name: Requirements
+        id: req
+        run: |
+          prop() { grep -E "^$2=" "$1/gradle.properties" | cut -d= -f2- | tr -d '[:space:]'; }
+          requires="deps.golemcore=$(prop Golem-Core mod.version) deps.hbm=$(prop NTM-Continuum mod.version)"
+          for req in $requires; do
+            sed -i -E "s/^${req%%=*}=.*/$req/" new-hbm-space/gradle.properties
+          done
+          echo "requires=$requires" >> "$GITHUB_OUTPUT"
+          echo "Requires $requires"
 
       # Each node compiles on its own toolchain (1.20.1 -> 17, 1.21.1 -> 21, 26.1 -> 25). The last
       # one listed becomes JAVA_HOME, which runs Gradle itself.
@@ -184,3 +199,26 @@ jobs:
                 echo "Deleting pre-release $tag"
                 gh release delete "$tag" --repo "$REPO" --cleanup-tag --yes
               done
+
+      # Write the requirements this build used into main, when it was built against the upstream main branches.
+      # Pushes made with the workflow token start no workflow, so this does not build again.
+      - name: Commit requirements to main
+        if: github.ref == 'refs/heads/main' && (inputs.golem_ref || 'main') == 'main' && (inputs.hbm_ref || 'main') == 'main'
+        working-directory: new-hbm-space
+        env:
+          REQUIRES: ${{ steps.req.outputs.requires }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898182+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin +refs/heads/main:refs/remotes/origin/main
+            git checkout -f -B main origin/main
+            for req in $REQUIRES; do
+              sed -i -E "s/^${req%%=*}=.*/$req/" gradle.properties
+            done
+            if git diff --quiet; then echo "main already requires $REQUIRES"; exit 0; fi
+            git diff
+            git commit -q -am "Require $REQUIRES"
+            if git push origin main; then exit 0; fi
+          done
+          echo "::warning::Could not push the requirements to main"
