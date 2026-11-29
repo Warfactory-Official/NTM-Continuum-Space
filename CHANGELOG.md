@@ -3,7 +3,10 @@
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
-## Unreleased
+## 1.0.4
+
+Requires Golem Core 1.0.7 and NTM - Continuum 1.0.7. Use GemRender 0.1.22; older versions are refused. Fabric needs
+Fabric Loader 0.20.1, and on 1.20.1 Fabric the client needs Indium (with Sodium).
 
 Follows hbm-space X5853 (was X5778).
 
@@ -11,6 +14,8 @@ Follows hbm-space X5853 (was X5778).
 - The Ancient Root on Laythe, with its planks, liquefaction and ashpit uses.
 - The Space Laboratory satellite (28 t, too heavy to launch by hand).
 - Ammonia terraforms Duna sands.
+- Gas released from tanks, drains and machines joins a body's atmosphere, as in hbm-space.
+- Bread sent through a teleporter turns into slime, as in hbm-space.
 
 ### Changed
 - Every Space machine connects at hbm-space X5853's ports, cell for cell.
@@ -19,6 +24,9 @@ Follows hbm-space X5853 (was X5778).
 - The complex capacitor is decorative, as in NTM - Continuum; placed ones lose their charge.
 - The electrolyser has no extra side ports and the fluid barrel no longer ruptures or makes an antimatter blast.
 - The relay satellite assembly recipe makes the radar relay, as hbm-space does.
+- Schrabidic acid, mercury, alkyl bromide and CCl are no longer in `#minecraft:water`, which other mods read as real
+  water; they still behave as water in the world (NTM - Continuum issue 237, through Golem Core 1.0.7).
+- DE: Space world import follows DE: Space 0.1.0-beta.5 (with NTM - Continuum 1.0.7's DE beta.15 import).
 
 ### Removed
 - The HTR-F4 thruster; placed ones disappear.
@@ -26,6 +34,7 @@ Follows hbm-space X5853 (was X5778).
 ### Fixed
 - On 1.20.1 Forge the orbital station port recipe showed "0x air" for its glass (issue 10; the fix is in NTM - Continuum,
   which now fills `c:glass_blocks/colorless`).
+- Double-clicking items in the rocket assembly and station launcher could duplicate a drive from their drive slots.
 
 ## 1.0.3
 
