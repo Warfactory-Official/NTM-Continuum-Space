@@ -16,6 +16,7 @@ Follows hbm-space X5853 (was X5778).
 - Ammonia terraforms Duna sands.
 - Gas released from tanks, drains and machines joins a body's atmosphere, as in hbm-space.
 - Bread sent through a teleporter turns into slime, as in hbm-space.
+- A mod logo in the mod list.
 
 ### Changed
 - Every Space machine connects at hbm-space X5853's ports, cell for cell.
