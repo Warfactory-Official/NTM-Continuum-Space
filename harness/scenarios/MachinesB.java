@@ -11,8 +11,8 @@ import dev.golem.harness.api.Scenario;
  *   <li>both screens open from a cell (30-hydrobay-gui, 32-vacuum-gui) and both machines are photographed (31-hydrobay
  *       lit with its wheat, 33-vacuum with the recipe output on its plate);</li>
  *   <li>greenhouse: 2,000 HE, 1,000 mB CO2 and three wheat seeds through the block entity: the three plant positions get
- *       wheat, the seeds are used up, both lamp cells are {@code lit=true} and light the plant below them, 25 HE are
- *       drained per tick; CO2 + O2 stay 1,000 mB (15 mB per stage moved). Then 100 HE: the lamps go out;</li>
+ *       wheat, the seeds are used up, both lamp cells become {@code ntmspace:hydrobay_lamp} (1.7 {@code dummy_beam})
+ *       and light the plant below them, 25 HE are drained per tick; CO2 + O2 stay 1,000 mB (15 mB per stage moved). Then 100 HE: they turn back into greenhouse cells;</li>
  *   <li>solderer: 8 chips, 2 PCBs and 4 capacitors on Kerbin (Earth air): the look-overlay state "cannot operate" holds
  *       and no progress is made ({@code progress:0}), the inputs stay (1.7: needs a near vacuum).</li>
  * </ul>
@@ -69,7 +69,7 @@ public final class MachinesB implements Scenario {
         for (int[] p : plants) Expect.block(c, p[0], p[1], p[2], "minecraft:wheat");
         for (int[] p : lamps) {
             JsonObject lamp = c.block(p[0], p[1], p[2]);
-            Expect.that(lamp.get("state").getAsString().contains("lit=true"), "lamp cell lit while powered: " + lamp);
+            Expect.that(lamp.get("block").getAsString().equals("ntmspace:hydrobay_lamp"), "lamp cell lit while powered: " + lamp);
         }
         JsonObject under = c.block(plants[0][0], plants[0][1], plants[0][2]);
         Expect.that(under.get("light").getAsInt() >= 14, "the lamp lights the plant under it (1.7 dummy_beam, light 15): " + under);
@@ -87,7 +87,7 @@ public final class MachinesB implements Scenario {
         c.waitTicks(5);
         for (int[] p : lamps) {
             JsonObject lamp = c.block(p[0], p[1], p[2]);
-            Expect.that(lamp.get("state").getAsString().contains("lit=false"), "lamp cell dark without power: " + lamp);
+            Expect.that(lamp.get("block").getAsString().equals("ntmspace:hydrobay"), "lamp cell dark without power: " + lamp);
         }
 
         // ---------------------------------------------------------------- vacuum solderer

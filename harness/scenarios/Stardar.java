@@ -22,9 +22,10 @@ import dev.golem.harness.api.Scenario;
  *   <li>an empty hard drive is put in the drive slot through real slot clicks, and "Program current body into drive"
  *       (button at 149, 143) turns it into a processed Kerbin drive whose approximate destination is the StarDar's
  *       position (1.7 {@code processDrive}); the GUI switches to the landing view and the height map arrives
- *       (01-stardar-landing);</li>
- *   <li>a click on a flat spot of the platform in the landing view moves the drive's landing coordinates to 1.7's
- *       {@code ax + px - 128}, {@code az + pz - 128} (02-stardar-landing-marker before the click);</li>
+ *       ({@code ntmspace_stardar} {@code heightmap}; 01-stardar-landing);</li>
+ *   <li>a click on a flat spot of the platform in the landing view moves the drive's landing coordinates to the
+ *       clicked map column, {@code (ax >> 4 << 4) + px - 128} (1.7 used {@code ax + px - 128}, off by {@code ax & 15})
+ *       (02-stardar-landing-marker before the click);</li>
  *   <li>a reactor sensor sneak-used on a StarDar leg and then on the console links the console; using the console then
  *       opens the StarDar's GUI from there (03-console-gui), and the dish turns (04-stardar-dish).</li>
  * </ul>
@@ -93,7 +94,7 @@ public final class Stardar implements Scenario {
 
         // the landing view: wait for the 16 x 16 chunk height map
         for (int i = 0; i < 90 && !heightmapShown(c); i++) c.waitTicks(10);
-        Expect.that(heightmapShown(c), "the StarDar logged its finished height map");
+        Expect.that(heightmapShown(c), "the StarDar's landing view received its height map");
         c.waitTicks(10);
         c.screenshot("01-stardar-landing");
 
@@ -108,10 +109,9 @@ public final class Stardar implements Scenario {
         c.click(mx, my);
         c.waitTicks(10);
         nbt = nbt(c, core);
-        // 1.7 quirk, kept: relative to ax - 128, not to the map's corner
-        int ex = core[0] + hx - 128, ez = core[2] + hz - 128;
+        int ex = (core[0] >> 4 << 4) + hx - 128, ez = (core[2] >> 4 << 4) + hz - 128;
         Expect.that(has(nbt, "x", ex) && has(nbt, "z", ez),
-                "landing coordinates " + ex + ", " + ez + " (1.7 updateDriveCoords); nbt " + nbt);
+                "landing coordinates " + ex + ", " + ez + " (the clicked map column); nbt " + nbt);
         close(c);
 
         // ---------------------------------------------------------------- remote console and the reactor sensor
@@ -258,9 +258,9 @@ public final class Stardar implements Scenario {
         c.waitTicks(3);
     }
 
-    /** The server logs once per finished scan: "StarDar height map ready: 256 chunks of ... after N ticks". */
+    /** The open StarDar screen holds its height map (query {@code ntmspace_stardar}). */
     private static boolean heightmapShown(Client c) {
-        return !c.logSinceMark("StarDar height map ready").isEmpty();
+        return c.query("ntmspace_stardar", new JsonObject()).get("heightmap").getAsBoolean();
     }
 
     /** {@code key:value} as a whole SNBT field ({@code x:20} must not match {@code ax:20}). */

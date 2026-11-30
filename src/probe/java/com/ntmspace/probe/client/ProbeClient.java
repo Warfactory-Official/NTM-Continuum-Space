@@ -10,6 +10,7 @@ import com.ntmspace.probe.ProbeNet;
 import com.ntmspace.probe.ProbeRecords;
 import com.ntmspace.probe.ProbeWorld;
 import dev.golem.core.hook.Hook;
+import dev.golem.core.world.Skies;
 import java.util.List;
 import java.util.ServiceLoader;
 import java.util.UUID;
@@ -155,7 +156,7 @@ public final class ProbeClient {
         }
 
         JsonObject order = new JsonObject();
-        order.addProperty("skies", after(dev.golem.core.world.Skies.MODIFIERS));
+        order.addProperty("skies", after(Skies.MODIFIERS));
         order.addProperty("skyboxes", after(dev.golem.core.render.Skyboxes.SKYBOXES));
         order.addProperty("lightmaps", after(dev.golem.core.client.Lightmaps.MODIFIERS));
         order.addProperty("fogs", after(dev.golem.core.client.Fogs.MODIFIERS));
@@ -193,11 +194,13 @@ public final class ProbeClient {
 
         // sky colour: NTM: Space's celestial phase first, then the probe halves what it received
         Vec3 white = new Vec3(1, 1, 1);
-        Vec3 skyOff = dev.golem.core.world.Skies.skyColor(level, white);
+        // NTM: Space colours through the positional variant, which falls back to the probe's two-argument one
+        Vec3 eye = mc.player.getEyePosition(1.0F);
+        Vec3 skyOff = Skies.skyColor(level, white, eye, 1.0F);
         ProbeMarks.level("skies", level.dimension(), 0.5D);
         Vec3 skyOn;
         try {
-            skyOn = dev.golem.core.world.Skies.skyColor(level, white);
+            skyOn = Skies.skyColor(level, white, eye, 1.0F);
         } finally {
             ProbeMarks.clear("skies");
         }

@@ -2,12 +2,14 @@ package com.ntmspace.client;
 
 import com.mojang.math.Axis;
 import com.ntmspace.NtmSpace;
+import com.ntmspace.client.gui.machine.GUIMachineStardar;
 import com.ntmspace.trait.CBT_Impact;
 import com.ntmspace.trait.CBT_Lights;
 import com.ntmspace.trait.CelestialTraits;
 import com.ntmspace.world.NukeShocks;
 import com.ntmspace.world.SolarSystem;
 import com.ntmspace.world.StardarMath;
+import dev.golem.core.harness.HarnessQueryRegistry;
 import dev.golem.core.render.GuiCanvas;
 import dev.golem.core.render.Sky;
 import java.util.List;
@@ -51,9 +53,13 @@ public final class StardarLayers {
 
     private static final AtomicLong GLOWS = new AtomicLong();
 
-    /** Client start-up: the harness query {@code ntmspace_stardar} ({@link #draws}). */
+    /** Client start-up: the harness query {@code ntmspace_stardar} ({@link #draws}, and whether the open map arrived). */
     public static void init() {
-        dev.golem.core.harness.HarnessQueryRegistry.register("ntmspace_stardar", (mc, params) -> draws());
+        HarnessQueryRegistry.register("ntmspace_stardar", (mc, params) -> {
+            var json = draws();
+            json.addProperty("heightmap", mc.screen instanceof GUIMachineStardar gui && gui.hasHeightmap());
+            return json;
+        });
     }
 
     private static final AtomicLong LAVA = new AtomicLong();

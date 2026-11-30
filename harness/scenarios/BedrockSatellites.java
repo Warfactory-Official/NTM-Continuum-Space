@@ -12,13 +12,14 @@ import java.util.List;
  * <ul>
  *   <li>Duna: the ore density scanner's HUD lists Duna's six types (Actinide among them, which Kerbin has not) with a
  *       tier line (00-duna-scanner-hud); {@code /ntmbedrock sample} collects raw bedrock ore in the column through
- *       HBM's per-level {@code ItemBedrockOreBase.setOreAmount} and logs {@code bedrock_sample ... body.duna} with six
- *       {@code ntmspace:duna_*} amounts; the same on Kerbin gives four {@code ntmspace:kerbin_*} and none of HBM's six;</li>
+ *       HBM's per-level {@code ItemBedrockOreBase.setOreAmount} and logs {@code bedrock_sample ntmspace:duna duna}
+ *       (the sample's ore set) with six {@code ntmspace:duna_*} amounts; the same on Kerbin gives four {@code ntmspace:kerbin_*} and none of HBM's six;</li>
  *   <li>one processing step in the real centrifuge, through its menu: a Duna light-metal BASE ore gives a Duna
  *       light-metal primary fraction and gravel (10-duna-centrifuge-loaded, 11-duna-centrifuge-done);</li>
  *   <li>the Mun: the satellite ID manager copies a chip's frequency (20-mun-linker, the "linker reading"); a mapper
- *       launched on the Mun with {@code /ntmsatellites orbit <frequency>} (hbm-space's override) is listed by
- *       {@code /ntmsatellites list} on the Mun and not on Kerbin.</li>
+ *       launched on the Mun with {@code /ntmsatellites orbit <frequency>} (hbm-space's override) is stored in the Mun's
+ *       level: {@code /ntmsatellites list}, which prints every body's satellites, names it under the Mun on the Mun and
+ *       on Kerbin.</li>
  * </ul>
  */
 public final class BedrockSatellites implements Scenario {
@@ -65,7 +66,7 @@ public final class BedrockSatellites implements Scenario {
         List<String> sample = c.logSinceMark("bedrock_sample");
         Expect.that(!sample.isEmpty(), "/ntmbedrock sample logged a sample");
         String duna = sample.get(sample.size() - 1);
-        Expect.that(duna.contains("ntmspace:duna body.duna") && count(duna, "ntmspace:duna_") == 6,
+        Expect.that(duna.contains("ntmspace:duna duna ") && count(duna, "ntmspace:duna_") == 6,
                 "raw ore on Duna carries Duna's six types: " + duna);
         Expect.inventoryHolds(c, "hbm:bedrock_ore_base", 1);
 
@@ -78,7 +79,7 @@ public final class BedrockSatellites implements Scenario {
         sample = c.logSinceMark("bedrock_sample");
         Expect.that(!sample.isEmpty(), "/ntmbedrock sample logged a sample on Kerbin");
         String kerbin = sample.get(sample.size() - 1);
-        Expect.that(kerbin.contains("body.kerbin") && count(kerbin, "ntmspace:kerbin_") == 4 && !kerbin.contains(" light="),
+        Expect.that(kerbin.contains("minecraft:overworld kerbin ") && count(kerbin, "ntmspace:kerbin_") == 4 && !kerbin.contains(" light="),
                 "raw ore on Kerbin carries Kerbin's four types, none of HBM's six: " + kerbin);
 
         // ---------------------------------------------------------------- Duna: one centrifuge step
@@ -152,9 +153,10 @@ public final class BedrockSatellites implements Scenario {
 
         System.out.println("[BedrockSatellites] " + c.node() + " duna=" + duna + " kerbin=" + kerbin + " mun list=" + munList
                 + " kerbin list=" + kerbinList);
-        Expect.that(!munList.isEmpty() && munList.get(0).contains("SatelliteMapper"),
-                "the mapper launched on the Mun is listed on the Mun: " + munList);
-        Expect.that(kerbinList.isEmpty(), "the Mun's mapper is not listed on Kerbin: " + kerbinList);
+        Expect.that(!munList.isEmpty() && munList.get(0).contains("[ntmspace:mun] " + freq + " - SatelliteMapper"),
+                "the mapper launched on the Mun is listed under the Mun: " + munList);
+        Expect.that(kerbinList.size() == 1 && kerbinList.get(0).contains("[ntmspace:mun] " + freq),
+                "Kerbin lists the Mun's mapper under the Mun, not as its own: " + kerbinList);
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }
 

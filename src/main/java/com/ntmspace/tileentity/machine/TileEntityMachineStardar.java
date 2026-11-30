@@ -16,6 +16,7 @@ import dev.golem.core.Ids;
 import dev.golem.core.data.DataIn;
 import dev.golem.core.data.DataOut;
 import dev.golem.core.data.Tags;
+import dev.golem.core.platform.Platform;
 import dev.golem.core.world.Chunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -117,6 +118,10 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
                 if (body != null) te.scan = new HeightmapScan(body, destination.x >> 4, destination.z >> 4);
             }
             if (te.scan != null && te.scan.tick()) {
+                if (Platform.isDevelopment()) {
+                    NtmSpace.LOG.info("StarDar height map ready: 256 chunks of {} around chunk {}, {} after {} ticks",
+                            Ids.keyId(te.scan.level.dimension()), te.scan.baseX + 8, te.scan.baseZ + 8, te.scan.ticks);
+                }
                 te.heightmap = te.scan.map;
                 te.scan = null;
             }
@@ -228,7 +233,10 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
         }
     }
 
-    /** A map pixel refers to the chunk-aligned column displayed by the scan. */
+    /**
+     * A map pixel refers to the chunk-aligned column displayed by the scan.
+     * port: hbm-space adds the pixel to the unaligned destination, landing up to 15 blocks off the checked pixel.
+     */
     public void updateDriveCoords(int x, int z) {
         var slot = getItem(0);
         if (!(slot.getItem() instanceof ItemVOTVdrive) || heightmap == null) return;

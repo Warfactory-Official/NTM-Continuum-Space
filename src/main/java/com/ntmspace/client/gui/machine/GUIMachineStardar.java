@@ -1033,6 +1033,11 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return true;
     }
 
+    /** Whether the landing view's height map has arrived from the server. */
+    public boolean hasHeightmap() {
+        return star != null && star.heightmap != null;
+    }
+
     private void send(CompoundTag data) {
         if (star == null) return;
         GolemNetwork.sendToServer(ControlEventPayload.CODEC, new ControlEventPayload(star.getBlockPos(), data));

@@ -10,12 +10,12 @@ import java.util.List;
 /**
  * HBM's chemical plant as a datapack table, with NTM: Space on top (M1):
  * <ul>
- *   <li>the client received the table in Golem Core's sync packet: 117 rows (HBM's 90, config-branch rows included,
- *       minus the four air recipes and the three {@code biogas}/{@code rubber} rows NTM: Space removes
- *       ({@code recipe_removals/hbm_chemical_plant.json}, {@code chemical_plant.json}), plus its 33 rows
- *       ({@code data/ntmspace/recipe/chemical_plant}, hbm-space's versions of those among them); minus
- *       {@code chem.cobble}, plus {@code chem.probe_gas} and one conditional row from the probe addon:
- *       90 - 7 + 33 - 1 + 2), with {@code ntmspace:chemical_plant/hcl} and without {@code hbm:chemical_plant/oxygen};</li>
+ *   <li>the client received the table in Golem Core's sync packet: 103 rows. HBM defines 95, 13 of them config
+ *       branches ({@code requires}) that leave at load under the default config; NTM: Space removes six of the rest
+ *       ({@code recipe_removals/chemical_plant.json}) and the probe {@code chem.cobble}. NTM: Space adds 33, 7 of them
+ *       config branches; the probe adds {@code chem.probe_gas} and the one conditional row that holds with NTM: Space:
+ *       95 - 13 - 6 - 1 + 26 + 2.
+ *       It includes {@code ntmspace:chemical_plant/hcl} and not {@code hbm:chemical_plant/oxygen};</li>
  *   <li>the machine's recipe selector lists the addon's row: searching "hydrochloric" finds it, a click picks it and the
  *       machine saves {@code chem.hcl} (10-selector-search, 11-machine-tooltip);</li>
  *   <li>searching "oxygen" finds nothing in the chemical plant (12-oxygen-gone).</li>
@@ -50,7 +50,7 @@ public final class SpaceChemicalPlant implements Scenario {
         List<String> ids = new ArrayList<>();
         for (JsonElement id : table.getAsJsonArray("ids")) ids.add(id.getAsString());
         System.out.println("[chem] " + c.node() + " client received " + ids.size() + " chemical plant rows");
-        Expect.equal(117, ids.size(), "chemical plant rows the client received (90 HBM - 7 removed + 33 NTM: Space - 1 + 2 probe)");
+        Expect.equal(103, ids.size(), "chemical plant rows the client received (95 - 13 - 6 - 1 + 26 + 2)");
         Expect.that(!ids.contains("hbm:chemical_plant/biogas") && ids.contains("ntmspace:chemical_plant/biogas")
                 && !ids.contains("hbm:chemical_plant/rubber") && ids.contains("ntmspace:chemical_plant/rubber"),
                 "NTM: Space's biogas and rubber rows replace HBM's");

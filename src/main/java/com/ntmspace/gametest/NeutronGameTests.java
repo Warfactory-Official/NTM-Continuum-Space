@@ -22,7 +22,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -201,15 +200,6 @@ public final class NeutronGameTests {
 
     // ------------------------------------------------------------------------------------------------ reactor
 
-    private static float dose(LivingEntity e, BlockPos source, float rad) {
-        double x = source.getX(), y = source.getY(), z = source.getZ();
-        Vec3 vec = new Vec3(e.getX() - (x + 0.5), (e.getY() + e.getEyeHeight()) - (y + 0.5), e.getZ() - (z + 0.5));
-        double len = vec.length();
-        float eRads = rad; // the line runs through air: resistance 1
-        eRads /= (float) (len * len);
-        return eRads;
-    }
-
     private static void reactor(GameTestHelper helper) {
         // the reactor dose reaches the pig only through the level's entity lookup: on 26.1 the pig at (6, 1, 2) can lie in
         // the chunk next to the test's own, which need not be entity-ticking, and the reactor then does not see it
@@ -231,12 +221,11 @@ public final class NeutronGameTests {
             reactor.rodLevel = 1.0;
             reactor.targetLevel = 1.0;
             reactor.heat = 10_000;
+            double before = HbmLivingProps.getData(pig).getNeutrons();
             TileEntityReactorResearch.serverTick(level, abs, level.getBlockState(abs), reactor);
-            // 1.7: heat drops by 1 without water before the dose is taken; rad = heat / maxHeat * 50
-            float rad = (float) reactor.heat / (float) reactor.maxHeat * 50F;
-            if (reactor.heat != 9_999) errors.add("reactor heat " + reactor.heat);
-            float expected = dose(pig, abs, rad) * (float) ContaminationUtil.calculateRadiationMod(pig);
-            expect(errors, "pig activation by the running reactor", NeutronActivation.getActivation(pig), expected);
+            // 1.7's research reactor tick only syncs, so nothing is activated
+            if (reactor.heat != 10_000) errors.add("reactor heat " + reactor.heat);
+            if (HbmLivingProps.getData(pig).getNeutrons() != before) errors.add("the retired reactor activated the pig");
 
             // a player's inventory (the mock player is not in the level, so it gets the reactor's per-entity pass directly)
             Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
@@ -246,13 +235,6 @@ public final class NeutronGameTests {
             player.getInventory().setItem(3, stone);
             NeutronActivation.irradiate(level, abs, player, 50F);
             expect(errors, "stone x4 four blocks from the core", NeutronActivation.stackActivation(stone), (50F / 16F / 4) / 10);
-
-            // switched off, the same reactor tick leaves the pig alone
-            SpaceConfig.disableNeutron = true;
-            double before = HbmLivingProps.getData(pig).getNeutrons();
-            reactor.heat = 10_000;
-            TileEntityReactorResearch.serverTick(level, abs, level.getBlockState(abs), reactor);
-            if (HbmLivingProps.getData(pig).getNeutrons() != before) errors.add("the reactor activated the pig while off");
         } finally {
             SpaceConfig.disableNeutron = saved;
             // stop the reactor before the plot keeps ticking it
