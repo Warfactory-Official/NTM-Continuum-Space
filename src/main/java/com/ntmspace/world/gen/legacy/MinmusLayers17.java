@@ -69,8 +69,8 @@ public final class MinmusLayers17 {
      */
     abstract static class Grow extends GenLayer17 {
 
-        private final int self;
-        private final int other;
+        protected final int self;
+        protected final int other;
 
         Grow(long seed, GenLayer17 parent, int self, int other) {
             super(seed);

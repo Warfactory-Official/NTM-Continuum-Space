@@ -8,9 +8,9 @@ package com.ntmspace.world.gen.legacy;
  */
 public class MapGenTerrainCrater17 extends MapGen17 {
 
-    private int frequency = 100;
-    private int minSize = 8;
-    private int maxSize = 64;
+    protected int frequency = 100;
+    protected int minSize = 8;
+    protected int maxSize = 64;
 
     public Block17 regolith;
     public Block17 rock;
@@ -29,7 +29,7 @@ public class MapGenTerrainCrater17 extends MapGen17 {
         this.range = (maxSize / 8) + 1;
     }
 
-    private double depthFunc(double x, double rad, double depth) {
+    protected double depthFunc(double x, double rad, double depth) {
         return CraterGeometry.depth(x, rad, depth, 2);
     }
 

@@ -28,9 +28,9 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class BlockTransporterRocket extends BlockMultiblockMachine implements IFluidConnectorBlockMK2 {
 
-    private static final int[] DIMS = {1, 0, 1, 1, 1, 2};
+    protected static final int[] DIMS = {1, 0, 1, 1, 1, 2};
     /** 1.7 {@code fillSpace}: the three {@code MultiblockHandlerXR.fillSpace} boxes. */
-    private static final int[][] BOXES = {
+    protected static final int[][] BOXES = {
             {0, 0, 1, 1, 1, 2},
             {1, 0, 1, 1, 0, 0},
             {1, 0, 1, 1, -2, 2},

@@ -4,6 +4,7 @@ import com.hbm.inventory.gui.GuiUtil;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.inventory.machine.ContainerMachineCryoDistill;
 import com.ntmspace.tileentity.machine.TileEntityMachineCryoDistill;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,8 +19,8 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIMachineCryoDistill extends CompatContainerScreen<ContainerMachineCryoDistill> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
-    private static final int[] TANK_X = {44, 80, 98, 116, 134};
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
+    protected static final int[] TANK_X = {44, 80, 98, 116, 134};
 
     public GUIMachineCryoDistill(ContainerMachineCryoDistill menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 238);

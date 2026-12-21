@@ -6,8 +6,8 @@ package com.ntmspace.world.gen.legacy;
  */
 public class VanillaCaves17 extends Caves17 {
 
-    private final Block17 stoneBlock;
-    private Block17 lavaBlock = Block17.LAVA;
+    protected final Block17 stoneBlock;
+    protected Block17 lavaBlock = Block17.LAVA;
 
     public VanillaCaves17(Block17 stoneBlock) {
         this.stoneBlock = stoneBlock;

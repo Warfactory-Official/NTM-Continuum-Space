@@ -52,9 +52,9 @@ public class BlockSpaceSapling extends BlockTerrainPlant implements CompatBoneme
     public static final EnumProperty<PlantType.Sapling> TYPE = EnumProperty.create("type", PlantType.Sapling.class);
 
     /** The split's own type, or null for the legacy merged block (state-typed by its item). */
-    private final PlantType.Sapling fixed;
+    protected final PlantType.Sapling fixed;
     /** The split's own item, answering drops and pick-block (null for the legacy merged block). */
-    private final Supplier<Item> drop;
+    protected final Supplier<Item> drop;
 
     public BlockSpaceSapling(Properties properties) {
         this(properties, null, null);
@@ -76,7 +76,7 @@ public class BlockSpaceSapling extends BlockTerrainPlant implements CompatBoneme
     }
 
     /** 1.7 {@code canSustainPlant(..., Plains)} for a sapling: grass, dirt and farmland; rubber farmland sustains anything. */
-    private static boolean sustains(BlockState soil) {
+    protected static boolean sustains(BlockState soil) {
         return soil.is(Blocks.GRASS_BLOCK) || soil.is(Blocks.DIRT) || soil.is(Blocks.COARSE_DIRT) || soil.is(Blocks.PODZOL)
                 || soil.is(Blocks.FARMLAND) || soil.is(FloraBlocks.RUBBER_FARMLAND.get());
     }

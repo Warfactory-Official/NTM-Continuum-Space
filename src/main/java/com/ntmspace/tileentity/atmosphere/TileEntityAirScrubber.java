@@ -33,14 +33,14 @@ public class TileEntityAirScrubber extends TileEntityMachineBase implements IFlu
     public static final long MAX_POWER = 10000;
     public static final long MIN_POWER = 200;
 
-    private @Nullable TileEntityAirPump pump;
+    protected @Nullable TileEntityAirPump pump;
     public final FluidTankNTM tank = new FluidTankNTM(Fluids.CARBONDIOXIDE, 16_000);
 
-    private long power;
+    protected long power;
 
     public float rot;
     public float prevRot;
-    private float rotSpeed;
+    protected float rotSpeed;
 
     public TileEntityAirScrubber(BlockPos pos, BlockState state) {
         super(AtmosphereMachines.AIR_SCRUBBER_BE.get(), pos, state, 0);
@@ -97,7 +97,7 @@ public class TileEntityAirScrubber extends TileEntityMachineBase implements IFlu
         }
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     /** 1.7: power in and CO2 out on all six sides. */
     public PortDef[] getPorts() {

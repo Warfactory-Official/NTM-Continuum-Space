@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public abstract class EntityFish extends CompatWaterAnimal {
 
-    private Vec3 currentSwimTarget;
+    protected Vec3 currentSwimTarget;
 
     protected EntityFish(EntityType<? extends EntityFish> type, Level level, double swimSpeed, float watchDistance) {
         super(type, level);
@@ -82,7 +82,7 @@ public abstract class EntityFish extends CompatWaterAnimal {
         updateRotation();
     }
 
-    private void updateSwimTarget() {
+    protected void updateSwimTarget() {
         if (this.random.nextInt(200) == 0 || !isInWater()) {
             double targetX = getX() + (this.random.nextDouble() - 0.5) * 20.0;
             double targetY = Mth.clamp(getY() + (this.random.nextDouble() - 0.5) * 8.0,
@@ -92,7 +92,7 @@ public abstract class EntityFish extends CompatWaterAnimal {
         }
     }
 
-    private void moveTowardsTarget() {
+    protected void moveTowardsTarget() {
         double deltaX = this.currentSwimTarget.x - getX();
         double deltaY = this.currentSwimTarget.y - getY();
         double deltaZ = this.currentSwimTarget.z - getZ();
@@ -123,7 +123,7 @@ public abstract class EntityFish extends CompatWaterAnimal {
         }
     }
 
-    private void updateRotation() {
+    protected void updateRotation() {
         Vec3 motion = getDeltaMovement();
         float targetYaw = (float) (Math.atan2(motion.z, motion.x) * (180D / Math.PI)) - 90F;
         float targetPitch = (float) -(Math.atan2(motion.y, Math.sqrt(motion.x * motion.x + motion.z * motion.z)) * (180D / Math.PI));
@@ -132,7 +132,7 @@ public abstract class EntityFish extends CompatWaterAnimal {
         setXRot(approach(getXRot(), targetPitch, 10.0F));
     }
 
-    private static float approach(float current, float target, float maxIncrement) {
+    protected static float approach(float current, float target, float maxIncrement) {
         float delta = Mth.wrapDegrees(target - current);
         if (delta > maxIncrement) delta = maxIncrement;
         if (delta < -maxIncrement) delta = -maxIncrement;

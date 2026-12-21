@@ -39,7 +39,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class MachineHTR3 extends BlockMultiblockMachine implements IFluidConnectorBlockMK2, ILookOverlay, ICapabilityBlock {
 
-    private static final int[] DIMS = {3, 3, 3, 3, 5, 5};
+    protected static final int[] DIMS = {3, 3, 3, 3, 5, 5};
 
     @Override
     public MachineCaps caps() {

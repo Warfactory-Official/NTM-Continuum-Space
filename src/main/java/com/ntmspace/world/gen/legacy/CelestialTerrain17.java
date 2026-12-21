@@ -32,24 +32,24 @@ public abstract class CelestialTerrain17 implements Legacy17World {
     //round
     protected boolean reclamp = true;
 
-    private final long seed;
+    protected final long seed;
     protected final Random rand;
 
-    private final Noise17Octaves firstOrder;
-    private final Noise17Octaves secondOrder;
-    private final Noise17Octaves thirdOrder;
-    private final Noise17Perlin perlin;
-    private final Noise17Octaves heightOrder;
+    protected final Noise17Octaves firstOrder;
+    protected final Noise17Octaves secondOrder;
+    protected final Noise17Octaves thirdOrder;
+    protected final Noise17Perlin perlin;
+    protected final Noise17Octaves heightOrder;
 
-    private final double[] terrainBuffer = new double[825];
-    private final float[] parabolicField = new float[25];
-    private double[] stoneNoise = new double[256];
+    protected final double[] terrainBuffer = new double[825];
+    protected final float[] parabolicField = new float[25];
+    protected double[] stoneNoise = new double[256];
 
-    private double[] firstOrderBuffer;
-    private double[] secondOrderBuffer;
-    private double[] thirdOrderBuffer;
-    private double[] heightOrderBuffer;
-    private double densityScale;
+    protected double[] firstOrderBuffer;
+    protected double[] secondOrderBuffer;
+    protected double[] thirdOrderBuffer;
+    protected double[] heightOrderBuffer;
+    protected double densityScale;
 
     protected CelestialTerrain17(long seed) {
         this.seed = seed;
@@ -120,7 +120,7 @@ public abstract class CelestialTerrain17 implements Legacy17World {
         return surfaceNoise(null, chunkX, chunkZ);
     }
 
-    private double[] surfaceNoise(double[] output, int chunkX, int chunkZ) {
+    protected double[] surfaceNoise(double[] output, int chunkX, int chunkZ) {
         double scale = 0.03125D;
         return perlin.generate(output, (double) (chunkX * 16), (double) (chunkZ * 16),
                 16, 16, scale * 2.0D, scale * 2.0D, 1.0D);
@@ -253,11 +253,11 @@ public abstract class CelestialTerrain17 implements Legacy17World {
         }
     }
 
-    private void prepareHeightNoise(int x, int z) {
+    protected void prepareHeightNoise(int x, int z) {
         heightOrderBuffer = heightOrder.generate(heightOrderBuffer, x, z, 5, 5, heightOrderFreq[0], heightOrderFreq[1], heightOrderFreq[2]);
     }
 
-    private double densityCenter(int x, int z, int j1, int k1, int columnIndex) {
+    protected double densityCenter(int x, int z, int j1, int k1, int columnIndex) {
         float f = 0.0F;
         float f1 = 0.0F;
         float f2 = 0.0F;
@@ -317,7 +317,7 @@ public abstract class CelestialTerrain17 implements Legacy17World {
         replaceBlocksForBiome(x, z, blocks, metas, null);
     }
 
-    private void replaceBlocksForBiome(int x, int z, Block17[] blocks, byte[] metas, Biome17 forcedBiome) {
+    protected void replaceBlocksForBiome(int x, int z, Block17[] blocks, byte[] metas, Biome17 forcedBiome) {
         prepareSurface(x, z);
         stoneNoise = surfaceNoise(stoneNoise, x, z);
 

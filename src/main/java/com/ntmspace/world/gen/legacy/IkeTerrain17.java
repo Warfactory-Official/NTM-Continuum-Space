@@ -25,10 +25,10 @@ public class IkeTerrain17 extends CelestialTerrain17 {
 
     public final Biome17 biome = new BiomeIke();
 
-    private final Caves17 caveGenerator = new VanillaCaves17(DunaIkeDresBlocks17.IKE_STONE);
-    private final MapGenTiltedSpires17 spires = new MapGenTiltedSpires17(6, 6, 0F);
-    private final MapGenBubble brine = new MapGenBubble(BRINE_SPAWN);
-    private final MapGenTerrainCrater17 sellafield = new MapGenTerrainCrater17(SELLAFIELD_FREQUENCY);
+    protected final Caves17 caveGenerator = new VanillaCaves17(DunaIkeDresBlocks17.IKE_STONE);
+    protected final MapGenTiltedSpires17 spires = new MapGenTiltedSpires17(6, 6, 0F);
+    protected final MapGenBubble brine = new MapGenBubble(BRINE_SPAWN);
+    protected final MapGenTerrainCrater17 sellafield = new MapGenTerrainCrater17(SELLAFIELD_FREQUENCY);
 
     public IkeTerrain17(long seed) {
         super(seed);

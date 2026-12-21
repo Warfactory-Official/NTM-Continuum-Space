@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class TileEntityStationPropulsionCreative extends BlockEntity implements Propulsion {
 
-    private boolean hasRegistered = false;
+    protected boolean hasRegistered = false;
 
     public TileEntityStationPropulsionCreative(BlockPos pos, BlockState state) {
         super(StationBlocks.PROPULSION_CREATIVE_BE.get(), pos, state);

@@ -23,8 +23,8 @@ public class EntitySifterEel extends EntityFish implements IEntityEnumMulti {
         PERFECT,
     }
 
-    private static final SifterEel[] VARIANTS = SifterEel.values();
-    private static final EntityDataAccessor<Byte> VARIANT =
+    protected static final SifterEel[] VARIANTS = SifterEel.values();
+    protected static final EntityDataAccessor<Byte> VARIANT =
             SynchedEntityData.defineId(EntitySifterEel.class, EntityDataSerializers.BYTE);
 
     public EntitySifterEel(EntityType<? extends EntitySifterEel> type, Level level) {

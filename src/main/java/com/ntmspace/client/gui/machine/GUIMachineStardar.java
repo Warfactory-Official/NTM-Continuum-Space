@@ -65,95 +65,95 @@ import org.jspecify.annotations.Nullable;
  */
 public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
 
-    private static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_stardar.png");
-    private static final Identifier STARMAP = Ids.of(NtmSpace.MOD_ID, "textures/gui/starmap3.png");
-    private static final Sky.Texture STARMAP_CANVAS = Sky.Texture.of(NtmSpace.MOD_ID, "textures/gui/starmap3.png");
-    private static final Sky.Texture RINGS = Sky.Texture.of(NtmSpace.MOD_ID, "textures/misc/space/rings.png");
-    private static final Identifier GROUND_MAP = Ids.of(NtmSpace.MOD_ID, "dynamic/stardar_ground_map");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_stardar.png");
+    protected static final Identifier STARMAP = Ids.of(NtmSpace.MOD_ID, "textures/gui/starmap3.png");
+    protected static final Sky.Texture STARMAP_CANVAS = Sky.Texture.of(NtmSpace.MOD_ID, "textures/gui/starmap3.png");
+    protected static final Sky.Texture RINGS = Sky.Texture.of(NtmSpace.MOD_ID, "textures/misc/space/rings.png");
+    protected static final Identifier GROUND_MAP = Ids.of(NtmSpace.MOD_ID, "dynamic/stardar_ground_map");
 
-    private static final int MAP_X = 9;
-    private static final int MAP_Y = 9;
-    private static final int MAP_W = 158;
-    private static final int MAP_H = 108;
+    protected static final int MAP_X = 9;
+    protected static final int MAP_Y = 9;
+    protected static final int MAP_W = 158;
+    protected static final int MAP_H = 108;
 
-    private static final float MAP_TEX_W = 1024F;
-    private static final float MAP_TEX_H = 1024F;
-    private static final float STARMAP_BG_TEX_W = 1024F;
-    private static final float STARMAP_BG_TEX_H = 1024F;
-    private static final float SYSTEM_LAYOUT_REF_TEX = 256F;
+    protected static final float MAP_TEX_W = 1024F;
+    protected static final float MAP_TEX_H = 1024F;
+    protected static final float STARMAP_BG_TEX_W = 1024F;
+    protected static final float STARMAP_BG_TEX_H = 1024F;
+    protected static final float SYSTEM_LAYOUT_REF_TEX = 256F;
 
-    private static final float MIN_ZOOM = 0.5F;
-    private static final float MAX_ZOOM = 180.0F;
-    private static final float ZOOM_STEP = 1.1F;
+    protected static final float MIN_ZOOM = 0.5F;
+    protected static final float MAX_ZOOM = 180.0F;
+    protected static final float ZOOM_STEP = 1.1F;
 
-    private static final float ISO_X = 0.70F;
-    private static final float ISO_Y = 0.35F;
-    private static final float STARDAR_BODY_SCALE = 0.45F;
-    private static final float STARDAR_MOON_VISUAL_SCALE = 0.82F;
-    private static final float STARDAR_SYSTEM_RADIUS_FRACTION = 0.50F;
+    protected static final float ISO_X = 0.70F;
+    protected static final float ISO_Y = 0.35F;
+    protected static final float STARDAR_BODY_SCALE = 0.45F;
+    protected static final float STARDAR_MOON_VISUAL_SCALE = 0.82F;
+    protected static final float STARDAR_SYSTEM_RADIUS_FRACTION = 0.50F;
 
     /** Destination units per blit under the pose scale, and the virtual texture size for UV precision. */
-    private static final int Q = 256;
-    private static final int UV = 4096;
+    protected static final int Q = 256;
+    protected static final int UV = 4096;
 
     /** 1.7 {@code hasTransparentPixels} per texture, shared by every screen. */
-    private static final Map<Identifier, Boolean> TEXTURE_ALPHA = new HashMap<>();
+    protected static final Map<Identifier, Boolean> TEXTURE_ALPHA = new HashMap<>();
 
-    private final @Nullable TileEntityMachineStardar star;
-    private int @Nullable [] uploadedHeightmap;
+    protected final @Nullable TileEntityMachineStardar star;
+    protected int @Nullable [] uploadedHeightmap;
 
-    private final List<BodyRenderInfo> renderedBodies = new ArrayList<>();
-    private final List<BodyLabelRenderInfo> renderedBodyLabels = new ArrayList<>();
-    private final BodyPosition trackedBodyPosition = new BodyPosition();
+    protected final List<BodyRenderInfo> renderedBodies = new ArrayList<>();
+    protected final List<BodyLabelRenderInfo> renderedBodyLabels = new ArrayList<>();
+    protected final BodyPosition trackedBodyPosition = new BodyPosition();
 
-    private final Body currentBody;
-    private @Nullable Body focusedBody;
-    private @Nullable Body focusAnimationBody;
-    private @Nullable BodyRenderInfo hoveredBody;
-    private @Nullable Body landingBody;
+    protected final Body currentBody;
+    protected @Nullable Body focusedBody;
+    protected @Nullable Body focusAnimationBody;
+    protected @Nullable BodyRenderInfo hoveredBody;
+    protected @Nullable Body landingBody;
 
-    private boolean landingMode;
-    private boolean hadFullDrive;
-    private @Nullable Item lastFullDrive;
+    protected boolean landingMode;
+    protected boolean hadFullDrive;
+    protected @Nullable Item lastFullDrive;
 
-    private boolean leftDown;
-    private boolean draggingMap;
-    private int dragLastX;
-    private int dragLastY;
+    protected boolean leftDown;
+    protected boolean draggingMap;
+    protected int dragLastX;
+    protected int dragLastY;
 
-    private int mX;
-    private int mY;
-    private int lX;
-    private int lY;
-    private int sX;
-    private int sY;
-    private boolean draggingSurface;
+    protected int mX;
+    protected int mY;
+    protected int lX;
+    protected int lY;
+    protected int sX;
+    protected int sY;
+    protected boolean draggingSurface;
 
-    private float surfaceX;
-    private float surfaceY;
-    private float velocityX;
-    private float velocityY;
+    protected float surfaceX;
+    protected float surfaceY;
+    protected float velocityX;
+    protected float velocityY;
 
-    private float mapU = 0F;
-    private float mapV = 0F;
-    private float mapZoom = 1.0F;
+    protected float mapU = 0F;
+    protected float mapV = 0F;
+    protected float mapZoom = 1.0F;
 
-    private boolean focusAnimationActive = false;
-    private boolean focusAnimationToBody = false;
-    private float focusAnimStartCenterU = 0F;
-    private float focusAnimStartCenterV = 0F;
-    private float focusAnimStartZoom = 1.0F;
-    private float focusAnimTargetCenterU = 0F;
-    private float focusAnimTargetCenterV = 0F;
-    private float focusAnimTargetZoom = 1.0F;
-    private boolean focusAnimTrackingInitialized = false;
-    private float focusAnimTrackingOffsetU = 0F;
-    private float focusAnimTrackingOffsetV = 0F;
-    private long focusAnimStartTimeMs = 0L;
-    private int focusAnimDurationMs = 500;
+    protected boolean focusAnimationActive = false;
+    protected boolean focusAnimationToBody = false;
+    protected float focusAnimStartCenterU = 0F;
+    protected float focusAnimStartCenterV = 0F;
+    protected float focusAnimStartZoom = 1.0F;
+    protected float focusAnimTargetCenterU = 0F;
+    protected float focusAnimTargetCenterV = 0F;
+    protected float focusAnimTargetZoom = 1.0F;
+    protected boolean focusAnimTrackingInitialized = false;
+    protected float focusAnimTrackingOffsetU = 0F;
+    protected float focusAnimTrackingOffsetV = 0F;
+    protected long focusAnimStartTimeMs = 0L;
+    protected int focusAnimDurationMs = 500;
 
-    private int lastMouseX;
-    private int lastMouseY;
+    protected int lastMouseX;
+    protected int lastMouseY;
 
     public GUIMachineStardar(ContainerStardar menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 256);
@@ -205,17 +205,17 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         tooltip(graphics, mouseX, mouseY, 149, 143, "gui.stardar.tooltip.program_current_body");
     }
 
-    private void tooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int x, int y, String key) {
+    protected void tooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int x, int y, String key) {
         if (GuiUtil.hover(mouseX, mouseY, leftPos + x, topPos + y, 18, 18)) {
             GuiUtil.tooltip(graphics, font, List.of(Component.translatable(key)), mouseX, mouseY);
         }
     }
 
-    private void label(GuiGraphicsExtractor graphics, String text, int y, int color) {
+    protected void label(GuiGraphicsExtractor graphics, String text, int y, int color) {
         GuiDraw.text(graphics, font, text, 10, y, color, false);
     }
 
-    private void drawMapForeground(GuiGraphicsExtractor graphics) {
+    protected void drawMapForeground(GuiGraphicsExtractor graphics) {
         Body activeFocus = getRenderFocusBody();
         Body displayBody = hoveredBody != null ? hoveredBody.body : activeFocus;
 
@@ -245,7 +245,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
     }
 
-    private void drawLandingForeground(GuiGraphicsExtractor graphics) {
+    protected void drawLandingForeground(GuiGraphicsExtractor graphics) {
         if (star == null || star.heightmap == null) {
             label(graphics, I18n.get("gui.stardar.label.loading_surface_map"), 148, 0x00FF00);
             return;
@@ -267,7 +267,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** The 14 x 14 cursor marker of the landing view (1.7 drew it in the foreground, inside the map's scissor). */
-    private void drawLandingMarker(GuiGraphicsExtractor graphics) {
+    protected void drawLandingMarker(GuiGraphicsExtractor graphics) {
         if (star == null || star.heightmap == null || !isMouseInsideMap(lastMouseX, lastMouseY)) return;
 
         // 1.7 Java remainder: snaps to the 2 px grid the map is drawn on
@@ -280,7 +280,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         GuiDraw.blit(graphics, TEXTURE, sx - 6, sy - 6, imageWidth + (canLand ? 14 : 0), 28, 14, 14, 256, 256);
     }
 
-    private void drawSystemMap(GuiCanvas canvas, float partialTicks) {
+    protected void drawSystemMap(GuiCanvas canvas, float partialTicks) {
         updateDragPanning(lastMouseX, lastMouseY);
 
         float bgSrcW = MAP_W;
@@ -314,7 +314,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         drawBodyTree(canvas, root, centerU, centerV, systemOrbitScale, worldTicks, dayTicks, Float.NaN, Float.NaN);
     }
 
-    private void drawSurfaceMap(GuiGraphicsExtractor graphics) {
+    protected void drawSurfaceMap(GuiGraphicsExtractor graphics) {
         updateSurfaceDrag(lastMouseX, lastMouseY);
 
         if (!leftDown) {
@@ -348,7 +348,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
                 0F, 0F, 1F, 1F);
     }
 
-    private void drawBodyTree(GuiCanvas canvas, Body body, float bodyMapU, float bodyMapV, float systemOrbitScalePxPerKm,
+    protected void drawBodyTree(GuiCanvas canvas, Body body, float bodyMapU, float bodyMapV, float systemOrbitScalePxPerKm,
                               double worldTicks, double dayTicks, float parentMapU, float parentMapV) {
         if (body == null) return;
 
@@ -398,7 +398,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
     }
 
-    private boolean shouldDrawChildOrbit(Body parent, Body child) {
+    protected boolean shouldDrawChildOrbit(Body parent, Body child) {
         if (parent == null || child == null) return false;
         if (parent.parent == null) return true;
         if (!isMoon(child)) return true;
@@ -408,7 +408,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return activeFocus != null && (activeFocus == parent || activeFocus.parent == parent);
     }
 
-    private int orbitColor(Body body, float alpha) {
+    protected int orbitColor(Body body, float alpha) {
         float[] color = body.color != null && body.color.length >= 3 ? body.color : null;
         float r = color != null ? color[0] : 0.8F;
         float g = color != null ? color[1] : 0.8F;
@@ -416,7 +416,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return argb(r, g, b, alpha);
     }
 
-    private void drawOrbit(GuiCanvas canvas, float parentMapU, float parentMapV, Body parent, Body body, float orbitScalePxPerKm) {
+    protected void drawOrbit(GuiCanvas canvas, float parentMapU, float parentMapV, Body parent, Body body, float orbitScalePxPerKm) {
         if (body == null || body.semiMajorAxisKm <= 0F) return;
         int color = orbitColor(body, 0.4F);
         float width = lineWidth(2F);
@@ -435,7 +435,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
     }
 
-    private void drawOrbitHalf(GuiCanvas canvas, float parentMapU, float parentMapV, Body parent, Body body,
+    protected void drawOrbitHalf(GuiCanvas canvas, float parentMapU, float parentMapV, Body parent, Body body,
                                float orbitScalePxPerKm, boolean frontHalf) {
         if (body == null || body.semiMajorAxisKm <= 0F) return;
         int color = orbitColor(body, 0.4F);
@@ -489,7 +489,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
     }
 
-    private void drawBody(GuiCanvas canvas, Body body, float bodyMapU, float bodyMapV, double dayTicks,
+    protected void drawBody(GuiCanvas canvas, Body body, float bodyMapU, float bodyMapV, double dayTicks,
                           float parentMapU, float parentMapV) {
         if (body == null) return;
 
@@ -560,15 +560,15 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** 1.7 {@code withRings(tilt, size, color...)}: here {@code rings = {tilt, size, r, g, b}}. */
-    private static float ringTilt(Body body) {
+    protected static float ringTilt(Body body) {
         return body.rings[0];
     }
 
-    private static float ringSize(Body body) {
+    protected static float ringSize(Body body) {
         return body.rings[1];
     }
 
-    private void drawQueuedBodyLabels(GuiGraphicsExtractor graphics) {
+    protected void drawQueuedBodyLabels(GuiGraphicsExtractor graphics) {
         if (renderedBodyLabels.isEmpty()) return;
 
         List<BodyLabelRenderInfo> sortedLabels = new ArrayList<>(renderedBodyLabels);
@@ -578,7 +578,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
     }
 
-    private void drawBodyLabel(GuiGraphicsExtractor graphics, Body body, float anchorScreenX, float anchorScreenY) {
+    protected void drawBodyLabel(GuiGraphicsExtractor graphics, Body body, float anchorScreenX, float anchorScreenY) {
         if (!shouldShowBodyLabel(body)) return;
 
         String label = getBodyDisplayName(body);
@@ -596,7 +596,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         GuiDraw.popMatrix(graphics);
     }
 
-    private boolean shouldShowBodyLabel(Body body) {
+    protected boolean shouldShowBodyLabel(Body body) {
         if (body == null || body.parent == null) return false;
         if (!isMoon(body)) return true;
 
@@ -605,7 +605,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return getTopLevelPlanetForBody(body) == focusedTopLevelPlanet;
     }
 
-    private void drawBodyRingHalf(GuiCanvas canvas, Body body, float bodyScreenX, float bodyScreenY, float ringHalfWidth,
+    protected void drawBodyRingHalf(GuiCanvas canvas, Body body, float bodyScreenX, float bodyScreenY, float ringHalfWidth,
                                   float drawH, boolean frontHalf) {
         if (ringHalfWidth <= 0F || drawH <= 0F) return;
 
@@ -625,7 +625,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** {@code drawBodyOverlays}: the crescent phase, then every layer ({@link StardarLayers#overlays}). */
-    private void drawBodyOverlays(GuiCanvas canvas, Body body, float bodyScreenX, float bodyScreenY, float drawSize,
+    protected void drawBodyOverlays(GuiCanvas canvas, Body body, float bodyScreenX, float bodyScreenY, float drawSize,
                                   float bodyMapU, float bodyMapV, float parentMapU, float parentMapV, boolean rotateBody,
                                   float bodyRotationAngle, double dayTicks, float textureUOffset) {
         if (body == null || body.parent == null) return;
@@ -637,7 +637,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
 
     // 1.7: "yeah no, radius checks and new trait just don't work. drop them transparency checks, planets won't have it
     // anyway, how bad it can be!"
-    private static boolean hasTransparentPixels(Identifier texture) {
+    protected static boolean hasTransparentPixels(Identifier texture) {
         Boolean cached = TEXTURE_ALPHA.get(texture);
         if (cached != null) return cached;
 
@@ -664,7 +664,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return hasAlpha;
     }
 
-    private float calculateHorizontalCrescentPhase(Body body, float bodyMapU, float bodyMapV, float parentMapU, float parentMapV) {
+    protected float calculateHorizontalCrescentPhase(Body body, float bodyMapU, float bodyMapV, float parentMapU, float parentMapV) {
         float sunMapU = MAP_TEX_W * 0.5F;
         float sunMapV = MAP_TEX_H * 0.5F;
         float bodyProjX = projectMapToIsoX(bodyMapU, bodyMapV);
@@ -687,7 +687,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return Mth.clamp(phaseMagnitude * phaseSign, -1F, 1F);
     }
 
-    private float applyMoonEclipseDarkening(Body body, float moonMapU, float moonMapV, float parentMapU, float parentMapV,
+    protected float applyMoonEclipseDarkening(Body body, float moonMapU, float moonMapV, float parentMapU, float parentMapV,
                                             float sunMapU, float sunMapV, float phaseMagnitude) {
         if (!isMoon(body) || body.parent == null) return phaseMagnitude;
         if (Float.isNaN(parentMapU) || Float.isNaN(parentMapV)) return phaseMagnitude;
@@ -735,7 +735,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     // ------------------------------------------------------------------------------------------------ primitives
 
     /** A textured quad with any float position, size and UV rectangle (1.7 {@code drawPartialTex}). */
-    private static void quad(GuiGraphicsExtractor graphics, Identifier texture, float x, float y, float w, float h,
+    protected static void quad(GuiGraphicsExtractor graphics, Identifier texture, float x, float y, float w, float h,
                              float u0, float v0, float u1, float v1) {
         if (w <= 0F || h <= 0F) return;
         GuiDraw.pushMatrix(graphics);
@@ -746,12 +746,12 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** 1.7 {@code drawTexturedQuad}: a square of {@code size} centred on x, y, u from {@code uOffset} (the texture repeats). */
-    private static void drawTexturedQuad(GuiCanvas canvas, Sky.Texture texture, float x, float y, float size, float uOffset) {
+    protected static void drawTexturedQuad(GuiCanvas canvas, Sky.Texture texture, float x, float y, float size, float uOffset) {
         canvas.texturedQuads(texture, Sky.Blend.ALPHA, 1F, 1F, 1F, 1F, StardarMath.texturedQuad(x, y, size, uOffset));
     }
 
     /** 1.7 {@code drawTexturedQuadRotating}: {@code glTranslatef(x, y)}, {@code glRotatef(angle, 0, 0, 1)}, the square. */
-    private static void drawTexturedQuadRotating(GuiCanvas canvas, Sky.Texture texture, float x, float y, float size, float angle) {
+    protected static void drawTexturedQuadRotating(GuiCanvas canvas, Sky.Texture texture, float x, float y, float size, float angle) {
         canvas.pose().pushPose();
         canvas.pose().translate(x, y, 0F);
         canvas.pose().mulPose(Axis.ZP.rotationDegrees(angle));
@@ -760,7 +760,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** A line segment as a thin quad, {@code width} across (1.7 {@code GL_LINES} at {@code glLineWidth(2)}). */
-    private static void line(GuiCanvas canvas, float x0, float y0, float x1, float y1, float width, int color) {
+    protected static void line(GuiCanvas canvas, float x0, float y0, float x1, float y1, float width, int color) {
         float dx = x1 - x0, dy = y1 - y0;
         float length = Mth.sqrt(dx * dx + dy * dy);
         if (length <= 0F) return;
@@ -771,27 +771,27 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** {@code pixels} framebuffer pixels in GUI units (1.7 {@code glLineWidth} counts framebuffer pixels). */
-    private static float lineWidth(float pixels) {
+    protected static float lineWidth(float pixels) {
         double scale = Minecraft.getInstance().getWindow().getGuiScale();
         return scale > 0 ? (float) (pixels / scale) : pixels;
     }
 
-    private static int argb(float r, float g, float b, float a) {
+    protected static int argb(float r, float g, float b, float a) {
         return (Mth.clamp((int) (a * 255F), 0, 255) << 24) | (Mth.clamp((int) (r * 255F), 0, 255) << 16)
                 | (Mth.clamp((int) (g * 255F), 0, 255) << 8) | Mth.clamp((int) (b * 255F), 0, 255);
     }
 
     // ------------------------------------------------------------------------------------------------ projection
 
-    private float projectMapToIsoX(float mapU, float mapV) {
+    protected float projectMapToIsoX(float mapU, float mapV) {
         return (mapU - mapV) * ISO_X;
     }
 
-    private float projectMapToIsoY(float mapU, float mapV) {
+    protected float projectMapToIsoY(float mapU, float mapV) {
         return (mapU + mapV) * ISO_Y;
     }
 
-    private float mapToScreenX(float mapCoordU, float mapCoordV) {
+    protected float mapToScreenX(float mapCoordU, float mapCoordV) {
         float centerU = mapU + (MAP_W / mapZoom) * 0.5F;
         float centerV = mapV + (MAP_H / mapZoom) * 0.5F;
         float relU = mapCoordU - centerU;
@@ -799,7 +799,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return leftPos + MAP_X + MAP_W * 0.5F + (relU - relV) * mapZoom * ISO_X;
     }
 
-    private float mapToScreenY(float mapCoordU, float mapCoordV) {
+    protected float mapToScreenY(float mapCoordU, float mapCoordV) {
         float centerU = mapU + (MAP_W / mapZoom) * 0.5F;
         float centerV = mapV + (MAP_H / mapZoom) * 0.5F;
         float relU = mapCoordU - centerU;
@@ -807,7 +807,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return topPos + MAP_Y + MAP_H * 0.5F + (relU + relV) * mapZoom * ISO_Y;
     }
 
-    private @Nullable BodyRenderInfo findBodyUnderCursor(int mouseX, int mouseY) {
+    protected @Nullable BodyRenderInfo findBodyUnderCursor(int mouseX, int mouseY) {
         BodyRenderInfo nearest = null;
         float nearestDistSq = Float.MAX_VALUE;
 
@@ -867,7 +867,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** 1.7 {@code handleLandingMouseInput}'s clamp (run on every 1.7 mouse event; every frame here). */
-    private void clampSurface() {
+    protected void clampSurface() {
         if (surfaceX > 256) {
             velocityX = 0;
             surfaceX = 256;
@@ -887,7 +887,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** 1.7 {@code mouseClickMove} for the landing view, driven by the frame's mouse position. */
-    private void updateSurfaceDrag(int mouseX, int mouseY) {
+    protected void updateSurfaceDrag(int mouseX, int mouseY) {
         if (!draggingSurface || !leftDown) return;
         if (mouseX == mX && mouseY == mY) return;
 
@@ -993,11 +993,11 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return true;
     }
 
-    private boolean checkClick(int mouseX, int mouseY, int x, int y) {
+    protected boolean checkClick(int mouseX, int mouseY, int x, int y) {
         return mouseX >= leftPos + x && mouseX < leftPos + x + 18 && mouseY >= topPos + y && mouseY < topPos + y + 18;
     }
 
-    private void handleFocusedBodySecondClick(Body body) {
+    protected void handleFocusedBodySecondClick(Body body) {
         if (body == null || !canLand(body)) return;
 
         ItemStack slotStack = menu.getSlot(0).getItem();
@@ -1038,7 +1038,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return star != null && star.heightmap != null;
     }
 
-    private void send(CompoundTag data) {
+    protected void send(CompoundTag data) {
         if (star == null) return;
         GolemNetwork.sendToServer(ControlEventPayload.CODEC, new ControlEventPayload(star.getBlockPos(), data));
     }
@@ -1047,7 +1047,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
      * 1.7 sent {@code provider.dimensionId} for "program current body": the orbit's id on a station, a body's id on a
      * body, and anything else (the Nether...) was refused by the server. Here: {@code orbit}, the drive key, or null.
      */
-    private static @Nullable String currentLevelTarget() {
+    protected static @Nullable String currentLevelTarget() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return null;
         if (Orbit.inOrbit(mc.level)) return DriveBody.ORBIT.key();
@@ -1057,7 +1057,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return null;
     }
 
-    private void updateDragPanning(int mouseX, int mouseY) {
+    protected void updateDragPanning(int mouseX, int mouseY) {
         if (!draggingMap) return;
 
         if (isFocusContextActive() || !leftDown) {
@@ -1076,7 +1076,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         dragLastY = mouseY;
     }
 
-    private void panByScreenDelta(int dx, int dy) {
+    protected void panByScreenDelta(int dx, int dy) {
         float zoom = Math.max(0.0001F, mapZoom);
         float normalizedZoom = (Mth.clamp(mapZoom, MIN_ZOOM, 5.0F) - MIN_ZOOM) / (5.0F - MIN_ZOOM);
         float speed = (0.35F + (1.20F - 0.35F) * normalizedZoom) * 0.75F;
@@ -1092,7 +1092,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
 
     // ------------------------------------------------------------------------------------------------ focus
 
-    private void startFocusAnimation(BodyRenderInfo bodyInfo) {
+    protected void startFocusAnimation(BodyRenderInfo bodyInfo) {
         if (bodyInfo == null || bodyInfo.body == null || bodyInfo.body.parent == null) return;
         if (bodyInfo.body == focusedBody) return;
         if (focusAnimationActive && focusAnimationToBody && bodyInfo.body == focusAnimationBody) return;
@@ -1101,7 +1101,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         configureFocusAnimation(bodyInfo.body, bodyInfo.body, true, 500, bodyInfo.mapU, bodyInfo.mapV, getFocusZoomForBody(bodyInfo.body));
     }
 
-    private void beginUnfocusAnimation() {
+    protected void beginUnfocusAnimation() {
         if (!hasBodyFocusContext()) return;
 
         Body activeFocus = focusedBody != null ? focusedBody : focusAnimationBody;
@@ -1114,7 +1114,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         configureFocusAnimation(null, null, false, 420, MAP_TEX_W * 0.5F, MAP_TEX_H * 0.5F, 1.0F);
     }
 
-    private void configureFocusAnimation(@Nullable Body newFocusedBody, @Nullable Body animationBody, boolean animationToBody,
+    protected void configureFocusAnimation(@Nullable Body newFocusedBody, @Nullable Body animationBody, boolean animationToBody,
                                          int durationMs, float targetCenterU, float targetCenterV, float targetZoom) {
         focusedBody = newFocusedBody;
         focusAnimationBody = animationBody;
@@ -1133,7 +1133,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         focusAnimTrackingOffsetV = 0F;
     }
 
-    private void updateFocusView(Body starBody, float starCenterU, float starCenterV, float systemOrbitScalePxPerKm, double worldTicks) {
+    protected void updateFocusView(Body starBody, float starCenterU, float starCenterV, float systemOrbitScalePxPerKm, double worldTicks) {
         if (!hasBodyFocusContext()) return;
 
         Body trackingBody = focusedBody != null ? focusedBody : focusAnimationBody;
@@ -1184,7 +1184,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         if (focusedBody != null) cancelFocusState();
     }
 
-    private boolean findBodyMapPosition(Body body, float bodyMapU, float bodyMapV, float systemOrbitScalePxPerKm, double worldTicks,
+    protected boolean findBodyMapPosition(Body body, float bodyMapU, float bodyMapV, float systemOrbitScalePxPerKm, double worldTicks,
                                         Body targetBody, BodyPosition outPosition) {
         if (body == targetBody) {
             outPosition.mapU = bodyMapU;
@@ -1205,7 +1205,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return false;
     }
 
-    private void zoomAtMouse(int mouseX, int mouseY, float oldZoom, float newZoom) {
+    protected void zoomAtMouse(int mouseX, int mouseY, float oldZoom, float newZoom) {
         float minZoom = MIN_ZOOM;
         if (oldZoom <= 0F || newZoom <= 0F) {
             mapZoom = Mth.clamp(newZoom, minZoom, MAX_ZOOM);
@@ -1237,20 +1237,20 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         clampMapUV();
     }
 
-    private @Nullable Body getRenderFocusBody() {
+    protected @Nullable Body getRenderFocusBody() {
         if (focusedBody != null) return focusedBody;
         if (focusAnimationActive && focusAnimationToBody) return focusAnimationBody;
         return null;
     }
 
-    private @Nullable Body getLocalOrbitParent() {
+    protected @Nullable Body getLocalOrbitParent() {
         Body activeFocus = getRenderFocusBody();
         if (activeFocus == null) return null;
         if (isTopLevelPlanet(activeFocus)) return activeFocus;
         return activeFocus.parent;
     }
 
-    private @Nullable Body getTopLevelPlanetForBody(@Nullable Body body) {
+    protected @Nullable Body getTopLevelPlanetForBody(@Nullable Body body) {
         if (body == null) return null;
 
         Body current = body;
@@ -1262,20 +1262,20 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return isTopLevelPlanet(current) ? current : null;
     }
 
-    private static boolean isTopLevelPlanet(@Nullable Body body) {
+    protected static boolean isTopLevelPlanet(@Nullable Body body) {
         return body != null && body.parent != null && body.parent.parent == null;
     }
 
-    private static boolean isMoon(@Nullable Body body) {
+    protected static boolean isMoon(@Nullable Body body) {
         return body != null && body.parent != null && body.parent.parent != null;
     }
 
     /** 1.7 {@code canLand}: the body has a dimension and a solid surface (the drive bodies). */
-    private static boolean canLand(Body body) {
+    protected static boolean canLand(Body body) {
         return DriveBody.of(body) != null;
     }
 
-    private void cancelFocusState() {
+    protected void cancelFocusState() {
         focusedBody = null;
         focusAnimationBody = null;
         focusAnimationActive = false;
@@ -1283,19 +1283,19 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         focusAnimTrackingInitialized = false;
     }
 
-    private boolean isMouseInsideMap(int mouseX, int mouseY) {
+    protected boolean isMouseInsideMap(int mouseX, int mouseY) {
         return mouseX >= leftPos + MAP_X && mouseX < leftPos + MAP_X + MAP_W && mouseY >= topPos + MAP_Y && mouseY < topPos + MAP_Y + MAP_H;
     }
 
-    private boolean hasBodyFocusContext() {
+    protected boolean hasBodyFocusContext() {
         return focusedBody != null || focusAnimationActive;
     }
 
-    private boolean isFocusContextActive() {
+    protected boolean isFocusContextActive() {
         return hasBodyFocusContext();
     }
 
-    private void setViewFromCenter(float centerU, float centerV, float zoom) {
+    protected void setViewFromCenter(float centerU, float centerV, float zoom) {
         mapZoom = Mth.clamp(zoom, MIN_ZOOM, MAX_ZOOM);
         float viewW = MAP_W / mapZoom;
         float viewH = MAP_H / mapZoom;
@@ -1304,7 +1304,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         clampMapUV();
     }
 
-    private float getFocusZoomForBody(@Nullable Body body) {
+    protected float getFocusZoomForBody(@Nullable Body body) {
         // If the focused body has satellites, start zoom so all of them are visible.
         if (body != null) {
             float[] focusZoomBounds = new float[2];
@@ -1321,7 +1321,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return Mth.clamp(targetZoom, MIN_ZOOM, MAX_ZOOM);
     }
 
-    private boolean calculateFocusedChildZoomBounds(@Nullable Body focusBody, float[] outBounds) {
+    protected boolean calculateFocusedChildZoomBounds(@Nullable Body focusBody, float[] outBounds) {
         if (outBounds == null || outBounds.length < 2 || focusBody == null || focusBody.satellites.isEmpty()) return false;
 
         Body starBody = focusBody.getStar();
@@ -1366,13 +1366,13 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return true;
     }
 
-    private static float getProjectedOffsetDistanceAt1x(float offsetU, float offsetV) {
+    protected static float getProjectedOffsetDistanceAt1x(float offsetU, float offsetV) {
         float screenOffsetX = (offsetU - offsetV) * ISO_X;
         float screenOffsetY = (offsetU + offsetV) * ISO_Y;
         return Mth.sqrt(screenOffsetX * screenOffsetX + screenOffsetY * screenOffsetY);
     }
 
-    private float getBodyDetailZoomCap(@Nullable Body body) {
+    protected float getBodyDetailZoomCap(@Nullable Body body) {
         if (body == null) return MIN_ZOOM;
 
         float bodySizeAt1x = isMoon(body) ? getMoonSizePxAt1x(body) : getBodySizePxAt1x(body);
@@ -1383,7 +1383,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return Mth.clamp(detailZoom, MIN_ZOOM, MAX_ZOOM);
     }
 
-    private void clampMapUV() {
+    protected void clampMapUV() {
         float viewW = MAP_W / mapZoom;
         float viewH = MAP_H / mapZoom;
         float maxU = Math.max(0F, MAP_TEX_W - viewW);
@@ -1540,7 +1540,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return (float) ((dayTicks % period) / period);
     }
 
-    private float getBodySizePxAtZoom(Body body) {
+    protected float getBodySizePxAtZoom(Body body) {
         float bodySize = getBodySizePxAt1x(body) * mapZoom;
         Body renderFocusBody = getRenderFocusBody();
         if (renderFocusBody != null) {
@@ -1574,7 +1574,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
 
     // ------------------------------------------------------------------------------------------------ landing
 
-    private void enterLandingMode(Body body) {
+    protected void enterLandingMode(Body body) {
         landingMode = true;
         landingBody = body;
         surfaceX = 0;
@@ -1599,14 +1599,14 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         send(data);
     }
 
-    private void exitLandingMode() {
+    protected void exitLandingMode() {
         landingMode = false;
         landingBody = null;
         draggingSurface = false;
     }
 
     /** 1.7 {@code updateLandingModeFromDrive} (1.7 ran it every screen tick; here every frame, it only reacts to changes). */
-    private void updateLandingModeFromDrive() {
+    protected void updateLandingModeFromDrive() {
         ItemStack slotStack = menu.getSlot(0).getItem();
 
         if (slotStack.isEmpty()) {
@@ -1640,7 +1640,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     }
 
     /** 1.7 {@code landingInfo}: null where a 5 x 5 area of the height map is flat and inside the map. */
-    private @Nullable String landingInfo(int x, int z) {
+    protected @Nullable String landingInfo(int x, int z) {
         if (star == null || star.heightmap == null) return I18n.get("gui.stardar.landing.no_heightmap");
         return landingProblem(star.heightmap, x, z);
     }
@@ -1651,13 +1651,13 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return issue == null ? null : I18n.get(issue);
     }
 
-    private int altitude(int x, int z) {
+    protected int altitude(int x, int z) {
         if (star == null || star.heightmap == null) return -1;
         if (x < 0 || x > 255 || z < 0 || z > 255) return -1;
         return star.heightmap[256 * z + x];
     }
 
-    private static String getBodyDisplayName(@Nullable Body body) {
+    protected static String getBodyDisplayName(@Nullable Body body) {
         if (body == null || body.name == null) return I18n.get("gui.stardar.body.unknown");
         String key = "body." + body.name;
         if (I18n.exists(key)) return I18n.get(key);
@@ -1665,7 +1665,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return body.name.substring(0, 1).toUpperCase(Locale.ROOT) + body.name.substring(1);
     }
 
-    private static int colorArrayToRgb(float @Nullable [] color) {
+    protected static int colorArrayToRgb(float @Nullable [] color) {
         if (color == null || color.length < 3) return 0xFFFFFFFF;
         int r = Mth.clamp((int) (color[0] * 255F), 0, 255);
         int g = Mth.clamp((int) (color[1] * 255F), 0, 255);
@@ -1673,7 +1673,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return 0xFF000000 | r << 16 | g << 8 | b;
     }
 
-    private static int getBodyHierarchyDepth(@Nullable Body body) {
+    protected static int getBodyHierarchyDepth(@Nullable Body body) {
         if (body == null) return 0;
 
         int depth = 0;
@@ -1685,15 +1685,15 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         return depth;
     }
 
-    private static final class BodyPosition {
+    protected static final class BodyPosition {
         float mapU;
         float mapV;
     }
 
-    private record ChildRenderState(Body childBody, float orbitScalePxPerKm, float orbitOffsetU, float orbitOffsetV,
+    protected record ChildRenderState(Body childBody, float orbitScalePxPerKm, float orbitOffsetU, float orbitOffsetV,
                                     boolean moonChild, boolean drawInFrontOfParent) {}
 
-    private record BodyRenderInfo(Body body, float mapU, float mapV, float drawSize) {}
+    protected record BodyRenderInfo(Body body, float mapU, float mapV, float drawSize) {}
 
-    private record BodyLabelRenderInfo(Body body, float topRightAnchorScreenX, float topRightAnchorScreenY) {}
+    protected record BodyLabelRenderInfo(Body body, float topRightAnchorScreenX, float topRightAnchorScreenY) {}
 }

@@ -47,7 +47,7 @@ public class TileEntityXenonThruster extends TileEntityMachineBase implements Pr
     public boolean isOn;
     public float thrustAmount;
 
-    private boolean hasRegistered;
+    protected boolean hasRegistered;
 
     public int fuelCost;
 
@@ -80,7 +80,7 @@ public class TileEntityXenonThruster extends TileEntityMachineBase implements Pr
         if (level instanceof ServerLevel && Orbit.inOrbit(level)) refreshPropulsion();
     }
 
-    private void refreshPropulsion() {
+    protected void refreshPropulsion() {
         if (isFacingPrograde()) {
             registerPropulsion();
             hasRegistered = true;
@@ -122,7 +122,7 @@ public class TileEntityXenonThruster extends TileEntityMachineBase implements Pr
         modulePowerPorts.update(getPorts());
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));

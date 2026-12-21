@@ -11,7 +11,7 @@ import java.util.Random;
 public class MapGenBedrockOil17 extends MapGen17 {
 
     /** {@code EnumDeadPlantType.values().length} in 1.7 (generic, grass, flower, bigflower, fern). */
-    private static final int DEAD_PLANT_TYPES = 5;
+    protected static final int DEAD_PLANT_TYPES = 5;
 
     public record SurfaceScar(Block17 from, Block17 to) {}
     public static final List<SurfaceScar> TEKTO_SCARS = List.of(
@@ -64,7 +64,7 @@ public class MapGenBedrockOil17 extends MapGen17 {
         }
     }
 
-    private final int frequency;
+    protected final int frequency;
 
     public Block17 block = Block17.ORE_BEDROCK_OIL;
     public Block17 replace = Block17.STONE;

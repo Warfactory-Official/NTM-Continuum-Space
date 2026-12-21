@@ -29,10 +29,10 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ItemModOxy extends ItemArmorMod implements IFillableItem {
 
-    private final FluidType fuel;
-    private final int maxFuel;
-    private final int rate;
-    private final int consumption;
+    protected final FluidType fuel;
+    protected final int maxFuel;
+    protected final int rate;
+    protected final int consumption;
 
     public ItemModOxy(int maxFuel, int rate, int consumption, Item.Properties properties) {
         super(ArmorModHandler.plate_only, true, false, false, false, properties);

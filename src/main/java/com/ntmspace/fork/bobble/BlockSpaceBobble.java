@@ -73,7 +73,7 @@ public class BlockSpaceBobble extends BlockTrinket implements TickingBlock {
     /** Client hook: opens HBM's {@code GUIScreenBobble} with the figure's text. Installed by the client start-up. */
     public static Consumer<Type> OPEN_SCREEN = type -> {};
 
-    private static final VoxelShape SHAPE = Block.box(5.5D, 0.0D, 5.5D, 10.5D, 10.0D, 10.5D);
+    protected static final VoxelShape SHAPE = Block.box(5.5D, 0.0D, 5.5D, 10.5D, 10.0D, 10.5D);
 
     public BlockSpaceBobble(Properties properties) {
         super(properties);

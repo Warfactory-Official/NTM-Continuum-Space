@@ -24,11 +24,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public class RenderAntimatter extends GemBER<TileEntityAntimatter, RenderAntimatter.State> {
 
-    private static final WavefrontObj MODEL = WavefrontObj.load(Ids.of("ntmspace", "models/bombs/blomb.obj"));
-    private static final WavefrontObj SPHERE = WavefrontObj.load(Ids.of("hbm", "models/sphere_uv.obj"));
+    protected static final WavefrontObj MODEL = WavefrontObj.load(Ids.of("ntmspace", "models/bombs/blomb.obj"));
+    protected static final WavefrontObj SPHERE = WavefrontObj.load(Ids.of("hbm", "models/sphere_uv.obj"));
     /** 1.7 facing 2 -> 90, 3 -> 270, 4 -> 180, 5 -> 0 (the Balefire Bomb's table). */
-    private static final float[] YAWS = {90F, 270F, 180F, 0F};
-    private static final double SCALE = 0.1;
+    protected static final float[] YAWS = {90F, 270F, 180F, 0F};
+    protected static final double SCALE = 0.1;
 
     @Override
     protected void setup(Gem.Model<State> declaration) {

@@ -56,8 +56,8 @@ public class BlockSpaceLeaves extends CompatBlock {
     /** 1.7 {@code BlockLeaves.updateTick}'s {@code b0}: how many leaf steps a log may be away. */
     public static final int RANGE = 4;
 
-    private final Supplier<? extends Item> leaf;
-    private final Supplier<? extends Item> sapling;
+    protected final Supplier<? extends Item> leaf;
+    protected final Supplier<? extends Item> sapling;
 
     public BlockSpaceLeaves(Properties properties, Supplier<? extends Item> leaf, Supplier<? extends Item> sapling) {
         super(properties);
@@ -111,7 +111,7 @@ public class BlockSpaceLeaves extends CompatBlock {
         return field[index(0, 0, 0)] >= 0;
     }
 
-    private static int index(int dx, int dy, int dz) {
+    protected static int index(int dx, int dy, int dz) {
         int size = 2 * RANGE + 1;
         return ((dx + RANGE) * size + dy + RANGE) * size + dz + RANGE;
     }
@@ -148,7 +148,7 @@ public class BlockSpaceLeaves extends CompatBlock {
         });
     }
 
-    private static void flagNearby(Level level, BlockPos pos, int range) {
+    protected static void flagNearby(Level level, BlockPos pos, int range) {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-range, -range, -range), pos.offset(range, range, range))) {
             BlockState other = level.getBlockState(p);
             if (other.getBlock() instanceof BlockSpaceLeaves && !other.getValue(PERSISTENT) && !other.getValue(CHECK_DECAY)) {

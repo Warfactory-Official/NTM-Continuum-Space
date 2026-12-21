@@ -21,12 +21,12 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     /** hbm-space's {@code WorldConfig.dunaOilSpawn} default. */
     public static final int OIL_SPAWN = 100;
 
-    private final Random session;
+    protected final Random session;
 
-    private final ExperimentalCaves17 caveGenSmall = new ExperimentalCaves17(2, 12, 0.12F);
-    private final ExperimentalCaves17 caveGenV2 = new ExperimentalCaves17(2, 40, 3.0F);
-    private final MapGenPlateau17 genPlateau;
-    private final MapGenBubble oil = new MapGenBubble(OIL_SPAWN);
+    protected final ExperimentalCaves17 caveGenSmall = new ExperimentalCaves17(2, 12, 0.12F);
+    protected final ExperimentalCaves17 caveGenV2 = new ExperimentalCaves17(2, 40, 3.0F);
+    protected final MapGenPlateau17 genPlateau;
+    protected final MapGenBubble oil = new MapGenBubble(OIL_SPAWN);
 
     public final Biome17 plains = new Plains();
     public final Biome17 lowlands = new Lowlands();
@@ -137,7 +137,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenBaseDuna}: no rain, temperature -1, Duna sand over Duna rock. */
-    private abstract static class Duna extends Biome17 {
+    protected abstract static class Duna extends Biome17 {
 
         Duna(float rootHeight, float heightVariation) {
             this.temperature = -1.0F;
@@ -150,7 +150,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenDunaPlains}, "Dunaian Plains". */
-    private final class Plains extends Duna {
+    protected final class Plains extends Duna {
 
         Plains() {
             super(0.125F, 0.05F);
@@ -231,7 +231,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenDunaLowlands}, "Dunaian Lowland Plains". */
-    private static final class Lowlands extends Duna {
+    protected static final class Lowlands extends Duna {
 
         Lowlands() {
             super(-0.6F, 0.01F);
@@ -314,7 +314,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenDunaPolar} ("Dunaian Ice Sheet") and {@code BiomeGenDunaPolarHills} ("Dunaian Polar Mountains"). */
-    private final class Polar extends Duna {
+    protected final class Polar extends Duna {
 
         Polar(float rootHeight, float heightVariation) {
             super(rootHeight, heightVariation);
@@ -398,7 +398,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
      * ferric clay and red terracotta bands over Duna rock. The mesa's two optional features (bryce spires, the high
      * plateau surface) are off, as they were in hbm-space.
      */
-    private final class Hills extends Duna {
+    protected final class Hills extends Duna {
 
         private byte[] field_150621_aC;
         private long seed;
@@ -633,7 +633,7 @@ public class DunaTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** 1.7's {@code BiomeGenRiver} (height -0.5, 0), with vanilla's default surface pass. */
-    private static final class VanillaRiver extends Biome17 {
+    protected static final class VanillaRiver extends Biome17 {
 
         VanillaRiver() {
             this.rootHeight = -0.5F;

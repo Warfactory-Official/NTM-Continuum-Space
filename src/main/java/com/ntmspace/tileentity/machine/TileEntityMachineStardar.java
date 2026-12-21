@@ -60,11 +60,11 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
     public static final int MAP_SIZE = 256;
 
     // The pointing schedule is shared; each dish receives and interpolates its own synchronized target.
-    private static long pointAtTime = 0;
+    protected static long pointAtTime = 0;
 
     // Sent by the server for the client to smoothly lerp to
-    private static float pointYaw;
-    private static float pointPitch;
+    protected static float pointYaw;
+    protected static float pointPitch;
     public float targetYaw;
     public float targetPitch;
 
@@ -76,16 +76,16 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
 
     public boolean radarMode;
 
-    private final float maxSpeedYaw = 0.5F;
+    protected final float maxSpeedYaw = 0.5F;
 
     public int @Nullable [] heightmap;
     public boolean updateHeightmap = false;
     /** The exact body and rough coordinates whose map is being built or displayed. */
-    private ItemVOTVdrive.@Nullable Destination mapped;
-    private @Nullable HeightmapScan scan;
+    protected ItemVOTVdrive.@Nullable Destination mapped;
+    protected @Nullable HeightmapScan scan;
 
     /** Whether the slot holds anything (synced: the remote console draws the drive from it). */
-    private boolean clientHasDrive;
+    protected boolean clientHasDrive;
 
     public TileEntityMachineStardar(BlockPos pos, BlockState state) {
         super(SpaceMachinesD.STARDAR_BE.get(), pos, state, 1);
@@ -156,7 +156,7 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
         return x < min ? min : (x > max ? max : x);
     }
 
-    private void cancelScan() {
+    protected void cancelScan() {
         if (scan != null) {
             scan.cancel();
             scan = null;
@@ -185,7 +185,7 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
         processDrive(target, ix, iz, ix != 0 || iz != 0);
     }
 
-    private void processDrive(String target, int ix, int iz, boolean here) {
+    protected void processDrive(String target, int ix, int iz, boolean here) {
         if (level == null) return;
         DriveBody body = DriveBody.byName(target);
         if (body == null) return;

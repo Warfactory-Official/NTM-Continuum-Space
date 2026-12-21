@@ -20,14 +20,14 @@ import net.minecraft.world.phys.Vec3;
  */
 public class EntityAIBehemothGun extends Goal {
 
-    private final PathfinderMob owner;
-    private LivingEntity target;
-    private final int delay;
-    private int timer;
-    private final int switchAttackDistance;
-    private boolean artilleryMode;
-    private int reloadTimer;
-    private final int reloadDelay;
+    protected final PathfinderMob owner;
+    protected LivingEntity target;
+    protected final int delay;
+    protected int timer;
+    protected final int switchAttackDistance;
+    protected boolean artilleryMode;
+    protected int reloadTimer;
+    protected final int reloadDelay;
 
     public EntityAIBehemothGun(PathfinderMob owner, int delay, int switchAttackDistance, int reloadDelay) {
         this(owner, true, true, delay, switchAttackDistance, reloadDelay);
@@ -85,7 +85,7 @@ public class EntityAIBehemothGun extends Goal {
         this.owner.setYRot(this.owner.getYHeadRot());
     }
 
-    private void fireGatlingBarrage() {
+    protected void fireGatlingBarrage() {
         double xOffset = Math.cos(Math.toRadians(this.owner.getYRot())) * 1.5;
         double zOffset = Math.sin(Math.toRadians(this.owner.getYRot())) * 1.5;
         double yOffset = 10;
@@ -109,7 +109,7 @@ public class EntityAIBehemothGun extends Goal {
         this.owner.playSound(ModSounds.GUN_MINIGUN_FIRE.get(), 15.0F, 1.0F);
     }
 
-    private void fireArtilleryShell() {
+    protected void fireArtilleryShell() {
         if (this.reloadTimer <= 0) {
             EntityArtilleryShell grenade = new EntityArtilleryShell(ModEntities.ARTILLERY_SHELL.get(), this.owner.level());
             grenade.setType(9);

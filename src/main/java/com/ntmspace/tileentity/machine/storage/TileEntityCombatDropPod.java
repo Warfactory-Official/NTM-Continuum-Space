@@ -74,7 +74,7 @@ public class TileEntityCombatDropPod extends TileEntityLoadedBase {
     }
 
     /** 1.7 {@code updateEntity}, run on both sides as 1.7 did. */
-    private void updateEntity(Level level, BlockPos pos, boolean server) {
+    protected void updateEntity(Level level, BlockPos pos, boolean server) {
         prevHatchopen = hatchopen;
         prevHatchopen2 = hatchopen2;
 

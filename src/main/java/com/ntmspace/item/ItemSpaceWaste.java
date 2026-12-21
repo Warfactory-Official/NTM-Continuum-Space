@@ -18,7 +18,7 @@ import net.minecraft.world.item.TooltipFlag;
  */
 public class ItemSpaceWaste extends ItemNuclearWaste {
 
-    private final String className;
+    protected final String className;
 
     public ItemSpaceWaste(Properties properties, String className) {
         super(properties);

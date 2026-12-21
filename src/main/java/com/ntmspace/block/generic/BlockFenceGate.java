@@ -31,8 +31,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BlockFenceGate extends CompatDoorBlock {
 
-    private static final VoxelShape ACROSS_X = Block.box(7.5, 0, 0, 8.5, 16, 16);
-    private static final VoxelShape ACROSS_Z = Block.box(0, 0, 7.5, 16, 16, 8.5);
+    protected static final VoxelShape ACROSS_X = Block.box(7.5, 0, 0, 8.5, 16, 16);
+    protected static final VoxelShape ACROSS_Z = Block.box(0, 0, 7.5, 16, 16, 8.5);
 
     public BlockFenceGate(BlockSetType type, Properties properties) {
         super(type, properties);

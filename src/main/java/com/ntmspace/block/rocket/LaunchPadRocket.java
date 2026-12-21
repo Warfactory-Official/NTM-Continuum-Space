@@ -49,11 +49,11 @@ import net.minecraft.world.phys.BlockHitResult;
 public class LaunchPadRocket extends BlockMultiblockMachine implements ILookOverlay, IEnergyConnectorBlock, IFluidConnectorBlockMK2 {
 
     public static final BooleanProperty LADDER = BooleanProperty.create("ladder");
-    private static final AABB[] LADDER_BOXES = new AABB[4];
-    private static final int[][] TOWER = {{2, -4}, {2, -5}, {2, -6}, {3, -4}, {4, -4}, {3, -6}, {4, -6}};
-    private static final int[][] WALKWAY = walkway();
+    protected static final AABB[] LADDER_BOXES = new AABB[4];
+    protected static final int[][] TOWER = {{2, -4}, {2, -5}, {2, -6}, {3, -4}, {4, -4}, {3, -6}, {4, -6}};
+    protected static final int[][] WALKWAY = walkway();
 
-    private static int[][] walkway() {
+    protected static int[][] walkway() {
         var cells = new int[19][2];
         cells[0] = new int[]{2, -3};
         int next = 1;
@@ -143,13 +143,13 @@ public class LaunchPadRocket extends BlockMultiblockMachine implements ILookOver
         for (int[] cell : WALKWAY) visitTowerCell(core, facing, cell, height + 2, pos, visitor);
     }
 
-    private static void visitTowerCell(BlockPos core, Direction facing, int[] cell, int y,
+    protected static void visitTowerCell(BlockPos core, Direction facing, int[] cell, int y,
                                        BlockPos.MutableBlockPos pos, CellVisitor visitor) {
         visitor.cell(pos.setWithOffset(core, MultiblockMaskTable.worldX(cell[0], y, cell[1], facing), y,
                 MultiblockMaskTable.worldZ(cell[0], y, cell[1], facing)), MASK_NONE);
     }
 
-    private static boolean contains(int[][] cells, int x, int z) {
+    protected static boolean contains(int[][] cells, int x, int z) {
         for (int[] cell : cells) if (cell[0] == x && cell[1] == z) return true;
         return false;
     }
@@ -184,7 +184,7 @@ public class LaunchPadRocket extends BlockMultiblockMachine implements ILookOver
         return super.findClientCore(level, cell);
     }
 
-    private boolean isLadder(BlockGetter level, BlockPos pos, BlockPos from) {
+    protected boolean isLadder(BlockGetter level, BlockPos pos, BlockPos from) {
         if (level instanceof Level world) {
             if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos)) return false;
         } else if (Math.max(Math.abs(pos.getX() - from.getX()), Math.max(Math.abs(pos.getY() - from.getY()),

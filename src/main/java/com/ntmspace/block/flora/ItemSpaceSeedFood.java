@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class ItemSpaceSeedFood extends BlockItem {
 
-    private final String itemKey;
+    protected final String itemKey;
 
     public ItemSpaceSeedFood(Properties properties, Block crop, String id) {
         super(crop, properties);

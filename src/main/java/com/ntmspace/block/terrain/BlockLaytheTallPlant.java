@@ -46,7 +46,7 @@ public class BlockLaytheTallPlant extends BlockTerrainPlant {
 
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
-    private final Supplier<? extends Block> silt;
+    protected final Supplier<? extends Block> silt;
 
     public BlockLaytheTallPlant(Properties properties, Supplier<? extends Block> silt) {
         super(properties);

@@ -52,16 +52,16 @@ public class AtmosphereBlob implements Runnable {
     /** Handler, provides atmosphere information and receives callbacks. */
     protected final AtmosphereProvider handler;
 
-    private static final Map<BlockState, Boolean> FULL_BOUNDS = new ConcurrentHashMap<>();
+    protected static final Map<BlockState, Boolean> FULL_BOUNDS = new ConcurrentHashMap<>();
 
-    private boolean executing;
-    private BlockPos blockPos;
+    protected boolean executing;
+    protected BlockPos blockPos;
 
     /** If true, run depressurization effects on blobbing failure. */
     public boolean runDepress;
     public Direction depressDir = Direction.UP;
 
-    private final LinkedHashMap<BlockPos, Integer> plants = new LinkedHashMap<>();
+    protected final LinkedHashMap<BlockPos, Integer> plants = new LinkedHashMap<>();
 
     public AtmosphereBlob(AtmosphereProvider handler) {
         this.handler = handler;
@@ -107,7 +107,7 @@ public class AtmosphereBlob implements Runnable {
         return FULL_BOUNDS.computeIfAbsent(state, AtmosphereBlob::fullCollision);
     }
 
-    private static boolean fullCollision(BlockState state) {
+    protected static boolean fullCollision(BlockState state) {
         try {
             // as 1.7, asked without a world: a block whose box depends on its neighbours does not count
             VoxelShape shape = state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
@@ -158,13 +158,13 @@ public class AtmosphereBlob implements Runnable {
         }
     }
 
-    private boolean anyNeighbourContained(BlockPos pos) {
+    protected boolean anyNeighbourContained(BlockPos pos) {
         // 1.7 order: UP, DOWN, EAST, WEST, NORTH, SOUTH (any order answers the same)
         return contains(pos.above()) || contains(pos.below()) || contains(pos.east()) || contains(pos.west())
                 || contains(pos.north()) || contains(pos.south());
     }
 
-    private void addSingleBlock(BlockPos blockPos) {
+    protected void addSingleBlock(BlockPos blockPos) {
         if (!graph.contains(blockPos)) {
             graph.add(blockPos, getPositionsToAdd(blockPos));
             if (handler.atmosphereLevel().getBlockState(blockPos).getBlock() instanceof BonemealableBlock) {
@@ -286,7 +286,7 @@ public class AtmosphereBlob implements Runnable {
      * any radius and the fill is certain to fail. 1.7 found that out only after flooding every loaded layer of open air
      * below (on its worker thread); the port, on the server thread, stops at the first such position.
      */
-    private static boolean openToSky(Level level, BlockPos pos) {
+    protected static boolean openToSky(Level level, BlockPos pos) {
         if (level.isOutsideBuildHeight(pos)) return true;
         return pos.getY() >= level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
     }

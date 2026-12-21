@@ -16,15 +16,15 @@ import net.minecraft.world.entity.ai.goal.Goal;
  */
 public class EntityAIStepTowardsTarget extends Goal {
 
-    private final PathfinderMob entity;
-    private final double stepDistance;
-    private final double speed;
-    private final int stepDuration;
-    private final int stepCooldown;
-    private final double minDistance;
-    private int stepTimer;
+    protected final PathfinderMob entity;
+    protected final double stepDistance;
+    protected final double speed;
+    protected final int stepDuration;
+    protected final int stepCooldown;
+    protected final double minDistance;
+    protected int stepTimer;
     /** 1.7 kept its own {@code java.util.Random}, not the entity's. */
-    private final Random random = new Random();
+    protected final Random random = new Random();
 
     public EntityAIStepTowardsTarget(PathfinderMob entity, double stepDistance, double speed, int stepDuration,
                                      int stepCooldown, double minDistance) {

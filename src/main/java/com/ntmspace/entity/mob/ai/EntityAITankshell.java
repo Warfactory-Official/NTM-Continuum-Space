@@ -25,14 +25,14 @@ public class EntityAITankshell extends Goal {
     /** The spent shell the cannon ejects: hbm-space registered it as {@code "TankGa"} on every shot; once here. */
     public static final String CASING = "TankGa";
 
-    private final PathfinderMob owner;
-    private LivingEntity target;
-    private final int delay;
-    private int timer;
-    private final int attackDistance;
-    private boolean artilleryMode;
-    private int reloadTimer;
-    private final int reloadDelay;
+    protected final PathfinderMob owner;
+    protected LivingEntity target;
+    protected final int delay;
+    protected int timer;
+    protected final int attackDistance;
+    protected boolean artilleryMode;
+    protected int reloadTimer;
+    protected final int reloadDelay;
 
     public EntityAITankshell(PathfinderMob owner, int delay, int switchAttackDistance, int reloadDelay) {
         this(owner, true, true, delay, switchAttackDistance, reloadDelay);
@@ -104,7 +104,7 @@ public class EntityAITankshell extends Goal {
                 this.owner.getYHeadRot(), 0F, -1D, 0.6D, 0D, 0.1D, 5F, 10F, SpentCasing.fromName(CASING));
     }
 
-    private void fireArtilleryShell() {
+    protected void fireArtilleryShell() {
         if (this.reloadTimer <= 0) {
             double xOffset = Math.cos(Math.toRadians(this.owner.getYHeadRot())) * 0;
             double zOffset = Math.sin(Math.toRadians(this.owner.getYHeadRot())) * 1.5;

@@ -38,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class MachineAlkylation extends BlockMultiblockMachine implements IEnergyConnectorBlock, IFluidConnectorBlockMK2, ILookOverlay, ICapabilityBlock {
 
-    private static final int[] DIMS = {3, 0, 2, 2, 1, 1};
+    protected static final int[] DIMS = {3, 0, 2, 2, 1, 1};
 
     @Override
     public MachineCaps caps() {

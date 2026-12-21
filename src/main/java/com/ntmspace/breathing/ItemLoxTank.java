@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
  */
 public class ItemLoxTank extends CompatItem {
 
-    private static final int CHARGE = 1000;
+    protected static final int CHARGE = 1000;
 
     public ItemLoxTank(Properties properties) {
         super(properties);

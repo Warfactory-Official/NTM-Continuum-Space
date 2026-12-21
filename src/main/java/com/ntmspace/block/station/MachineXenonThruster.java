@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class MachineXenonThruster extends BlockMultiblockMachine implements IEnergyConnectorBlock, IFluidConnectorBlockMK2, ILookOverlay, ICapabilityBlock {
 
-    private static final int[] DIMS = {1, 1, 0, 1, 1, 1};
+    protected static final int[] DIMS = {1, 1, 0, 1, 1, 1};
 
     @Override
     public MachineCaps caps() {

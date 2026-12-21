@@ -27,12 +27,12 @@ public class EveTerrain17 extends LayeredBodyTerrain17 {
     /** hbm-space's {@code WorldConfig.eveGasSpawn} default. */
     public static final int GAS_SPAWN = 100;
 
-    private final Noise17Perlin crackNoise;
-    private final MapGenVNoise17 noise = new MapGenVNoise17();
-    private final MapGenBubble oil = new MapGenBubble(GAS_SPAWN);
-    private final long sessionSeed;
+    protected final Noise17Perlin crackNoise;
+    protected final MapGenVNoise17 noise = new MapGenVNoise17();
+    protected final MapGenBubble oil = new MapGenBubble(GAS_SPAWN);
+    protected final long sessionSeed;
     /** Stands in for {@code Math.random()} in the surface pass; reseeded per chunk. */
-    private final Random mathRandom = new Random();
+    protected final Random mathRandom = new Random();
 
     public final Biome17 plains = new Eve(0.125F, 0.05F, Surface.PLAINS);
     public final Biome17 ocean = new Eve(-0.6F, 0.01F, Surface.OCEAN);
@@ -94,7 +94,7 @@ public class EveTerrain17 extends LayeredBodyTerrain17 {
         return buffer;
     }
 
-    private void generateCracks(int chunkX, int chunkZ, Primer buffer) {
+    protected void generateCracks(int chunkX, int chunkZ, Primer buffer) {
         int[] biomes = chunkBiomeIds(chunkX, chunkZ);
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
@@ -123,10 +123,10 @@ public class EveTerrain17 extends LayeredBodyTerrain17 {
         }
     }
 
-    private enum Surface { PLAINS, OCEAN, SEISMIC }
+    protected enum Surface { PLAINS, OCEAN, SEISMIC }
 
     /** hbm-space's {@code BiomeGenBaseEve} and its five subclasses' {@code genTerrainBlocks}. */
-    private final class Eve extends Biome17 {
+    protected final class Eve extends Biome17 {
 
         private final Surface surface;
 

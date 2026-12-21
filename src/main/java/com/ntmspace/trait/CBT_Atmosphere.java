@@ -147,7 +147,7 @@ public class CBT_Atmosphere extends CelestialBodyTrait {
         }
     }
 
-    private record Saved(FluidType fluid, double percentage) {}
+    protected record Saved(FluidType fluid, double percentage) {}
 
     static Codec<CBT_Atmosphere> codec() {
         Codec<Saved> entry = RecordCodecBuilder.create(i -> i.group(

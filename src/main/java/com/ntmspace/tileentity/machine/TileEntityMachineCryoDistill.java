@@ -113,7 +113,7 @@ public class TileEntityMachineCryoDistill extends TileEntityMachineBase implemen
         power -= out.power();
     }
 
-    private PortDef[] cachedPowerPorts;
+    protected PortDef[] cachedPowerPorts;
 
     /** 1.7 {@code getInputFluidPorts}: the side cell that takes the air. */
     public static PortDef[] inputFluidPorts(BlockPos core, ForgeDirection dir) {

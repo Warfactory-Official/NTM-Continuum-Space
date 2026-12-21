@@ -15,12 +15,12 @@ public class MunTerrain17 extends CelestialTerrain17 {
     /** {@code SolarSystem.Body.MUN.ordinal()}: the Mun's ore metadata in hbm-space (KERBIN, MUN, ...). */
     public static final byte MUN_META = 2;
 
-    private final Biome17 biome = new BiomeMun();
-    private final MapGenGreg caveGenV3 = new MapGenGreg();
-    private final MapGenRavine rgen = new MapGenRavine();
-    private final MapGenCrater smallCrater = new MapGenCrater(6);
-    private final MapGenCrater largeCrater = new MapGenCrater(64);
-    private final MapGenBubble brine;
+    protected final Biome17 biome = new BiomeMun();
+    protected final MapGenGreg caveGenV3 = new MapGenGreg();
+    protected final MapGenRavine rgen = new MapGenRavine();
+    protected final MapGenCrater smallCrater = new MapGenCrater(6);
+    protected final MapGenCrater largeCrater = new MapGenCrater(64);
+    protected final MapGenBubble brine;
 
     public MunTerrain17(long seed, int brineSpawn) {
         super(seed);

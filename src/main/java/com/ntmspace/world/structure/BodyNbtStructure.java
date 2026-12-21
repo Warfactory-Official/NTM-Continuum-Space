@@ -35,10 +35,10 @@ public class BodyNbtStructure extends Structure {
         return new BodyNbtStructure(settings, spawn, b);
     }));
 
-    private static final Set<String> MISSING = new HashSet<>();
+    protected static final Set<String> MISSING = new HashSet<>();
 
-    private final String spawnName;
-    private final BodyStructures.Body body;
+    protected final String spawnName;
+    protected final BodyStructures.Body body;
 
     public BodyNbtStructure(StructureSettings settings, String spawnName, BodyStructures.Body body) {
         super(settings);

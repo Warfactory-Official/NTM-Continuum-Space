@@ -237,7 +237,7 @@ public class TileEntityDysonLauncher extends TileEntityMachineBase implements IE
     public int getSpinDownTime() { return sunsetOverdrive ? 12 : 68; }
     public long getPowerPerTick() { return MAX_POWER / getSpinUpTime(); }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));
@@ -262,7 +262,7 @@ public class TileEntityDysonLauncher extends TileEntityMachineBase implements IE
     }
 
     /** 1.7 {@code tryLoad}: one swarm member a tick out of the inventory at {@code pos}, while slot 0 holds fewer than four. */
-    private void tryLoad(Level level, DirPos pos) {
+    protected void tryLoad(Level level, DirPos pos) {
         ItemStack held = inventory.getStackInSlot(SLOT_MEMBERS);
         if (!held.isEmpty() && held.getCount() >= MEMBERS_PER_LAUNCH) return;
 

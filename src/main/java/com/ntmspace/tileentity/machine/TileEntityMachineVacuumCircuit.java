@@ -62,7 +62,7 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
     public static final int SLOT_UPGRADE_START = 6;
     public static final int SLOT_UPGRADE_END = 7;
     public static final int SLOT_COUNT = 8;
-    private static final int[] SLOTS = {0, 1, 2, 3, 4};
+    protected static final int[] SLOTS = {0, 1, 2, 3, 4};
 
     public long power;
     public long maxPower = 2_000;
@@ -71,7 +71,7 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
     public int progress;
     public int processTime = 1;
 
-    private @Nullable VacuumCircuitRecipe recipe;
+    protected @Nullable VacuumCircuitRecipe recipe;
     public final RandomSource outputRandom = RandomSource.create();
     public ItemStack display = ItemStack.EMPTY;
 
@@ -157,7 +157,7 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
         return recipe.canFitOutput(0, inventory.getStackInSlot(SLOT_OUTPUT), inventory.getSlotLimit(SLOT_OUTPUT));
     }
 
-    private void consumeAndProduce(VacuumCircuitRecipe recipe) {
+    protected void consumeAndProduce(VacuumCircuitRecipe recipe) {
         var made = recipe.output(outputRandom);
         consumeItems(recipe);
         if (!made.isEmpty()) {
@@ -168,12 +168,12 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
         setChanged();
     }
 
-    private void writeDisplay(ByteBuf output) {
+    protected void writeDisplay(ByteBuf output) {
         output.writeBoolean(recipe != null);
         if (recipe != null) output.writeInt(BuiltInRegistries.ITEM.getId(recipe.previewItem()));
     }
 
-    private void readDisplay(ByteBuf input) {
+    protected void readDisplay(ByteBuf input) {
         display = input.readBoolean() ? new ItemStack(BuiltInRegistries.ITEM.byId(input.readInt()))
                 : ItemStack.EMPTY;
     }
@@ -206,7 +206,7 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
     }
 
     /** 1.7 {@code isItemEqual}: same item and damage. */
-    private static boolean sameItem(ItemStack a, ItemStack b) {
+    protected static boolean sameItem(ItemStack a, ItemStack b) {
         return !a.isEmpty() && !b.isEmpty() && a.getItem() == b.getItem() && a.getDamageValue() == b.getDamageValue();
     }
 
@@ -221,7 +221,7 @@ public class TileEntityMachineVacuumCircuit extends TileEntityMachineBase implem
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) { return isItemValidForSlot(slot, stack); }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 4; }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition);

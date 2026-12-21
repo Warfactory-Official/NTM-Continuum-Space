@@ -38,10 +38,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BlockRubberFarmland extends CompatBlock {
 
     public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 1);
-    private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 15.0D, 16.0D);
+    protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 15.0D, 16.0D);
 
-    private final Supplier<? extends Block> silt;
-    private final Supplier<? extends Block> ccl;
+    protected final Supplier<? extends Block> silt;
+    protected final Supplier<? extends Block> ccl;
 
     public BlockRubberFarmland(Properties properties, Supplier<? extends Block> silt, Supplier<? extends Block> ccl) {
         super(properties);

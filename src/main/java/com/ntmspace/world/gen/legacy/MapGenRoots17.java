@@ -189,7 +189,7 @@ public class MapGenRoots17 extends MapGen17 {
         return data[index] == Block17.FLOWING_WATER || data[index] == Block17.WATER;
     }
 
-    private boolean isTopBlock(Block17[] data, int index, int x, int z, int chunkX, int chunkZ) {
+    protected boolean isTopBlock(Block17[] data, int index, int x, int z, int chunkX, int chunkZ) {
         Biome17 biome = world.biomeAt(x + chunkX * 16, z + chunkZ * 16);
         return data[index] == biome.topBlock;
     }

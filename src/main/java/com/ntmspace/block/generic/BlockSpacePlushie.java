@@ -151,7 +151,7 @@ public class BlockSpacePlushie extends BlockTrinket implements TickingBlock {
         return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Ids.of("ntmspace", "butter"));
     }
 
-    private static void sound(Level level, BlockPos pos, String namespace, String path, float volume, float pitch) {
+    protected static void sound(Level level, BlockPos pos, String namespace, String path, float volume, float pitch) {
         SoundEvent event = BuiltInRegistries.SOUND_EVENT.getOptional(Ids.of(namespace, path)).orElse(null);
         if (event != null) {
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, event, SoundSource.BLOCKS, volume, pitch);

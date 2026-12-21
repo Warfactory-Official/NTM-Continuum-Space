@@ -17,14 +17,14 @@ import org.jetbrains.annotations.Nullable;
  */
 public class CBT_Weather extends CelestialBodyTrait {
 
-    private static final Random WEATHER_RANDOM = new Random();
-    private static final int SAVE_INTERVAL = 200;
-    private static final float LIGHTNING_CLOUD_PRESSURE = 0.5F;
-    private static final float LIGHTNING_HAZE_PRESSURE = 3.0F;
-    private static final float LIGHTNING_OPAQUE_PRESSURE = 5.0F;
-    private static final float CLOUD_LIGHTNING_ACTIVITY = 0.55F;
-    private static final float HAZE_LIGHTNING_ACTIVITY = 0.82F;
-    private static final int[][] LIGHTNING_BIOME_SAMPLES = new int[][] {
+    protected static final Random WEATHER_RANDOM = new Random();
+    protected static final int SAVE_INTERVAL = 200;
+    protected static final float LIGHTNING_CLOUD_PRESSURE = 0.5F;
+    protected static final float LIGHTNING_HAZE_PRESSURE = 3.0F;
+    protected static final float LIGHTNING_OPAQUE_PRESSURE = 5.0F;
+    protected static final float CLOUD_LIGHTNING_ACTIVITY = 0.55F;
+    protected static final float HAZE_LIGHTNING_ACTIVITY = 0.82F;
+    protected static final int[][] LIGHTNING_BIOME_SAMPLES = new int[][] {
         {0, 0},
         {512, 0},
         {-512, 0},
@@ -42,7 +42,7 @@ public class CBT_Weather extends CelestialBodyTrait {
     public float prevThunderStrength;
     public float thunderStrength;
 
-    private long lastUpdateTick = Long.MIN_VALUE;
+    protected long lastUpdateTick = Long.MIN_VALUE;
 
     public long lastUpdateTick() {
         return lastUpdateTick;
@@ -83,7 +83,7 @@ public class CBT_Weather extends CelestialBodyTrait {
         if (dirty) CelestialTraits.markChanged();
     }
 
-    private static float getAtmospherePressure(String body, boolean client) {
+    protected static float getAtmospherePressure(String body, boolean client) {
         CBT_Atmosphere atmosphere = CelestialTraits.getTrait(body, CBT_Atmosphere.class, client);
         return atmosphere != null ? Math.max(0.0F, (float) atmosphere.getPressure()) : 0.0F;
     }
@@ -109,20 +109,20 @@ public class CBT_Weather extends CelestialBodyTrait {
         return Mth.clamp(CLOUD_LIGHTNING_ACTIVITY + cloudMix * (HAZE_LIGHTNING_ACTIVITY - CLOUD_LIGHTNING_ACTIVITY), CLOUD_LIGHTNING_ACTIVITY, HAZE_LIGHTNING_ACTIVITY);
     }
 
-    private static int getStormDuration(Random rand, float lightningSeverity) {
+    protected static int getStormDuration(Random rand, float lightningSeverity) {
         int baseDuration = rand.nextInt(12000) + 3600;
         return Math.max(1200, Mth.floor(baseDuration * (0.95F + lightningSeverity * 0.45F)));
     }
 
-    private static int getRainDuration(Random rand) {
+    protected static int getRainDuration(Random rand) {
         return rand.nextInt(12000) + 12000;
     }
 
-    private static int getClearDuration(Random rand) {
+    protected static int getClearDuration(Random rand) {
         return rand.nextInt(168000) + 12000;
     }
 
-    private static int getThunderClearDuration(Random rand, float lightningSeverity) {
+    protected static int getThunderClearDuration(Random rand, float lightningSeverity) {
         int baseDuration = getClearDuration(rand);
         return Math.max(2400, Mth.floor(baseDuration * (1.05F - lightningSeverity * 0.45F)));
     }
@@ -157,7 +157,7 @@ public class CBT_Weather extends CelestialBodyTrait {
      * snow). Modern biomes say rain with {@code hasPrecipitation}; the snow half has no version-neutral spelling and is not
      * checked. An unloaded level answers true, as 1.7 did.
      */
-    private static boolean sampleCanSpawnLightning(@Nullable ServerLevel level) {
+    protected static boolean sampleCanSpawnLightning(@Nullable ServerLevel level) {
         if (level == null) return true;
         for (int[] sample : LIGHTNING_BIOME_SAMPLES) {
             if (level.getBiome(new BlockPos(sample[0], 64, sample[1])).value().hasPrecipitation()) return true;
@@ -289,7 +289,7 @@ public class CBT_Weather extends CelestialBodyTrait {
         thunderStrength = buf.readFloat();
     }
 
-    private record Saved(boolean raining, boolean thundering, boolean canSpawnLightning, int rainTime, int thunderTime,
+    protected record Saved(boolean raining, boolean thundering, boolean canSpawnLightning, int rainTime, int thunderTime,
                          float prevRain, float rain, float prevThunder, float thunder) {}
 
     static Codec<CBT_Weather> codec() {

@@ -6,10 +6,10 @@ import java.util.Random;
 
 public class SimplexNoiseSampler {
 	protected static final int[][] GRADIENTS = new int[][]{{1, 1, 0}, {-1, 1, 0}, {1, -1, 0}, {-1, -1, 0}, {1, 0, 1}, {-1, 0, 1}, {1, 0, -1}, {-1, 0, -1}, {0, 1, 1}, {0, -1, 1}, {0, 1, -1}, {0, -1, -1}, {1, 1, 0}, {0, -1, 1}, {-1, 1, 0}, {0, -1, -1}};
-	private static final double SQRT_3 = Math.sqrt(3.0D);
-	private static final double SKEW_FACTOR_2D;
-	private static final double UNSKEW_FACTOR_2D;
-	private final int[] permutations = new int[512];
+	protected static final double SQRT_3 = Math.sqrt(3.0D);
+	protected static final double SKEW_FACTOR_2D;
+	protected static final double UNSKEW_FACTOR_2D;
+	protected final int[] permutations = new int[512];
 	public final double originX;
 	public final double originY;
 	public final double originZ;
@@ -32,7 +32,7 @@ public class SimplexNoiseSampler {
 
 	}
 
-	private int getGradient(int hash) {
+	protected int getGradient(int hash) {
 		return this.permutations[hash & 255];
 	}
 
@@ -40,7 +40,7 @@ public class SimplexNoiseSampler {
 		return (double)gArr[0] * x + (double)gArr[1] * y + (double)gArr[2] * z;
 	}
 
-	private double grad(int hash, double x, double y, double z, double distance) {
+	protected double grad(int hash, double x, double y, double z, double distance) {
 		double d = distance - x * x - y * y - z * z;
 		double f;
 		if (d < 0.0D) {

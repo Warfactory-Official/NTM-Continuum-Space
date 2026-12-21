@@ -45,7 +45,7 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
 
     public int threshold = 0;
 
-    private static final int MASS_MULT = 100;
+    protected static final int MASS_MULT = 100;
 
     public TileEntityTransporterRocket(BlockPos pos, BlockState state) {
         super(TransporterBlocks.TRANSPORTER_ROCKET_BE.get(), pos, state, 16, 8, 128_000, 0, 2, 64_000);
@@ -88,7 +88,7 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
         }
     }
 
-    private void tickLaunch() {
+    protected void tickLaunch() {
         launchTicks = Mth.clamp(launchTicks + (hasRocket ? -1 : 1), hasRocket ? -20 : 0, 100);
     }
 
@@ -97,9 +97,9 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
     }
 
     /** 1.7 {@code CelestialBody.getTarget(world, x, z)}: the station's body when in orbit, the level's body otherwise. */
-    private record Target(SolarSystem.Body body, boolean inOrbit) {}
+    protected record Target(SolarSystem.Body body, boolean inOrbit) {}
 
-    private static Target targetOf(Level level, BlockPos pos) {
+    protected static Target targetOf(Level level, BlockPos pos) {
         if (Orbit.inOrbit(level) && level.getServer() != null) {
             OrbitalStation station = OrbitalStation.getStationFromPosition(level.getServer(), pos.getX(), pos.getZ());
             return new Target(station.orbiting, true);
@@ -108,7 +108,7 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
     }
 
     /** 1.7 {@code getAtmosphericDrag(body.getTrait(CBT_Atmosphere.class))}, as the pressure the port's sum takes. */
-    private static double pressureOf(SolarSystem.Body body) {
+    protected static double pressureOf(SolarSystem.Body body) {
         CBT_Atmosphere atmosphere = CelestialTraits.getTrait(body.name, CBT_Atmosphere.class, false);
         return atmosphere == null ? 0 : atmosphere.getPressure();
     }
@@ -121,7 +121,7 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
                 fuelStats.getISP(), from.inOrbit(), to.inOrbit(), pressureOf(from.body()), pressureOf(to.body())));
     }
 
-    private @Nullable FT_Rocket fuelStats() {
+    protected @Nullable FT_Rocket fuelStats() {
         FT_Rocket fuelStats = tanks[8].getTankType().getTrait(FT_Rocket.class);
         if (fuelStats == null) fuelStats = tanks[9].getTankType().getTrait(FT_Rocket.class);
         return fuelStats;
@@ -203,7 +203,7 @@ public class TileEntityTransporterRocket extends TileEntityTransporterBase imple
         output.putInt("threshold", threshold);
     }
 
-    private ForgeDirection dir() {
+    protected ForgeDirection dir() {
         return MachineCore.facing(getBlockState());
     }
 

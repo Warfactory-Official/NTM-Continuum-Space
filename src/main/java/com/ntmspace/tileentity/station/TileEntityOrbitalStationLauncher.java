@@ -67,7 +67,7 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
 
     public RocketStruct rocket = new RocketStruct();
 
-    private @Nullable EntityRideableRocket docked;
+    protected @Nullable EntityRideableRocket docked;
 
     public FluidTankNTM[] tanks;
     public SolidFuelTank solidFuel = new SolidFuelTank();
@@ -205,17 +205,17 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         return docked;
     }
 
-    private boolean hasDrive() {
+    protected boolean hasDrive() {
         return getItem(SLOT_DRIVE).getItem() instanceof ItemVOTVdrive;
     }
 
-    private boolean areTanksFull() {
+    protected boolean areTanksFull() {
         for (FluidTankNTM tank : tanks) if (tank.getTankType() != Fluids.NONE && tank.getFill() < tank.getMaxFill()) return false;
         if (solidFuel.level < solidFuel.max) return false;
         return true;
     }
 
-    private boolean canReachDestination() {
+    protected boolean canReachDestination() {
         // Check that the drive is processed
         if (!ItemVOTVdrive.getProcessed(getItem(SLOT_DRIVE))) {
             return false;
@@ -282,12 +282,12 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         super.preRemoveSideEffects(pos, state);
     }
 
-    private void updateTanks() {
+    protected void updateTanks() {
         if (!rocket.validate()) return;
         TileEntityLaunchPadRocket.updateStorageTanks(rocket, tanks, solidFuel, false);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = TileEntityOrbitalStation.ports(worldPosition);

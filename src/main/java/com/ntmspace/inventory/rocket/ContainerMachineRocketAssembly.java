@@ -36,9 +36,9 @@ public class ContainerMachineRocketAssembly extends CompatContainerMenu {
     public static final int BUTTON_CONSTRUCT = 100;
     public static final int BUTTON_DECONSTRUCT = 101;
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineRocketAssembly assembly;
-    private int layer = 0;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineRocketAssembly assembly;
+    protected int layer = 0;
 
     public ContainerMachineRocketAssembly(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory,
@@ -156,8 +156,8 @@ public class ContainerMachineRocketAssembly extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotLayer}: shown only on its stage's layer. */
-    private class LayerSlot extends Slot {
-        private final int slotLayer;
+    protected class LayerSlot extends Slot {
+        protected final int slotLayer;
 
         LayerSlot(Container container, int index, int x, int y, int layer) {
             super(container, index, x, y);
@@ -176,7 +176,7 @@ public class ContainerMachineRocketAssembly extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotRocketPart}: a part of one type. */
-    private final class PartSlot extends LayerSlot {
+    protected final class PartSlot extends LayerSlot {
         private final PartType type;
 
         PartSlot(Container container, int index, int x, int y, int layer, PartType type) {
@@ -193,7 +193,7 @@ public class ContainerMachineRocketAssembly extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotDrive}. */
-    private final class DriveSlot extends LayerSlot {
+    protected final class DriveSlot extends LayerSlot {
         DriveSlot(Container container, int index, int x, int y, int layer) {
             super(container, index, x, y, layer);
         }

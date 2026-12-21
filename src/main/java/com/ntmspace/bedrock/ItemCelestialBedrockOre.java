@@ -44,7 +44,7 @@ public class ItemCelestialBedrockOre extends ItemBedrockOreGraded {
         }
     }
 
-    private static void line(List<Component> tooltip, String slot, String fallback, BedrockOreType.BedrockOreOutput output) {
+    protected static void line(List<Component> tooltip, String slot, String fallback, BedrockOreType.BedrockOreOutput output) {
         var material = output.material();
         tooltip.add(Component.translatableWithFallback("item.ntmspace.bedrock_ore.output." + slot, fallback,
                 Component.translatableWithFallback("hbmmat." + material.name, material.getDisplayName())

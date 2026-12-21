@@ -24,7 +24,7 @@ public class BlockRubberPlant extends BlockTerrainPlant {
 
     public static final EnumProperty<PlantType.RubberPlant> TYPE = EnumProperty.create("type", PlantType.RubberPlant.class);
 
-    private final Predicate<BlockState> ground;
+    protected final Predicate<BlockState> ground;
 
     public BlockRubberPlant(Properties properties, Predicate<BlockState> ground) {
         super(properties);

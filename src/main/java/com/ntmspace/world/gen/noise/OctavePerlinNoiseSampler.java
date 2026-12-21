@@ -10,10 +10,10 @@ import java.util.stream.IntStream;
 
 public class OctavePerlinNoiseSampler {
 
-	private final PerlinNoiseSampler[] octaveSamplers;
-	private final List<Double> amplitudes;
-	private final double persistence;
-	private final double lacunarity;
+	protected final PerlinNoiseSampler[] octaveSamplers;
+	protected final List<Double> amplitudes;
+	protected final double persistence;
+	protected final double lacunarity;
 
 	public OctavePerlinNoiseSampler(Random random, IntStream octaves) {
 		this(random, octaves.boxed().collect(Collectors.toList()));
@@ -36,7 +36,7 @@ public class OctavePerlinNoiseSampler {
 		return new OctavePerlinNoiseSampler(random, new Pair<>(offset, amplitudes));
 	}
 
-	private static Pair<Integer, List<Double>> calculateAmplitudes(SortedSet<Integer> octaves) {
+	protected static Pair<Integer, List<Double>> calculateAmplitudes(SortedSet<Integer> octaves) {
 		if (octaves.isEmpty()) {
 			throw new IllegalArgumentException("Need some octaves!");
 		} else {
@@ -59,11 +59,11 @@ public class OctavePerlinNoiseSampler {
 		}
 	}
 
-	private OctavePerlinNoiseSampler(Random random, SortedSet<Integer> octaves) {
+	protected OctavePerlinNoiseSampler(Random random, SortedSet<Integer> octaves) {
 		this(random, octaves, Random::new);
 	}
 
-	private OctavePerlinNoiseSampler(Random random, SortedSet<Integer> octaves, LongFunction<Random> randomFunction) {
+	protected OctavePerlinNoiseSampler(Random random, SortedSet<Integer> octaves, LongFunction<Random> randomFunction) {
 		this(random, calculateAmplitudes(octaves), randomFunction);
 	}
 
@@ -106,7 +106,7 @@ public class OctavePerlinNoiseSampler {
 		}
 	}
 
-	private static void skipCalls(Random random) {
+	protected static void skipCalls(Random random) {
 //        random.skip(262);
 	}
 

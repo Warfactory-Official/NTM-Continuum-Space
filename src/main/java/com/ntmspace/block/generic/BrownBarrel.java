@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class BrownBarrel extends CompatBlock implements TickingBlock, BarrelSkin {
 
-    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
+    protected static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
     /** 1.7 {@code tickRate}. */
     public static final int TICK_RATE = 20;
 

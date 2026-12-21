@@ -6,8 +6,8 @@ package com.ntmspace.world.gen.legacy.layer;
  */
 public class GenLayerDiversify17 extends GenLayer17 {
 
-    private final int[] biomes;
-    private final int chance;
+    protected final int[] biomes;
+    protected final int chance;
 
     public GenLayerDiversify17(long seed, GenLayer17 parent, int chance, int... biomes) {
         super(seed);

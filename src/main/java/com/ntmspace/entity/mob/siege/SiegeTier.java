@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 public class SiegeTier {
 
     public static final SiegeTier[] tiers = new SiegeTier[100];
-    private static int nextID = 0;
+    protected static int nextID = 0;
 
     public static int getLength() {
         return nextID;
@@ -45,7 +45,7 @@ public class SiegeTier {
     /** Registry-independent declarations shared with the generated death tables. */
     public record Drop(String itemId, int count) {}
 
-    private final List<Drop> drops = new ArrayList<>();
+    protected final List<Drop> drops = new ArrayList<>();
 
     public float laserBreak = 0F;
     public float laserExplosive = 0F;
@@ -53,7 +53,7 @@ public class SiegeTier {
 
     public @Nullable Consumer<LivingEntity> delegate;
 
-    private SiegeTier(float baseHealth, String name) {
+    protected SiegeTier(float baseHealth, String name) {
         this.id = nextID;
         SiegeTier.tiers[this.id] = this;
         nextID++;
@@ -68,49 +68,49 @@ public class SiegeTier {
         return null;
     }
 
-    private SiegeTier setDT(float dt) {
+    protected SiegeTier setDT(float dt) {
         this.dt = dt;
         return this;
     }
 
-    private SiegeTier setDR(float dr) {
+    protected SiegeTier setDR(float dr) {
         this.dr = dr;
         return this;
     }
 
-    private SiegeTier setDMG(float dmg) {
+    protected SiegeTier setDMG(float dmg) {
         this.damageMod = dmg;
         return this;
     }
 
-    private SiegeTier setSP(float sp) {
+    protected SiegeTier setSP(float sp) {
         this.speedMod = sp;
         return this;
     }
 
-    private SiegeTier setFP() {
+    protected SiegeTier setFP() {
         this.fireProof = true;
         return this;
     }
 
-    private SiegeTier setNF() {
+    protected SiegeTier setNF() {
         this.noFall = true;
         return this;
     }
 
-    private SiegeTier setFF() {
+    protected SiegeTier setFF() {
         this.noFriendlyFire = true;
         return this;
     }
 
-    private SiegeTier setLaser(float breaking, float explosive, boolean incendiary) {
+    protected SiegeTier setLaser(float breaking, float explosive, boolean incendiary) {
         this.laserBreak = breaking;
         this.laserExplosive = explosive;
         this.laserIncendiary = incendiary;
         return this;
     }
 
-    private SiegeTier addDrop(String itemId, int count) {
+    protected SiegeTier addDrop(String itemId, int count) {
         this.drops.add(new Drop(itemId, count));
         return this;
     }

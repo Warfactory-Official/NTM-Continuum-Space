@@ -33,9 +33,9 @@ import net.minecraft.world.level.levelgen.RandomState;
  */
 public abstract class LayeredChunkGenerator extends CompatChunkGenerator {
 
-    private LayeredBodyTerrain17 terrain;
-    private Long sessionSeed;
-    private final Map<Long, CelestialTerrain17.Primer> primers = new LinkedHashMap<>(64, 0.75F, true) {
+    protected LayeredBodyTerrain17 terrain;
+    protected Long sessionSeed;
+    protected final Map<Long, CelestialTerrain17.Primer> primers = new LinkedHashMap<>(64, 0.75F, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<Long, CelestialTerrain17.Primer> eldest) {
             return size() > 32;
@@ -86,10 +86,10 @@ public abstract class LayeredChunkGenerator extends CompatChunkGenerator {
      * per-body fluid ores). While one is unregistered its stand-in is placed, with one warning; the primer keeps the 1.7
      * block either way. (Eve's sea, {@code ntmspace:mercury_block}, is registered by {@code SpaceFluidBlocks}.)
      */
-    private static final Map<Block17, String> STAND_INS = Map.of(
+    protected static final Map<Block17, String> STAND_INS = Map.of(
             Block17.ORE_GAS, "ntmspace:eve_rock");
 
-    private static boolean registered(String id) {
+    protected static boolean registered(String id) {
         return BuiltInRegistries.BLOCK.containsKey(dev.golem.core.Ids.parse(id));
     }
 
@@ -111,7 +111,7 @@ public abstract class LayeredChunkGenerator extends CompatChunkGenerator {
         }
     }
 
-    private BlockState[] column(int x, int z) {
+    protected BlockState[] column(int x, int z) {
         CelestialTerrain17.Primer primer = primer(x >> 4, z >> 4);
         int column = ((x & 15) * 16 + (z & 15)) * 256;
         BlockState[] states = new BlockState[256];
@@ -149,7 +149,7 @@ public abstract class LayeredChunkGenerator extends CompatChunkGenerator {
         return 0;
     }
 
-    private static final class StandIns {
+    protected static final class StandIns {
 
         private static final Map<Block17, BlockState> STATES = new java.util.concurrent.ConcurrentHashMap<>();
 

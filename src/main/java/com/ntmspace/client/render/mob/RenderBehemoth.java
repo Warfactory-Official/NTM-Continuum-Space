@@ -83,7 +83,7 @@ public class RenderBehemoth extends RenderObjMob<EntityWarBehemoth> {
         ps.popPose();
     }
 
-    private static void renderLegIK(PoseStack ps, Parts parts, WavefrontObj m, String leg,
+    protected static void renderLegIK(PoseStack ps, Parts parts, WavefrontObj m, String leg,
                                     double targetFootX, double targetFootY, double targetFootZ) {
         double thighLength = 6.0;
         double shinLength = 8.0;

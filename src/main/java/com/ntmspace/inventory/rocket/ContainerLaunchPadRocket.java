@@ -21,8 +21,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerLaunchPadRocket extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityLaunchPadRocket pad;
+    protected final Container machine;
+    protected final @Nullable TileEntityLaunchPadRocket pad;
 
     public ContainerLaunchPadRocket(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory,

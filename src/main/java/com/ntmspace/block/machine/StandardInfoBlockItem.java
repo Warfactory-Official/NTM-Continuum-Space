@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
  */
 public class StandardInfoBlockItem extends CompatBlockItem {
 
-    private final String key;
+    protected final String key;
 
     public StandardInfoBlockItem(Block block, Properties properties, String id) {
         super(block, properties);

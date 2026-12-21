@@ -21,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.DifficultyInstance;
@@ -59,31 +60,31 @@ import org.jspecify.annotations.Nullable;
 public class EntitySiegeCraft extends EntityUFOBase implements IRadiationImmune {
 
     // 1.7 dataWatcher 12 (tier), 13/14/15 (lock-on), 16 (beam). The tier is synced by index (runtime), saved by name.
-    private static final EntityDataAccessor<Integer> TIER =
+    protected static final EntityDataAccessor<Integer> TIER =
             SynchedEntityData.defineId(EntitySiegeCraft.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Float> LOCK_X =
+    protected static final EntityDataAccessor<Float> LOCK_X =
             SynchedEntityData.defineId(EntitySiegeCraft.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> LOCK_Y =
+    protected static final EntityDataAccessor<Float> LOCK_Y =
             SynchedEntityData.defineId(EntitySiegeCraft.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> LOCK_Z =
+    protected static final EntityDataAccessor<Float> LOCK_Z =
             SynchedEntityData.defineId(EntitySiegeCraft.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Byte> BEAM =
+    protected static final EntityDataAccessor<Byte> BEAM =
             SynchedEntityData.defineId(EntitySiegeCraft.class, EntityDataSerializers.BYTE);
 
-    private int attackCooldown;
-    private int beamCountdown;
+    protected int attackCooldown;
+    protected int beamCountdown;
 
-    private int lifetime = 0;
-    private boolean isRetreating = false;
-    private static final int MAX_LIFETIME = 60 * 4 * 20;
+    protected int lifetime = 0;
+    protected boolean isRetreating = false;
+    protected static final int MAX_LIFETIME = 60 * 4 * 20;
 
     /** 1.7 {@code random.break}, vanilla's item-break sound, played by id (as {@link EntitySiegeUFO}). */
-    private static final net.minecraft.sounds.SoundEvent ITEM_BREAK =
-            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("minecraft", "entity.item.break"));
+    protected static final SoundEvent ITEM_BREAK =
+            SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("minecraft", "entity.item.break"));
 
     /** 1.7 {@code hbm:weapon.stingerLockOn}: HBM's {@code weapon.stingerlockon} sound, which HBM has no registered event for. */
-    private static final net.minecraft.sounds.SoundEvent STINGER_LOCK_ON =
-            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("hbm", "weapon.stingerlockon"));
+    protected static final SoundEvent STINGER_LOCK_ON =
+            SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("hbm", "weapon.stingerlockon"));
 
     public EntitySiegeCraft(EntityType<? extends EntitySiegeCraft> type, Level level) {
         super(type, level);
@@ -355,7 +356,7 @@ public class EntitySiegeCraft extends EntityUFOBase implements IRadiationImmune 
     }
 
     /** 1.7 {@code EntityLiving.canAttackClass}: anything but a creeper or a ghast (exact classes). */
-    private static boolean canAttackClass(Entity e) {
+    protected static boolean canAttackClass(Entity e) {
         return e.getType() != EntityType.CREEPER && e.getType() != EntityType.GHAST;
     }
 

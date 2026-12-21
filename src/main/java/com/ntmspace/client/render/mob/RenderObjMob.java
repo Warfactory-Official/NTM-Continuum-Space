@@ -146,7 +146,7 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     }
 
     /** A body with no parts: the OBJ is drawn in {@link #submitExtra}. */
-    private static final class EmptyModel extends CompatEntityModel<State> {
+    protected static final class EmptyModel extends CompatEntityModel<State> {
         EmptyModel() {
             super(LayerDefinition.create(new MeshDefinition(), 16, 16).bakeRoot());
         }

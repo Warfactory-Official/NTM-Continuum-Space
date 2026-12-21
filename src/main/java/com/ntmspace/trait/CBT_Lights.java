@@ -19,7 +19,7 @@ public class CBT_Lights extends CelestialBodyTrait {
         this.lights = light;
     }
 
-    private CBT_Lights(int lights, boolean isCivilized) {
+    protected CBT_Lights(int lights, boolean isCivilized) {
         this.lights = lights;
         this.isCivilized = isCivilized;
     }

@@ -89,7 +89,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
     public @Nullable RocketStruct rocket;
     public int height;
     // port: the tower as built, which the world's top can cut short of the rocket's height
-    private int tower;
+    protected int tower;
 
     public int towerHeight() {
         return tower;
@@ -106,7 +106,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
         return "container.launchPadRocket";
     }
 
-    private Direction facing() {
+    protected Direction facing() {
         return getBlockState().getValue(LaunchPadRocket.FACING);
     }
 
@@ -154,7 +154,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
     }
 
     /** Fills in the tower with structure cells (1.7 under {@code safeRem}). */
-    private void buildTower(Level level, int newHeight) {
+    protected void buildTower(Level level, int newHeight) {
         LaunchPadRocket block = RocketBlocks.LAUNCH_PAD_ROCKET.get();
         var old = new LongOpenHashSet();
         LaunchPadRocket.visitTower(worldPosition, facing(), tower, (pos, ignored) -> old.add(pos.asLong()));
@@ -175,7 +175,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
                 || height > 8 && intersectsLadder(bounds, block, rot, dir, 2, 3, height + 3);
     }
 
-    private boolean intersectsLadder(AABB bounds, LaunchPadRocket block, ForgeDirection rot, ForgeDirection dir,
+    protected boolean intersectsLadder(AABB bounds, LaunchPadRocket block, ForgeDirection rot, ForgeDirection dir,
                                      int offset, int minY, int maxY) {
         int x = worldPosition.getX() - rot.offsetX * offset - dir.offsetX * 5;
         int z = worldPosition.getZ() - rot.offsetZ * offset - dir.offsetZ * 5;
@@ -202,7 +202,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
     }
 
     /** 1.7 {@code canBlockSeeTheSky(x, y + 2, z)} of the core column. */
-    private boolean isPadObstructed(Level level) {
+    protected boolean isPadObstructed(Level level) {
         return !level.canSeeSky(worldPosition.above(2));
     }
 
@@ -225,7 +225,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
         setItem(SLOT_DRIVE, ItemStack.EMPTY);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     /** 1.7 {@code getPorts}: the 12 + 1 input cells at the back of the pad, for power and every typed tank. */
     public PortDef[] getPorts() {
@@ -238,21 +238,21 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
         return cachedPorts;
     }
 
-    private boolean hasRocket() {
+    protected boolean hasRocket() {
         return ItemCustomRocket.get(getItem(SLOT_ROCKET)) != null;
     }
 
-    private boolean hasDrive() {
+    protected boolean hasDrive() {
         return getItem(SLOT_DRIVE).getItem() instanceof ItemVOTVdrive;
     }
 
-    private boolean areTanksFull() {
+    protected boolean areTanksFull() {
         for (FluidTankNTM tank : tanks) if (tank.getTankType() != Fluids.NONE && tank.getFill() < tank.getMaxFill()) return false;
         if (solidFuel.level < solidFuel.max) return false;
         return true;
     }
 
-    private boolean canReachDestination() {
+    protected boolean canReachDestination() {
         // Check that the drive is processed
         if (!ItemVOTVdrive.getProcessed(getItem(SLOT_DRIVE))) {
             return false;
@@ -279,7 +279,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
         return hasRocket() && hasDrive() && power >= maxPower * 0.75 && areTanksFull() && canReachDestination();
     }
 
-    private void updateTanks() {
+    protected void updateTanks() {
         if (!hasRocket()) return;
 
         RocketStruct rocket = ItemCustomRocket.get(getItem(SLOT_ROCKET));
@@ -340,7 +340,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
      * 1.7's numeric fluid id for the sort: HBM's 1.7 ids, and hbm-space's hydrazine, which it declared after every 1.7
      * fluid (so above them).
      */
-    private static int order(FluidType type) {
+    protected static int order(FluidType type) {
         if (type == Fluids.NONE) return 0;
         if (type == SpaceFluids.HYDRAZINE) return Integer.MAX_VALUE / 2;
         int legacy = Fluids.legacyId(type);

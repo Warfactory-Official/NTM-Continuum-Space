@@ -74,7 +74,7 @@ public class BlockOrbitalStationLauncher extends BlockOrbitalStation {
     }
 
     /** 1.7 {@code standardOpenBehavior}: the multiblock's menu. */
-    private InteractionResult openMenu(BlockState state, Level level, BlockPos corePos, Player player, BlockHitResult hit) {
+    protected InteractionResult openMenu(BlockState state, Level level, BlockPos corePos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(corePos) instanceof net.minecraft.world.MenuProvider menu)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         dev.golem.core.gui.Menus.openWithPos(serverPlayer, menu, corePos);

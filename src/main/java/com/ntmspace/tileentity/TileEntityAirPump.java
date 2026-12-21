@@ -36,25 +36,25 @@ import org.jetbrains.annotations.Nullable;
  */
 public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidStandardReceiverMK2, AtmosphereProvider {
 
-    private int onTicks = 0;
-    private boolean registered = false;
+    protected int onTicks = 0;
+    protected boolean registered = false;
 
     // Bubble registration wait, so it has time to fill out the bubble before running (for recovering fill in a chunk that just loaded)
-    private int recovering = 0;
+    protected int recovering = 0;
 
-    private @Nullable AtmosphereBlob currentBlob;
-    private int airFill = 0; // How many blocks are filled with air in the blob
-    private int wasteFill = 0; // How many air blocks worth of waste gas has been produced
-    private int bonusFill = 0; // How much waste gas has been returned, is consumed before the tank
+    protected @Nullable AtmosphereBlob currentBlob;
+    protected int airFill = 0; // How many blocks are filled with air in the blob
+    protected int wasteFill = 0; // How many air blocks worth of waste gas has been produced
+    protected int bonusFill = 0; // How much waste gas has been returned, is consumed before the tank
 
     public final FluidTankNTM tank = new FluidTankNTM(Fluids.OXYGEN, 16000);
 
-    private final Random rand = new Random();
+    protected final Random rand = new Random();
 
     /** Used for synchronizing printable info. */
     public @Nullable CBT_Atmosphere currentAtmosphere;
 
-    private @Nullable CO2Scrubber scrubber;
+    protected @Nullable CO2Scrubber scrubber;
 
     /** Client: draws the vent's gas plume (set by the client start-up; the plume is HBM's cooling-tower particle). */
     public static volatile @Nullable BiConsumer<TileEntityAirPump, Integer> CLIENT_PARTICLES;
@@ -91,7 +91,7 @@ public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidSta
         }
     }
 
-    private void updateServer(Level level) {
+    protected void updateServer(Level level) {
         setupFluidPorts(getPorts());
         updatePortFIFO();
         if (onTicks > 0) onTicks--;
@@ -162,7 +162,7 @@ public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidSta
         networkPackNT();
     }
 
-    private void consumeFromTank(int amount) {
+    protected void consumeFromTank(int amount) {
         int bonusConsumption = Mth.clamp(amount, 0, bonusFill);
         bonusFill -= bonusConsumption;
         amount -= bonusConsumption;
@@ -234,7 +234,7 @@ public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidSta
         return new FluidTankNTM[] {tank};
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     /** 1.7 {@code TilePortShapes.around}: the vent takes its gas on all six sides, and has no power port. */
     public PortDef[] getPorts() {

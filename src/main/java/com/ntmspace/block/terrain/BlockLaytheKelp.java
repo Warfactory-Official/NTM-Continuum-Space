@@ -22,7 +22,7 @@ public class BlockLaytheKelp extends BlockTerrainPlant {
 
     public static final BooleanProperty TOP = BooleanProperty.create("top");
 
-    private final Supplier<? extends Block> silt;
+    protected final Supplier<? extends Block> silt;
 
     public BlockLaytheKelp(Properties properties, Supplier<? extends Block> silt) {
         super(properties);

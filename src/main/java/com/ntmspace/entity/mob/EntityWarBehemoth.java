@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 public class EntityWarBehemoth extends CompatMonster {
 
     /** 1.7 dataWatcher 19: the attack target's entity id (0 for none), for the aiming renderer. */
-    private static final EntityDataAccessor<Integer> TARGET_ID =
+    protected static final EntityDataAccessor<Integer> TARGET_ID =
             SynchedEntityData.defineId(EntityWarBehemoth.class, EntityDataSerializers.INT);
 
     public float aimPitch;

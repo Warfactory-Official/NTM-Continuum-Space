@@ -96,7 +96,7 @@ public class TileEntityMachineMilkReformer extends TileEntityMachineBase impleme
         tanks[3].setFill(tanks[3].getFill() + OUTPUT_CREAM);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition);

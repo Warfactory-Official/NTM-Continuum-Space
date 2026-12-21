@@ -99,15 +99,15 @@ public class BodyDungeonStructure extends Structure {
         return new BodyDungeonStructure(settings, kind, b);
     }));
 
-    private static Populate17.@Nullable Body populateBody(String id) {
+    protected static Populate17.@Nullable Body populateBody(String id) {
         for (Populate17.Body body : Populate17.Body.values()) {
             if (body.name().toLowerCase(Locale.ROOT).equals(id)) return body;
         }
         return null;
     }
 
-    private final Kind kind;
-    private final Populate17.Body body;
+    protected final Kind kind;
+    protected final Populate17.Body body;
 
     public BodyDungeonStructure(StructureSettings settings, Kind kind, Populate17.Body body) {
         super(settings);
@@ -223,7 +223,7 @@ public class BodyDungeonStructure extends Structure {
 
     // ------------------------------------------------------------------------------------------------ how
 
-    private static final Map<String, LegacyDungeonWorld.Result> CACHE = new LinkedHashMap<>(64, 0.75F, true) {
+    protected static final Map<String, LegacyDungeonWorld.Result> CACHE = new LinkedHashMap<>(64, 0.75F, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, LegacyDungeonWorld.Result> eldest) {
             return size() > 32;
@@ -323,10 +323,10 @@ public class BodyDungeonStructure extends Structure {
     /** One built dungeon: kind, body, 1.7 site and random state; every chunk of its box rebuilds the run and copies its share. */
     public static class Piece extends StructurePiece {
 
-        private final Kind kind;
-        private final Populate17.Body body;
-        private final Site site;
-        private final int y;
+        protected final Kind kind;
+        protected final Populate17.Body body;
+        protected final Site site;
+        protected final int y;
 
         public Piece(Kind kind, Populate17.Body body, Site site, int y, BoundingBox box) {
             super(SpaceStructureTypes.BODY_DUNGEON_PIECE.get(), 0, box);

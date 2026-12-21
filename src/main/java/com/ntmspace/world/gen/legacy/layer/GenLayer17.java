@@ -13,9 +13,9 @@ package com.ntmspace.world.gen.legacy.layer;
  */
 public abstract class GenLayer17 {
 
-    private long worldGenSeed;
+    protected long worldGenSeed;
     protected GenLayer17 parent;
-    private long chunkSeed;
+    protected long chunkSeed;
     protected long baseSeed;
 
     protected GenLayer17(long seed) {

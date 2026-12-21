@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class MachineHTRFNeo extends BlockMultiblockMachine implements IEnergyConnectorBlock, IFluidConnectorBlockMK2, ILookOverlay {
 
-    private static final int[] DIMS = {2, 2, 2, 2, 11, 9};
+    protected static final int[] DIMS = {2, 2, 2, 2, 11, 9};
 
     public MachineHTRFNeo(Properties properties) {
         super(properties);

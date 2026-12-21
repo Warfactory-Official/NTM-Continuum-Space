@@ -20,8 +20,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerDriveProcessor extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineDriveProcessor te;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineDriveProcessor te;
 
     public ContainerDriveProcessor(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory,

@@ -113,42 +113,42 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         TRANSFER,   // Flying in space!
     }
 
-    private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> TIMER = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<ItemStack> DRIVE = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<ItemStack> ROCKET = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<Float> PITCH = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.FLOAT);
+    protected static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> TIMER = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<ItemStack> DRIVE = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.ITEM_STACK);
+    protected static final EntityDataAccessor<ItemStack> ROCKET = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.ITEM_STACK);
+    protected static final EntityDataAccessor<Float> PITCH = SynchedEntityData.defineId(EntityRideableRocket.class, EntityDataSerializers.FLOAT);
 
     public @Nullable ItemStack navDrive;
 
     public @Nullable EntityRideableRocketDummy capDummy;
 
-    private int stateTimer = 0;
+    protected int stateTimer = 0;
 
     /** 1.7 {@code sizeSet}: false until the first server tick after construction or a load. */
-    private boolean sizeSet = false;
+    protected boolean sizeSet = false;
     public int decoupleTimer = 0;
     public int shroudTimer = 0;
 
     public int forceExitTimer = 0;
 
-    private double rocketVelocity = 0;
+    protected double rocketVelocity = 0;
 
-    private @Nullable AudioWrapper audio;
+    protected @Nullable AudioWrapper audio;
 
-    private RocketState lastState = RocketState.AWAITING;
+    protected RocketState lastState = RocketState.AWAITING;
 
-    private boolean engineSoundActive;
-    private int vibrationDecoupleTimer;
+    protected boolean engineSoundActive;
+    protected int vibrationDecoupleTimer;
 
-    private boolean willExplode = false;
+    protected boolean willExplode = false;
 
-    private int satFreq = 0;
-    private @Nullable SatelliteOrbit satOrbit;
+    protected int satFreq = 0;
+    protected @Nullable SatelliteOrbit satOrbit;
 
-    private @Nullable TileEntityOrbitalStation targetPort;
+    protected @Nullable TileEntityOrbitalStation targetPort;
 
-    private @Nullable Destination destinationOverride; // for pod recalls, will ignore the current drive if set
+    protected @Nullable Destination destinationOverride; // for pod recalls, will ignore the current drive if set
 
     public @Nullable LivingEntity thrower;
 
@@ -156,18 +156,18 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     public boolean preview;
 
     /** 1.7's rocket pitch (0 upright, 90 lying), the server's value; the client interpolates it. */
-    private float pitch;
-    private float pitchO;
+    protected float pitch;
+    protected float pitchO;
 
     /** The cached rocket of the synched stack (rebuilt when the stack changes). */
-    private @Nullable ItemStack rocketStackFor;
-    private @Nullable RocketStruct rocketCache;
+    protected @Nullable ItemStack rocketStackFor;
+    protected @Nullable RocketStruct rocketCache;
 
     /** Client: where the rocket was when the contrail last ran (1.7 lastTickPos). */
-    private double contrailX, contrailY, contrailZ;
-    private boolean contrailStarted;
+    protected double contrailX, contrailY, contrailZ;
+    protected boolean contrailStarted;
 
-    private final EntityChunkLoader chunkLoader = new EntityChunkLoader(this, 1);
+    protected final EntityChunkLoader chunkLoader = new EntityChunkLoader(this, 1);
 
     public EntityRideableRocket(EntityType<? extends EntityRideableRocket> type, Level level) {
         super(type, level);
@@ -275,7 +275,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         }
     }
 
-    private ItemStack payload(RocketStruct rocket) {
+    protected ItemStack payload(RocketStruct rocket) {
         var stack = new ItemStack(rocket.capsule.item());
         if (satOrbit != null) SpaceSatellites.ORBIT.set(stack, satOrbit);
         return stack;
@@ -622,7 +622,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     }
 
     /** Public rocket sound envelopes on the server, separate from client audio and gameplay clocks. */
-    private void tickSoundVibrations() {
+    protected void tickSoundVibrations() {
         var state = getState();
         var station = state == RocketState.TRANSFER
                 ? OrbitalStation.getStationFromPosition(level().getServer(), (int) getX(), (int) getZ()) : null;
@@ -643,7 +643,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     }
 
     /** 1.7 {@code EntityThrowableNT}'s step: a block ray along {@code motion * motionMult}, then the move. */
-    private void serverMove() {
+    protected void serverMove() {
         chunkLoader.tick();
 
         double mult = motionMult();
@@ -677,7 +677,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
      * 1.7 {@code sizeSet}: on its first tick a parked rocket docks itself to the station port or launcher it stands on
      * (after a reload; the port forgets its craft).
      */
-    private void redock() {
+    protected void redock() {
         BlockPos at = BlockPos.containing(getX(), getY() + getBbHeight() - 1.0D, getZ());
         BlockPos core = com.hbm.blocks.multiblock.MultiblockSurface.coreOfAny(level(), at);
         if (core == null) return;
@@ -696,7 +696,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         void accept(Level level, BlockPos core, EntityRideableRocket rocket);
     }
 
-    private long pilotJumpTime = Long.MIN_VALUE;
+    protected long pilotJumpTime = Long.MIN_VALUE;
 
     /** The pilot holds jump this tick (sent by the client, {@link RocketInputs}). */
     public void pilotJumped() {
@@ -704,11 +704,11 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     }
 
     /** 1.7 {@code rider.isJumping}: the server learnt it from the vehicle input packet; here the client says so. */
-    private boolean isJumping(LivingEntity entity) {
+    protected boolean isJumping(LivingEntity entity) {
         return entity instanceof Player && pilotJumpTime >= level().getGameTime() - 1;
     }
 
-    private double heightValue(int x, int z) {
+    protected double heightValue(int x, int z) {
         return level().getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
     }
 
@@ -725,7 +725,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     // ---------------------------------------------------------------------------------------- crew
 
     /** 1.7 world-tick sneak control, before the pilot's own ride tick. */
-    private void exitControl(@Nullable Entity rider) {
+    protected void exitControl(@Nullable Entity rider) {
         if (rider instanceof Player player && heldSneak(player)) {
             if (canExitCapsule() || forceExitTimer >= 60) {
                 player.stopRiding();
@@ -744,7 +744,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         }
     }
 
-    private static boolean heldSneak(Player rider) {
+    protected static boolean heldSneak(Player rider) {
         return rider instanceof ServerPlayer player && Compat.clientSneakHeld(player);
     }
 
@@ -903,7 +903,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         }
     }
 
-    private void spawnAtLocationCompat(ItemStack stack) {
+    protected void spawnAtLocationCompat(ItemStack stack) {
         if (level() instanceof ServerLevel server) spawnAtLocation(server, stack);
     }
 
@@ -991,7 +991,7 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
     }
 
     /** 1.7 {@code EntityMissileBaseNT.spawnContrailWithOffset}: puffs along the last step, thrown back along the axis. */
-    private void spawnContrailWithOffset(double offsetX, double offsetY, double offsetZ) {
+    protected void spawnContrailWithOffset(double offsetX, double offsetY, double offsetZ) {
         Vec3 step = new Vec3(contrailX - getX(), contrailY - getY(), contrailZ - getZ());
         double len = step.length();
         Vec3 vec = step.normalize();
@@ -1011,13 +1011,13 @@ public class EntityRideableRocket extends CompatEntity implements StationDock, I
         }
     }
 
-    private static Vec3 rotateY(Vec3 v, double angle) {
+    protected static Vec3 rotateY(Vec3 v, double angle) {
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
         return new Vec3(v.x * cos + v.z * sin, v.y, v.z * cos - v.x * sin);
     }
 
-    private static Vec3 rotateZ(Vec3 v, double angle) {
+    protected static Vec3 rotateZ(Vec3 v, double angle) {
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
         return new Vec3(v.x * cos + v.y * sin, v.y * cos - v.x * sin, v.z);

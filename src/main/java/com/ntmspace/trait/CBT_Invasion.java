@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Random;
 import java.util.UUID;
 import com.hbm.entity.mob.EntityUFO;
 import com.ntmspace.entity.missile.CombatDropPods;
@@ -73,7 +74,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
     public int podCooldown = 0;
     public boolean bossSpawned = false;
     public boolean warningPlayed;
-    private @Nullable ServerBossEvent bar;
+    protected @Nullable ServerBossEvent bar;
 
     public CBT_Invasion() {}
 
@@ -106,7 +107,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
         if (effects != null) effects.warning();
     };
     /** 1.7 kept a {@code new Random()} per trait object; the client's traits are re-made on every sync, so one is shared. */
-    private static final java.util.Random CLIENT_RANDOM = new java.util.Random();
+    protected static final Random CLIENT_RANDOM = new Random();
 
     @Override
     public void update(boolean remote, String body) {
@@ -125,7 +126,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
         serverUpdate(body, false);
     }
 
-    private void serverUpdate(String body, boolean maintainBar) {
+    protected void serverUpdate(String body, boolean maintainBar) {
         prepare();
         CelestialTraits.markChanged();
         if (maintainBar) {
@@ -185,7 +186,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
         return null;
     }
 
-    private void advanceWave(ServerLevel level) {
+    protected void advanceWave(ServerLevel level) {
         wave++;
         kills = 0;
         broadcast(level, "Wave " + (wave == 4 ? "FINAL" : wave) + " is starting!", ChatFormatting.GOLD);
@@ -226,7 +227,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
         }
     }
 
-    private static void broadcast(ServerLevel level, String text, ChatFormatting color) {
+    protected static void broadcast(ServerLevel level, String text, ChatFormatting color) {
         for (ServerPlayer player : level.players()) {
             player.sendSystemMessage(Component.literal(text).withStyle(color, ChatFormatting.BOLD));
         }
@@ -327,7 +328,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
         if (!isInvading && !warningPlayed) CLIENT_WARNING.run();
     }
 
-    private record Saved(int wave, int kills, int killreq, double waveTime, boolean isInvading, boolean warningPlayed,
+    protected record Saved(int wave, int kills, int killreq, double waveTime, boolean isInvading, boolean warningPlayed,
                          int podBurst, int podCooldown, boolean bossSpawned) {}
 
     static Codec<CBT_Invasion> codec() {

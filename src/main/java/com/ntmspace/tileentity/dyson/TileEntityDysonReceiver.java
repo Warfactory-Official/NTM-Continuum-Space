@@ -70,7 +70,7 @@ public class TileEntityDysonReceiver extends TileEntityMachineBase {
     public int swarmConsumers;
     public int beamLength;
 
-    private AudioWrapper audio;
+    protected AudioWrapper audio;
 
     /** Client effects (the flares over the dish), installed by the client. */
     public static volatile java.util.function.Consumer<TileEntityDysonReceiver> CLIENT_EFFECTS = null;
@@ -137,7 +137,7 @@ public class TileEntityDysonReceiver extends TileEntityMachineBase {
     }
 
     /** 1.7 light opacity above 0 (multiblock cells have none, as 1.7's {@code BlockDummyable}s). */
-    private static boolean blocksLight17(Level level, BlockPos pos) {
+    protected static boolean blocksLight17(Level level, BlockPos pos) {
         return LightLevels.opacity(level, pos) > 0;
     }
 
@@ -245,7 +245,7 @@ public class TileEntityDysonReceiver extends TileEntityMachineBase {
         }
     }
 
-    private void stopAudio() {
+    protected void stopAudio() {
         if (audio != null) {
             audio.stopSound();
             audio = null;

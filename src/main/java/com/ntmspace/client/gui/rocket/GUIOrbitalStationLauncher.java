@@ -8,6 +8,7 @@ import com.ntmspace.rocket.ItemVOTVdrive;
 import com.ntmspace.rocket.RocketStruct;
 import com.ntmspace.rocket.RocketTarget;
 import com.ntmspace.tileentity.station.TileEntityOrbitalStationLauncher;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import dev.golem.core.gui.MouseInput;
@@ -31,13 +32,13 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIOrbitalStationLauncher extends CompatContainerScreen<ContainerOrbitalStationLauncher> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_orbital_launcher.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_orbital_launcher.png");
 
-    private final RocketPreview preview = new RocketPreview();
+    protected final RocketPreview preview = new RocketPreview();
 
-    private double currentOffset = 0;
-    private double currentScale = 1;
-    private long lastTime = 0;
+    protected double currentOffset = 0;
+    protected double currentScale = 1;
+    protected long lastTime = 0;
 
     public GUIOrbitalStationLauncher(ContainerOrbitalStationLauncher menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 192, 224);
@@ -49,13 +50,13 @@ public class GUIOrbitalStationLauncher extends CompatContainerScreen<ContainerOr
         lastTime = System.nanoTime();
     }
 
-    private RocketStruct rocket() {
+    protected RocketStruct rocket() {
         TileEntityOrbitalStationLauncher machine = menu.getLauncher();
         return machine != null ? machine.rocket : new RocketStruct();
     }
 
     /** 1.7 {@code checkClick} in screen coordinates. */
-    private boolean checkClick(double x, double y, int left, int top, int width, int height) {
+    protected boolean checkClick(double x, double y, int left, int top, int width, int height) {
         return leftPos + left <= x && leftPos + left + width > x && topPos + top < y && topPos + top + height >= y;
     }
 
@@ -163,7 +164,7 @@ public class GUIOrbitalStationLauncher extends CompatContainerScreen<ContainerOr
         return handled || super.mouseClicked(event, doubleClick);
     }
 
-    private void setLayer(int layer) {
+    protected void setLayer(int layer) {
         menu.setLayer(layer);
         Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, layer);
     }

@@ -25,8 +25,8 @@ public class EntityScrapFish extends EntityFish implements IEntityEnumMulti {
         HORROR,
     }
 
-    private static final ScrapFish[] VARIANTS = ScrapFish.values();
-    private static final EntityDataAccessor<Byte> VARIANT =
+    protected static final ScrapFish[] VARIANTS = ScrapFish.values();
+    protected static final EntityDataAccessor<Byte> VARIANT =
             SynchedEntityData.defineId(EntityScrapFish.class, EntityDataSerializers.BYTE);
 
     public EntityScrapFish(EntityType<? extends EntityScrapFish> type, Level level) {

@@ -25,8 +25,8 @@ import org.jspecify.annotations.Nullable;
 public class TileEntityCondenserPoweredSpace extends TileEntityCondenserPowered
         implements DamagedMachines.Damageable, INBTTileEntityTransformable {
 
-    private @Nullable Object lastExplosion;
-    private final List<AStack> repair = new ArrayList<>();
+    protected @Nullable Object lastExplosion;
+    protected final List<AStack> repair = new ArrayList<>();
 
     public TileEntityCondenserPoweredSpace(BlockPos pos, BlockState state) {
         super(pos, state);

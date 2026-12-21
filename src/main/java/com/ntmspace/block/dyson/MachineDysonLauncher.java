@@ -41,7 +41,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class MachineDysonLauncher extends BlockMultiblockMachine implements ILookOverlay, IEnergyConnectorBlock {
 
     /** {along dir, up, dims...} of each 1.7 box, in 1.7's order. */
-    private static final int[][] BOXES = {
+    protected static final int[][] BOXES = {
             // LEG FUCKER
             {6, 14, 0, 14, 1, 0, 6, -5},
             {6, 14, 0, 14, 1, 0, -5, 6},
@@ -91,11 +91,11 @@ public class MachineDysonLauncher extends BlockMultiblockMachine implements ILoo
     @Override public int[] getDimensions() { return new int[] {16, 0, 8, 0, 0, 0}; }
     @Override public int getOffset() { return 0; }
 
-    private static BlockPos origin(BlockPos core, ForgeDirection dir, int[] box) {
+    protected static BlockPos origin(BlockPos core, ForgeDirection dir, int[] box) {
         return core.offset(dir.offsetX * box[0], box[1], dir.offsetZ * box[0]);
     }
 
-    private static int[] dims(int[] box) {
+    protected static int[] dims(int[] box) {
         return new int[] {box[2], box[3], box[4], box[5], box[6], box[7]};
     }
 
@@ -159,7 +159,7 @@ public class MachineDysonLauncher extends BlockMultiblockMachine implements ILoo
     }
 
     /** 1.7 {@code onBlockActivated}: always handled (1.7 returned true), even when nothing happened. */
-    private InteractionResult interact(Level level, BlockPos pos, Player player, ItemStack held) {
+    protected InteractionResult interact(Level level, BlockPos pos, Player player, ItemStack held) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) return InteractionResult.SUCCESS;
         if (!(MultiblockSurface.coreEntity(level, pos) instanceof TileEntityDysonLauncher launcher)) return InteractionResult.FAIL;

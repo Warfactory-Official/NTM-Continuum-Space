@@ -62,21 +62,21 @@ import org.jspecify.annotations.Nullable;
 public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         implements IControlReceiver, IFluidStandardTransceiverMK2, IFluidMultiUserMK2, WorldlyContainer {
 
-    private String name = "Transporter";
+    protected String name = "Transporter";
 
     public final FluidTankNTM[] tanks;
 
     // The transporter we're sending our contents to
     protected @Nullable TileEntityTransporterBase linkedTransporter;
-    private @Nullable TransporterInfo linkedTransporterInfo;
+    protected @Nullable TransporterInfo linkedTransporterInfo;
 
-    private final int inputSlotMax;
-    private final int outputSlotMax;
+    protected final int inputSlotMax;
+    protected final int outputSlotMax;
 
-    private final int inputTankMax;
-    private final int outputTankMax;
+    protected final int inputTankMax;
+    protected final int outputTankMax;
 
-    private @Nullable ChunkLoaderTicket ticket;
+    protected @Nullable ChunkLoaderTicket ticket;
 
     protected TileEntityTransporterBase(BlockEntityType<?> type, BlockPos pos, BlockState state, int slotCount, int tankCount, int tankSize,
                                         int extraSlots, int extraTanks, int extraTankSize) {
@@ -185,7 +185,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
     }
 
     /** 1.7 {@code FluidTank.setType(in, slots)} with in == out: an identifier in the slot retypes the tank (and empties it). */
-    private void setType(FluidTankNTM tank, int slot) {
+    protected void setType(FluidTankNTM tank, int slot) {
         ItemStack id = inventory.getStackInSlot(slot);
         if (id.isEmpty() || !(id.getItem() instanceof IItemFluidId identifier)) return;
         tank.setTankTypeByIdentifier(identifier.getType(null, 0, 0, 0, id));
@@ -195,7 +195,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
      * 1.7 {@code InventoryUtil.tryAddItemToInventory} on the target's raw slots (no slot rules): first onto matching stacks
      * in {@code start..end}, then the rest into the first empty slot. Returns what is left.
      */
-    private static ItemStack tryAddItemToInventory(TileEntityTransporterBase target, int start, int end, ItemStack stack) {
+    protected static ItemStack tryAddItemToInventory(TileEntityTransporterBase target, int start, int end, ItemStack stack) {
         ItemStack rest = stack.copy();
         for (int i = start; i <= end && !rest.isEmpty(); i++) {
             ItemStack held = target.inventory.getStackInSlot(i);
@@ -219,7 +219,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         return rest;
     }
 
-    private void updatePorts() {
+    protected void updatePorts() {
         setupFluidPorts(getFluidPorts());
         updatePortFIFO();
         if (fuelPorts == null) {
@@ -233,12 +233,12 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
     }
 
     /** 1.7 {@code updateConnections}: one item a tick in from {@link #getInsertPos}, one out to {@link #getExtractPos}. */
-    private void updateConnections() {
+    protected void updateConnections() {
         for (DirPos pos : getInsertPos()) tryLoad(pos.getPos(), pos.getDir());
         for (DirPos pos : getExtractPos()) tryUnload(pos.getPos(), pos.getDir());
     }
 
-    private void tryLoad(BlockPos pos, ForgeDirection dir) {
+    protected void tryLoad(BlockPos pos, ForgeDirection dir) {
         if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof Container inv) || inv == this) return;
 
         WorldlyContainer sided = inv instanceof WorldlyContainer w ? w : null;
@@ -275,7 +275,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         }
     }
 
-    private void tryUnload(BlockPos pos, ForgeDirection dir) {
+    protected void tryUnload(BlockPos pos, ForgeDirection dir) {
         if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof Container inv) || inv == this) return;
 
         WorldlyContainer sided = inv instanceof WorldlyContainer w ? w : null;
@@ -318,7 +318,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
     }
 
     // splitting is commutative, order don't matter
-    private static void splitFill(FluidTankNTM in, FluidTankNTM out) {
+    protected static void splitFill(FluidTankNTM in, FluidTankNTM out) {
         in.balanceWith(out);
     }
 
@@ -349,11 +349,11 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         return fuelReceiver;
     }
 
-    private final FuelReceiver fuelReceiver = new FuelReceiver();
-    private TilePort[] fuelPorts;
+    protected final FuelReceiver fuelReceiver = new FuelReceiver();
+    protected TilePort[] fuelPorts;
 
     /** 1.7 {@code FuelReceiver}: receives into the extra (fuel) tanks, HIGH priority. */
-    private class FuelReceiver implements IFluidStandardReceiverMK2 {
+    protected class FuelReceiver implements IFluidStandardReceiverMK2 {
 
         // port: gone with its pad; 1.7's is its own always-loaded tile
         @Override
@@ -463,7 +463,7 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         GolemNetwork.sendToServer(ControlEventPayload.CODEC, new ControlEventPayload(worldPosition, data));
     }
 
-    private void fetchLinkedTransporter() {
+    protected void fetchLinkedTransporter() {
         if (linkedTransporter != null && linkedTransporter.isRemoved()) linkedTransporter = null;
         if (linkedTransporter == null && linkedTransporterInfo != null && level != null && level.getServer() != null) {
             ServerLevel transporterWorld = level.getServer().getLevel(ItemTransporterLinker.levelKey(linkedTransporterInfo.dimension));

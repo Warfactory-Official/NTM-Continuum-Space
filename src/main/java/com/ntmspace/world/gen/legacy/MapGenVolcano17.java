@@ -10,12 +10,12 @@ public class MapGenVolcano17 extends MapGen17 {
     /** hbm-space's {@code SpaceConfig.enableVolcanoGen} default. */
     public static boolean enableVolcanoGen = true;
 
-    private final int chancePerChunk;
-    private int minSize = 32;
-    private int maxSize = 64;
+    protected final int chancePerChunk;
+    protected int minSize = 32;
+    protected int maxSize = 64;
 
-    private Block17 coreBlock;
-    private Block17 materialBlock;
+    protected Block17 coreBlock;
+    protected Block17 materialBlock;
 
     // Note that the chance is effectively squared, so make it lower than you normally would
     public MapGenVolcano17(int chancePerChunk) {
@@ -33,7 +33,7 @@ public class MapGenVolcano17 extends MapGen17 {
         this.materialBlock = mateBlock;
     }
 
-    private double heightFunc(double x, double rad, double depth) {
+    protected double heightFunc(double x, double rad, double depth) {
         double xs = x / (rad * 2);
         double inner = (x * x * x) / (rad / 4) + 32;
         double outer = 1 / (xs * xs);

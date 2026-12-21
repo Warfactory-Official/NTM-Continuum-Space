@@ -22,7 +22,7 @@ public class MachineMilkReformer extends BlockMultiblockMachine implements IEner
 
     // music listened to: https://www.youtube.com/watch?v=9imCm6CrNZ8&list=RD9imCm6CrNZ8&index=1 (hbm-space)
 
-    private static final int[] DIMS = {6, 0, 1, 1, 1, 1};
+    protected static final int[] DIMS = {6, 0, 1, 1, 1, 1};
 
     @Override
     public MachineCaps caps() {

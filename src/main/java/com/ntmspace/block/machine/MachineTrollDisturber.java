@@ -48,7 +48,7 @@ public class MachineTrollDisturber extends CompatBlock {
     }
 
     /** 1.7 {@code updateTick} (its {@code super.onBlockAdded} call is a no-op on a plain block). */
-    private void update(ServerLevel level, BlockPos pos) {
+    protected void update(ServerLevel level, BlockPos pos) {
         level.scheduleTick(pos, this, tickRate());
         EntityNukeExplosionMK3.at.put(new EntityNukeExplosionMK3.ATEntry(level.dimension(), pos.getX(), pos.getY(), pos.getZ()),
                 level.getGameTime() + 100);

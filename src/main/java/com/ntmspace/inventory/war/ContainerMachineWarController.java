@@ -19,8 +19,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerMachineWarController extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineWarController te;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineWarController te;
 
     public ContainerMachineWarController(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory,

@@ -13,14 +13,14 @@ import java.util.Random;
  */
 public class MohoTerrain17 extends LayeredBodyTerrain17 {
 
-    private final ExperimentalCaves17 caveGenV2 = new ExperimentalCaves17(1, 52, 5.0F);
-    private final MapGenRavine rgen = new MapGenRavine();
+    protected final ExperimentalCaves17 caveGenV2 = new ExperimentalCaves17(1, 52, 5.0F);
+    protected final MapGenRavine rgen = new MapGenRavine();
 
-    private final MapGenVNoise17 noise = new MapGenVNoise17();
-    private final MapGenCrater smallCrater = new MapGenCrater(6);
-    private final MapGenCrater largeCrater = new MapGenCrater(64);
-    private final MapGenVolcano17 volcano = new MapGenVolcano17(72);
-    private final MapGenPlateau17 plateau;
+    protected final MapGenVNoise17 noise = new MapGenVNoise17();
+    protected final MapGenCrater smallCrater = new MapGenCrater(6);
+    protected final MapGenCrater largeCrater = new MapGenCrater(64);
+    protected final MapGenVolcano17 volcano = new MapGenVolcano17(72);
+    protected final MapGenPlateau17 plateau;
 
     public final Biome17 crag = new Moho(0.275F, 0.666F, Block17.MOHO_REGOLITH);
     public final Biome17 basalt = new Basalt();
@@ -91,7 +91,7 @@ public class MohoTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** hbm-space's {@code BiomeGenBaseMoho} (crag, lava sea and plateau use its surface pass). */
-    private static class Moho extends Biome17 {
+    protected static class Moho extends Biome17 {
 
         Moho(float rootHeight, float heightVariation, Block17 surface) {
             this.temperature = 1.0F;
@@ -174,7 +174,7 @@ public class MohoTerrain17 extends LayeredBodyTerrain17 {
      * hbm-space's {@code BiomeGenMohoBasalt} ("Moho Basalt Deltas"): basalt surface, with random basalt spires raised
      * off the column's top except on the stone-noise contour bands.
      */
-    private static final class Basalt extends Moho {
+    protected static final class Basalt extends Moho {
 
         Basalt() {
             super(0.0F, 0.224F, Block17.BASALT);
@@ -250,7 +250,7 @@ public class MohoTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** 1.7's {@code BiomeGenRiver} (height -0.5, 0), with vanilla's default surface pass. */
-    private static final class VanillaRiver extends Biome17 {
+    protected static final class VanillaRiver extends Biome17 {
 
         VanillaRiver() {
             this.rootHeight = -0.5F;

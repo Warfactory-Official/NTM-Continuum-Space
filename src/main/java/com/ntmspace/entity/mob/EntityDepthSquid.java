@@ -38,8 +38,8 @@ public class EntityDepthSquid extends CompatSquid implements IEntityEnumMulti {
         VICIOUS,
     }
 
-    private static final DepthSquid[] VARIANTS = DepthSquid.values();
-    private static final EntityDataAccessor<Byte> VARIANT =
+    protected static final DepthSquid[] VARIANTS = DepthSquid.values();
+    protected static final EntityDataAccessor<Byte> VARIANT =
             SynchedEntityData.defineId(EntityDepthSquid.class, EntityDataSerializers.BYTE);
 
     public EntityDepthSquid(EntityType<? extends EntityDepthSquid> type, Level level) {

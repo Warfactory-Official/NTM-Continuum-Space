@@ -21,8 +21,8 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class BlockRubberGrass extends CompatBlock {
 
-    private final Supplier<? extends Block> silt;
-    private final Supplier<? extends Block> farmland;
+    protected final Supplier<? extends Block> silt;
+    protected final Supplier<? extends Block> farmland;
 
     public BlockRubberGrass(Properties properties, Supplier<? extends Block> silt, Supplier<? extends Block> farmland) {
         super(properties);

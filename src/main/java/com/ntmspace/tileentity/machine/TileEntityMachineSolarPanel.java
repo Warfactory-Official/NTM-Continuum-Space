@@ -30,9 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class TileEntityMachineSolarPanel extends TileEntityLoadedBase implements IEnergyProviderMK2, ILegacyStructureTile, PowerConnectionLayout {
 
-    private long power;
-    private long maxpwr = 1_000;
-    private int recordedConnections;
+    protected long power;
+    protected long maxpwr = 1_000;
+    protected int recordedConnections;
 
     public TileEntityMachineSolarPanel(BlockPos pos, BlockState state) {
         super(SpaceMachinesC.SOLAR_BE.get(), pos, state);
@@ -62,14 +62,14 @@ public class TileEntityMachineSolarPanel extends TileEntityLoadedBase implements
         te.setChanged();
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = TilePortShapes.around(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
         return cachedPorts;
     }
 
-    private boolean seesSky(BlockPos pos) {
+    protected boolean seesSky(BlockPos pos) {
         return pos.getY() >= SkyColumns.lowestSourceY(level.getChunkAt(pos), pos.getX(), pos.getZ());
     }
 

@@ -15,9 +15,9 @@ public class ExperimentalCaves17 extends MapGen17 {
     public Block17 lavaBlock = Block17.LAVA;
     public Block17 stoneBlock = Block17.STONE;
 
-    private final float carvingScale;
-    private final int depthThreshold;
-    private final float largeCaveSize;
+    protected final float carvingScale;
+    protected final int depthThreshold;
+    protected final float largeCaveSize;
 
     public float smallCaveSize = 1.0F;
 
@@ -25,7 +25,7 @@ public class ExperimentalCaves17 extends MapGen17 {
     public Biome17 ignoreBiome;
     public Biome17 onlyBiome;
 
-    private PerlinFestival17 perlinNoise;
+    protected PerlinFestival17 perlinNoise;
 
     public ExperimentalCaves17() {
         this(3, 30, 6.0F);
@@ -238,7 +238,7 @@ public class ExperimentalCaves17 extends MapGen17 {
         return data[index] != null && data[index].isLiquid();
     }
 
-    private boolean isTopBlock(Block17[] data, int index, int x, int y, int z, int chunkX, int chunkZ) {
+    protected boolean isTopBlock(Block17[] data, int index, int x, int y, int z, int chunkX, int chunkZ) {
         Biome17 biome = world.biomeAt(x + chunkX * 16, z + chunkZ * 16);
         return data[index] == biome.topBlock;
     }

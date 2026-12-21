@@ -77,7 +77,7 @@ public class MapGenPlateau17 {
         }
     }
 
-    private int getSurfaceHeight(Block17[] blocks, int localX, int localZ) {
+    protected int getSurfaceHeight(Block17[] blocks, int localX, int localZ) {
         int baseHeight = 0;
         for (int y = 255; y >= 0; y--) {
             int index = (localX * 16 + localZ) * 256 + y;

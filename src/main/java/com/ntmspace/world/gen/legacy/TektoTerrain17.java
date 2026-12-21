@@ -23,17 +23,17 @@ public class TektoTerrain17 extends LayeredBodyTerrain17 {
     /** hbm-space's {@code WorldConfig.tektoBedrockOilSpawn} default. */
     public static final int BEDROCK_OIL_SPAWN = 200;
 
-    private final MapGenGreg caveGenV3 = new MapGenGreg();
-    private final MapGenVolcano17 volcano = new MapGenVolcano17(12);
+    protected final MapGenGreg caveGenV3 = new MapGenGreg();
+    protected final MapGenVolcano17 volcano = new MapGenVolcano17(12);
 
-    private final MapGenBubble tektonic = new MapGenBubble(OIL_SPAWN);
+    protected final MapGenBubble tektonic = new MapGenBubble(OIL_SPAWN);
     public static final MapGenBedrockOil17.Config BEDROCK_OIL = new MapGenBedrockOil17.Config(
             Block17.ORE_BEDROCK_OIL, TEKTO_META, Block17.BASALT, MapGenBedrockOil17.TEKTO_SCARS);
-    private final MapGenBedrockOil17 bedtonic = BEDROCK_OIL.create(BEDROCK_OIL_SPAWN);
+    protected final MapGenBedrockOil17 bedtonic = BEDROCK_OIL.create(BEDROCK_OIL_SPAWN);
 
-    private final long sessionSeed;
+    protected final long sessionSeed;
     /** Stands in for {@code Math.random()} in the surface pass; reseeded per chunk. */
-    private final Random mathRandom = new Random();
+    protected final Random mathRandom = new Random();
 
     /** {@code polyvinylPlains}, "Polyvinyl Plains". */
     public final Biome17 polyvinylPlains = new Tekto(0.125F, 0.05F, Block17.RUBBER_GRASS, Block17.RUBBER_SILT, false);
@@ -98,7 +98,7 @@ public class TektoTerrain17 extends LayeredBodyTerrain17 {
      * hbm-space's {@code BiomeGenBaseTekto} subclasses; all five share one surface pass (Forest's), the river's testing
      * Duna's rock and laying Duna's sands instead.
      */
-    private final class Tekto extends Biome17 {
+    protected final class Tekto extends Biome17 {
 
         private final Block17 rock;
         private final Block17 smooth;

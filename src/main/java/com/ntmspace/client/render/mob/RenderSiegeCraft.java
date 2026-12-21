@@ -37,12 +37,12 @@ import org.joml.Quaternionf;
  */
 public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, RenderSiegeCraft.State> {
 
-    private static final Identifier WHITE = Ids.of("hbm", "textures/models/misc/white.png");
-    private static final Identifier GLINT = Ids.of(NtmSpace.MOD_ID, "textures/misc/glint_siege_craft.png");
+    protected static final Identifier WHITE = Ids.of("hbm", "textures/models/misc/white.png");
+    protected static final Identifier GLINT = Ids.of(NtmSpace.MOD_ID, "textures/misc/glint_siege_craft.png");
 
-    private static WavefrontObj model;
+    protected static WavefrontObj model;
 
-    private static WavefrontObj model() {
+    protected static WavefrontObj model() {
         if (model == null) model = WavefrontObj.load(Ids.of(NtmSpace.MOD_ID, "models/mobs/siege_ufo.obj"));
         return model;
     }

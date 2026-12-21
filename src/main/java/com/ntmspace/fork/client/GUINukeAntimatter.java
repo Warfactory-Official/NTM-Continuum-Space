@@ -3,6 +3,7 @@ package com.ntmspace.fork.client;
 import com.hbm.packet.ControlEventPayload;
 import com.ntmspace.fork.antimatter.ContainerNukeAntimatter;
 import com.ntmspace.fork.antimatter.TileEntityAntimatter;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import dev.golem.core.gui.KeyInput;
@@ -23,9 +24,9 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntimatter> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of("ntmspace", "textures/gui/weapon/blombschematic.png");
+    protected static final Identifier TEXTURE = Ids.of("ntmspace", "textures/gui/weapon/blombschematic.png");
 
-    private EditBox timer;
+    protected EditBox timer;
 
     public GUINukeAntimatter(ContainerNukeAntimatter menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, 176, 222);
@@ -45,7 +46,7 @@ public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntima
         addRenderableWidget(timer);
     }
 
-    private void sendTimer(String text) {
+    protected void sendTimer(String text) {
         TileEntityAntimatter bomb = menu.getAntimatter();
         if (bomb == null) return;
         double parsed;

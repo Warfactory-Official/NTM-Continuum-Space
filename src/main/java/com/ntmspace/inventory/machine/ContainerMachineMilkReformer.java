@@ -16,8 +16,8 @@ import org.jspecify.annotations.Nullable;
 /** hbm-space's {@code ContainerMachineMilkReformer} (176 x 238): battery (79, 8), input pair at x 45, output pairs at x 95/122/149. */
 public class ContainerMachineMilkReformer extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineMilkReformer te;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineMilkReformer te;
 
     public ContainerMachineMilkReformer(int id, Inventory playerInv, BlockPos pos) {
         this(id, playerInv, playerInv.player.level().getBlockEntity(pos) instanceof TileEntityMachineMilkReformer t ? t : null);

@@ -34,7 +34,7 @@ import net.minecraft.world.phys.AABB;
 public class TileEntityMachineGasDock extends TileEntityMachineBase implements IFluidStandardTransceiverMK2 {
 
     /** 1.7 {@code CelestialBody.withGas}: the planets that have a gas (Jool, Sarnus, Urlum, Neidon). */
-    private static final Map<String, FluidType> GAS = Map.of(
+    protected static final Map<String, FluidType> GAS = Map.of(
             "jool", SpaceFluids.JOOLGAS,
             "sarnus", SpaceFluids.SARNUSGAS,
             "urlum", SpaceFluids.UGAS,
@@ -110,7 +110,7 @@ public class TileEntityMachineGasDock extends TileEntityMachineBase implements I
         }
     }
 
-    private void collectGas() {
+    protected void collectGas() {
         if (tanks[1].getFill() < 500) return;
         if (tanks[2].getFill() < 500) return;
         if (tanks[0].getFill() + 8000 > tanks[0].getMaxFill()) return;
@@ -120,11 +120,11 @@ public class TileEntityMachineGasDock extends TileEntityMachineBase implements I
         tanks[0].setFill(tanks[0].getFill() + 8000);
     }
 
-    private boolean hasFuel() {
+    protected boolean hasFuel() {
         return tanks[1].getFill() >= 500 && tanks[2].getFill() >= 500;
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition);

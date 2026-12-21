@@ -150,7 +150,7 @@ public class TileEntityAntimatter extends TileEntityNukeBomb implements IControl
     }
 
     /** 1.7 {@code MaterialShapeRoster.require(INGOT, MAT_HAFNIUM)}: the live hafnium ingot, or null. */
-    private static Item hafniumIngot() {
+    protected static Item hafniumIngot() {
         var stacks = Compat.itemsInTag(SpaceOreMaterials.HAFNIUM.tag(MaterialShapes.INGOT));
         return stacks.isEmpty() ? null : stacks.get(0).getItem();
     }
@@ -169,7 +169,7 @@ public class TileEntityAntimatter extends TileEntityNukeBomb implements IControl
         };
     }
 
-    private boolean is(int slot, Item item) {
+    protected boolean is(int slot, Item item) {
         return inventory.getStackInSlot(slot).is(item);
     }
 

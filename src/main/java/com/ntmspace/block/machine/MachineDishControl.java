@@ -62,7 +62,7 @@ public class MachineDishControl extends BlockMultiblockMachine {
     }
 
     /** 1.7 {@code ChatBuilder}: {@code [<console name>] } in dark aqua. */
-    private MutableComponent prefix() {
+    protected MutableComponent prefix() {
         return Component.literal("[").withStyle(ChatFormatting.DARK_AQUA)
                 .append(Component.translatable(getDescriptionId()).withStyle(ChatFormatting.DARK_AQUA))
                 .append(Component.literal("] ").withStyle(ChatFormatting.DARK_AQUA));

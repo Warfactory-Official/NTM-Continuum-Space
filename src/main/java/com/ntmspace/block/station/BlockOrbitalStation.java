@@ -46,7 +46,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class BlockOrbitalStation extends BlockMultiblockMachine implements IFluidConnectorBlockMK2, ILookOverlay, BlockSealable, ICapabilityBlock {
 
-    private final boolean core;
+    protected final boolean core;
 
     @Override
     public MachineCaps caps() {
@@ -101,7 +101,7 @@ public class BlockOrbitalStation extends BlockMultiblockMachine implements IFlui
         }
     }
 
-    private static void rim(CellVisitor visitor, BlockPos pos, Direction outward, Direction facing) {
+    protected static void rim(CellVisitor visitor, BlockPos pos, Direction outward, Direction facing) {
         visitor.cell(pos, maskOf(MultiblockMaskTable.toLocal(outward, facing)), ROLE_FLUID_IN);
     }
 

@@ -17,7 +17,7 @@ public class ContainerNukeAntimatter extends ContainerNukeBomb {
 
     public static final int SHOWN = 5;
 
-    private static final int[][] POSITIONS = {{26, 15}, {134, 14}, {81, 15}, {26, 44}, {134, 43}};
+    protected static final int[][] POSITIONS = {{26, 15}, {134, 14}, {81, 15}, {26, 44}, {134, 43}};
 
     public ContainerNukeAntimatter(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory, resolve(playerInventory, pos), pos);
@@ -27,7 +27,7 @@ public class ContainerNukeAntimatter extends ContainerNukeBomb {
         this(containerId, playerInventory, bomb, bomb.getBlockPos());
     }
 
-    private ContainerNukeAntimatter(int containerId, Inventory playerInventory, @Nullable TileEntityNukeBomb bomb, BlockPos pos) {
+    protected ContainerNukeAntimatter(int containerId, Inventory playerInventory, @Nullable TileEntityNukeBomb bomb, BlockPos pos) {
         super(ForkContent.NUKE_ANTIMATTER_MENU.get(), containerId, playerInventory, bomb, pos,
                 ForkContent.NUKE_ANTIMATTER.get(), SHOWN, POSITIONS, 140);
     }

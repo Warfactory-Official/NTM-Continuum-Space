@@ -23,8 +23,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class BlockWaterPlant extends BlockTerrainPlant {
 
-    private final Predicate<BlockState> ground;
-    private final boolean saltleaf;
+    protected final Predicate<BlockState> ground;
+    protected final boolean saltleaf;
 
     public BlockWaterPlant(Properties properties) {
         this(properties, below -> true, true);

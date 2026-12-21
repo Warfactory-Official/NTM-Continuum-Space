@@ -67,7 +67,7 @@ public class TileEntityMachineDriveProcessor extends TileEntityMachineBase imple
     public Status status = Status.NONE;
     public boolean hasDrive = false;
 
-    private int lastTier;
+    protected int lastTier;
 
     public TileEntityMachineDriveProcessor(BlockPos pos, BlockState state) {
         super(DriveProcessorBlocks.DRIVE_PROCESSOR_BE.get(), pos, state, SLOT_COUNT);
@@ -84,7 +84,7 @@ public class TileEntityMachineDriveProcessor extends TileEntityMachineBase imple
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, TileEntityMachineDriveProcessor te) {}
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));
@@ -146,7 +146,7 @@ public class TileEntityMachineDriveProcessor extends TileEntityMachineBase imple
     }
 
     /** 1.7 {@code getItem() == ModItems.full_drive}: any destination. */
-    private static boolean isDrive(ItemStack stack) {
+    protected static boolean isDrive(ItemStack stack) {
         return !stack.isEmpty() && stack.getItem() instanceof ItemVOTVdrive;
     }
 
@@ -160,7 +160,7 @@ public class TileEntityMachineDriveProcessor extends TileEntityMachineBase imple
         return 0;
     }
 
-    private void processDrive(boolean process) {
+    protected void processDrive(boolean process) {
         if (!process) {
             isProcessing = false;
             return;

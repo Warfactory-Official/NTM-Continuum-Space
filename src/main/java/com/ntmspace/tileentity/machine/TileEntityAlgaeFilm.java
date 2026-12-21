@@ -64,7 +64,7 @@ public class TileEntityAlgaeFilm extends TileEntityMachineBase implements IFluid
         networkPackNT();
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     /** 1.7 {@code TilePortShapes.horizontal}: the four sides and, as 1.7 wrote it, the bottom. Fluid only. */
     public PortDef[] getPorts() {

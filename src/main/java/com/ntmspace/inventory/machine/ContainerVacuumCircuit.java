@@ -22,8 +22,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerVacuumCircuit extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineVacuumCircuit te;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineVacuumCircuit te;
 
     public ContainerVacuumCircuit(int id, Inventory playerInv, BlockPos pos) {
         this(id, playerInv, playerInv.player.level().getBlockEntity(pos) instanceof TileEntityMachineVacuumCircuit t ? t : null);
@@ -48,7 +48,7 @@ public class ContainerVacuumCircuit extends AbstractContainerMenu {
     }
 
     /** 1.7 {@code SlotUpgrade}: machine upgrades only, one at a time. */
-    private static Slot upgrade(Container machine, int index, int x, int y) {
+    protected static Slot upgrade(Container machine, int index, int x, int y) {
         return new Slot(machine, index, x, y) {
             @Override public boolean mayPlace(ItemStack stack) { return Library.isMachineUpgrade(stack); }
             @Override public int getMaxStackSize() { return 1; }

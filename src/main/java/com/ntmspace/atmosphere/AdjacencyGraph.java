@@ -36,7 +36,7 @@ import java.util.Set;
 /** hbm-space's {@code com.hbm.util.AdjacencyGraph} (from Advanced Rocketry): the node graph of a sealed room. */
 public class AdjacencyGraph<T> {
 
-    private final HashMap<T, HashSet<T>> adjacencyMatrix = new HashMap<>();
+    protected final HashMap<T, HashSet<T>> adjacencyMatrix = new HashMap<>();
 
     /** Adds a node to the graph with its adjacent nodes (which must already be in it). */
     public void add(T object, HashSet<T> adjNodes) {

@@ -22,7 +22,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 public class RenderCombatDropPod extends CompatEntityRenderer<EntityCombatDropPod, RenderCombatDropPod.State> {
 
     static final String MODEL = "models/combat_drop_pod.obj";
-    private static WavefrontObj model;
+    protected static WavefrontObj model;
 
     public RenderCombatDropPod(EntityRendererProvider.Context context) {
         super(context);

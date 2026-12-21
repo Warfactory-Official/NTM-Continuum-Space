@@ -64,35 +64,35 @@ import org.jspecify.annotations.Nullable;
 public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune {
 
     // 1.7 dataWatcher 16 / 17 / 18 / 19
-    private static final EntityDataAccessor<Boolean> BEAM =
+    protected static final EntityDataAccessor<Boolean> BEAM =
             SynchedEntityData.defineId(EntityBFAngel.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> WAYPOINT_X =
+    protected static final EntityDataAccessor<Integer> WAYPOINT_X =
             SynchedEntityData.defineId(EntityBFAngel.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> WAYPOINT_Y =
+    protected static final EntityDataAccessor<Integer> WAYPOINT_Y =
             SynchedEntityData.defineId(EntityBFAngel.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> WAYPOINT_Z =
+    protected static final EntityDataAccessor<Integer> WAYPOINT_Z =
             SynchedEntityData.defineId(EntityBFAngel.class, EntityDataSerializers.INT);
 
     public int courseChangeCooldown;
     public int scanCooldown;
 
-    private @Nullable DamageSource deathLoot;
-    private @Nullable Player deathLootPlayer;
+    protected @Nullable DamageSource deathLoot;
+    protected @Nullable Player deathLootPlayer;
 
     public int hurtCooldown;
     public int beamTimer;
-    private final List<LivingEntity> secondaries = new ArrayList<>();
+    protected final List<LivingEntity> secondaries = new ArrayList<>();
 
-    private double lockedX;
-    private double lockedY;
-    private double lockedZ;
+    protected double lockedX;
+    protected double lockedY;
+    protected double lockedZ;
 
-    private int aoeCooldown = 0;
-    private int aoeStage = 0;
+    protected int aoeCooldown = 0;
+    protected int aoeStage = 0;
 
-    private final Vec3[] strikepositions = new Vec3[3];
-    private final int[] strikeTimers = new int[3];
-    private final boolean[] strikeArmed = new boolean[3];
+    protected final Vec3[] strikepositions = new Vec3[3];
+    protected final int[] strikeTimers = new int[3];
+    protected final boolean[] strikeArmed = new boolean[3];
 
     public int gatlingCharge;
     public boolean isChargingGatling;
@@ -149,7 +149,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     /** 1.7 {@code canAttackClass}: anything but another angel (its {@code IProjectile} clause never matched). */
-    private boolean canAttackClass(Entity entity) {
+    protected boolean canAttackClass(Entity entity) {
         return entity.getClass() != getClass();
     }
 
@@ -183,7 +183,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     // 1.7:129-165: the nearest eligible player, anything living in sight a secondary, one of those if no player
-    private void scan() {
+    protected void scan() {
         List<Entity> entities = level().getEntities(this, getBoundingBox().inflate(100D, 50D, 100D));
         this.secondaries.clear();
         LivingEntity target = null;
@@ -214,7 +214,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     // 1.7:167-183
-    private void setCourse(LivingEntity target) {
+    protected void setCourse(LivingEntity target) {
         Vec3 vec = new Vec3(getX() - target.getX(), 0D, getZ() - target.getZ());
         if (this.random.nextInt(3) > 0) vec = vec.yRot((float) Math.PI * 2F * this.random.nextFloat());
 
@@ -231,7 +231,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     /** The ground beam: kills the column below for as long as {@code beamTimer} runs (never armed in hbm-space). */
-    private void tickBeam(ServerLevel level) {
+    protected void tickBeam(ServerLevel level) {
         if (this.beamTimer <= 0 && getBeam()) setBeam(false);
 
         if (this.beamTimer > 0) {
@@ -260,7 +260,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
         }
     }
 
-    private void tickWeapons(ServerLevel level, LivingEntity target) {
+    protected void tickWeapons(ServerLevel level, LivingEntity target) {
         if (this.tickCount % 300 < 200) {
             if (!this.secondaries.isEmpty()) {
                 // 1.7 drew a random secondary here only to forget the dead ones
@@ -316,7 +316,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     /** Three telegraphed strikes around the target: 60 ticks of red dust and lock-on beeps each, then a beam from above. */
-    private void tickStrikes(ServerLevel level, LivingEntity target) {
+    protected void tickStrikes(ServerLevel level, LivingEntity target) {
         if (this.aoeCooldown <= 0 && this.aoeStage == 0) {
             this.aoeStage = 1;
 
@@ -407,7 +407,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
         super.tickDeath();
     }
 
-    private void fireBeamAt(double x, double y, double z) {
+    protected void fireBeamAt(double x, double y, double z) {
         double spawnX = getX() - 1;
         double spawnY = getY() + 4;
         double spawnZ = getZ();
@@ -421,7 +421,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
         playSound(SpaceMobs.BFA_SHOOT.get(), 5.0F, 1.0F);
     }
 
-    private void fireDownwardBeamAt(double x, double y, double z) {
+    protected void fireDownwardBeamAt(double x, double y, double z) {
         EntityBulletBeamBase bullet = new EntityBulletBeamBase(this, MobWeaponsSpace.TESLA_OVERCHARGE_STILL, 6F);
         bullet.setPos(x, y + 40, z);
         bullet.setRotationsFromVector(new Vec3(0, -1, 0));
@@ -431,7 +431,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
         playSound(SpaceMobs.BFA_SHOOT.get(), 5.0F, 1.0F);
     }
 
-    private void rocketAttack(Entity e) {
+    protected void rocketAttack(Entity e) {
         Vec3 heading = new Vec3(e.getX() - getX(), e.getY() + e.getBbHeight() / 2.0 - getY() - 0.5D, e.getZ() - getZ()).normalize();
 
         // 1.7: the gun constructor from the eyes with no offset and a spread of 1, then the motion overwritten
@@ -444,7 +444,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     /** {@code hbm:weapon.stingerLockOn}, an HBM sound with no registered event; played by id. */
-    private static final SoundEvent STINGER_LOCK_ON =
+    protected static final SoundEvent STINGER_LOCK_ON =
             SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("hbm", "weapon.stingerlockon"));
 
     @Override
@@ -489,7 +489,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
         return this.entityData.get(WAYPOINT_Z);
     }
 
-    private static final class ScanGoal extends Goal {
+    protected static final class ScanGoal extends Goal {
 
         private final EntityBFAngel angel;
 
@@ -517,7 +517,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
 
     // 1.7 EntityFlying: motion zeroed every AI tick, a dash sets it; speedModifier is blocks per tick.
     // The raw return type matches the superclass signature across nodes.
-    private static final class DashControl extends MoveControl {
+    protected static final class DashControl extends MoveControl {
 
         private DashControl(EntityBFAngel angel) {
             super(angel);
@@ -536,7 +536,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
     }
 
     // 1.7:385-398: eases yRot (+90) and xRot from one above the feet; LookControl.tick resets xRot every tick
-    private static final class EaseLookControl extends LookControl {
+    protected static final class EaseLookControl extends LookControl {
 
         private EaseLookControl(EntityBFAngel angel) {
             super(angel);

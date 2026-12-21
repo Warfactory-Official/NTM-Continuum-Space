@@ -16,17 +16,17 @@ public class MapGenGreg extends Caves17 {
 
     public Block17 stoneBlock = Block17.STONE;
 
-    private double[] caveNoise;
-    private float[] biomeWeightTable;
-    private NoiseCaveGenerator noiseCaves;
+    protected double[] caveNoise;
+    protected float[] biomeWeightTable;
+    protected NoiseCaveGenerator noiseCaves;
     public Noise17Octaves noiseGen6;
-    private Noise17Octaves lowerNoise;
-    private Noise17Octaves upperNoise;
-    private Noise17Octaves interpolationNoise;
-    private double[] interpolationNoises;
-    private double[] lowerInterpolatedNoises;
-    private double[] upperInterpolatedNoises;
-    private double[] depthNoises;
+    protected Noise17Octaves lowerNoise;
+    protected Noise17Octaves upperNoise;
+    protected Noise17Octaves interpolationNoise;
+    protected double[] interpolationNoises;
+    protected double[] lowerInterpolatedNoises;
+    protected double[] upperInterpolatedNoises;
+    protected double[] depthNoises;
 
     @Override
     public void generate(Legacy17World w, int chunkX, int chunkZ, Block17[] blocks) {
@@ -62,7 +62,7 @@ public class MapGenGreg extends Caves17 {
         this.generateNoiseCaves(chunkX, chunkZ, blocks);
     }
 
-    private void generateNoiseCaves(int chunkX, int chunkZ, Block17[] blocks) {
+    protected void generateNoiseCaves(int chunkX, int chunkZ, Block17[] blocks) {
         generateNoiseCavesNoise(chunkX, chunkZ);
 
         for (int noiseX = 0; noiseX < 4; ++noiseX) {
@@ -122,7 +122,7 @@ public class MapGenGreg extends Caves17 {
         }
     }
 
-    private void generateNoiseCavesNoise(int chunkX, int chunkZ) {
+    protected void generateNoiseCavesNoise(int chunkX, int chunkZ) {
         int cx = chunkX * 4, cz = chunkZ * 4;
         this.depthNoises = this.noiseGen6.generate(this.depthNoises, cx, cz, 5, 5, 200.0D, 200.0D, 0.5D);
         this.interpolationNoises = this.interpolationNoise.generate(this.interpolationNoises, cx, 0, cz, 5, 33, 5,
@@ -223,7 +223,7 @@ public class MapGenGreg extends Caves17 {
      * 1.7 {@code getBiomesForGeneration(cx - 2, cz - 2, 10, 10)}: the coarse (4 x 4 block cell) biome layer, the same
      * window the terrain noise read for this chunk; one biome everywhere on a body without layers.
      */
-    private Biome17 generationBiome(int cellX, int cellZ) {
+    protected Biome17 generationBiome(int cellX, int cellZ) {
         return world instanceof CelestialTerrain17 terrain ? terrain.generationBiome(cellX, cellZ) : world.biomeAt(cellX * 4, cellZ * 4);
     }
 

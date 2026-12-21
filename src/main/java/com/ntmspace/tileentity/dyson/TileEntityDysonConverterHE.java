@@ -27,7 +27,7 @@ public class TileEntityDysonConverterHE extends TileEntityLoadedBase implements 
     public long power;
 
     public boolean isConverting;
-    private int cooldown;
+    protected int cooldown;
 
     public TileEntityDysonConverterHE(BlockPos pos, BlockState state) {
         super(DysonContent.CONVERTER_HE_BE.get(), pos, state);
@@ -40,7 +40,7 @@ public class TileEntityDysonConverterHE extends TileEntityLoadedBase implements 
         te.step(level);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));
@@ -81,7 +81,7 @@ public class TileEntityDysonConverterHE extends TileEntityLoadedBase implements 
     }
 
     /** 1.7 {@code AuxParticlePacketNT} of type tau/hadron with {@code count} 1, to everyone within 25 of the core. */
-    private void spark(Level level, HbmEffectNT effect, double x, double y, double z) {
+    protected void spark(Level level, HbmEffectNT effect, double x, double y, double z) {
         CompoundTag data = new CompoundTag();
         data.putByte("count", (byte) 1);
         double cx = worldPosition.getX(), cy = worldPosition.getY(), cz = worldPosition.getZ();

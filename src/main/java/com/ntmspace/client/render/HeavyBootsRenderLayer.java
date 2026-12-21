@@ -27,10 +27,10 @@ import net.minecraft.resources.Identifier;
  */
 public class HeavyBootsRenderLayer extends CompatHumanoidLayer {
 
-    private static final Identifier TEXTURE =
+    protected static final Identifier TEXTURE =
             Ids.of(NtmSpace.MOD_ID, "textures/entity/equipment/humanoid_leggings/heavy_boots.png");
-    private static final ModelPart RIGHT_LEG = bake(false);
-    private static final ModelPart LEFT_LEG = bake(true);
+    protected static final ModelPart RIGHT_LEG = bake(false);
+    protected static final ModelPart LEFT_LEG = bake(true);
 
     @SuppressWarnings("rawtypes")
     public HeavyBootsRenderLayer(RenderLayerParent parent) {
@@ -46,7 +46,7 @@ public class HeavyBootsRenderLayer extends CompatHumanoidLayer {
         leg(pose, sink, light, parts.leftLeg(), LEFT_LEG);
     }
 
-    private static void leg(PoseStack pose, SubmitSink sink, int light, ModelPart wearer, ModelPart boot) {
+    protected static void leg(PoseStack pose, SubmitSink sink, int light, ModelPart wearer, ModelPart boot) {
         pose.pushPose();
         wearer.translateAndRotate(pose);
         ModelParts.submit(sink, pose, CompatRenderTypes.entityCutoutNoCull(TEXTURE), boot, light,
@@ -55,7 +55,7 @@ public class HeavyBootsRenderLayer extends CompatHumanoidLayer {
     }
 
     /** A {@code ModelBiped(0.5F)} leg: the 4x12x4 box at UV 0, 16 grown by 0.5, mirrored on the left. */
-    private static ModelPart bake(boolean left) {
+    protected static ModelPart bake(boolean left) {
         MeshDefinition mesh = new MeshDefinition();
         CubeListBuilder box = CubeListBuilder.create().texOffs(0, 16);
         if (left) box.mirror();

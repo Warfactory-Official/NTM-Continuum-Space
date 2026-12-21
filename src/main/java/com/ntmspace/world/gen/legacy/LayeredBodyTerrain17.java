@@ -16,14 +16,14 @@ import java.util.function.LongFunction;
  */
 public abstract class LayeredBodyTerrain17 extends CelestialTerrain17 {
 
-    private final BiomeLayers17 layers;
-    private final Biome17[] byId = new Biome17[256];
+    protected final BiomeLayers17 layers;
+    protected final Biome17[] byId = new Biome17[256];
 
-    private int[] genWindow;
-    private int windowX;
-    private int windowZ;
+    protected int[] genWindow;
+    protected int windowX;
+    protected int windowZ;
 
-    private final Map<Long, int[]> detail = new LinkedHashMap<>(64, 0.75F, true) {
+    protected final Map<Long, int[]> detail = new LinkedHashMap<>(64, 0.75F, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<Long, int[]> eldest) {
             return size() > 64;

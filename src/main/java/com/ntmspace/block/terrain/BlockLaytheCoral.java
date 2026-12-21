@@ -32,7 +32,7 @@ public class BlockLaytheCoral extends BlockWaterPlant {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     /** 1.7 {@code RenderCoral.directions}. */
-    private static final Direction[] ATTACHMENT_ORDER = {
+    protected static final Direction[] ATTACHMENT_ORDER = {
             Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP, Direction.DOWN};
 
     public BlockLaytheCoral(Properties properties) {

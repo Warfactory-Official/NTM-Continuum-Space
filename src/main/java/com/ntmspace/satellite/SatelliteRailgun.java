@@ -19,9 +19,9 @@ public class SatelliteRailgun extends SatelliteWar {
 
     public static final MapCodec<SatelliteRailgun> CODEC = codec(SatelliteRailgun::new);
 
-    private boolean canFire = false;
-    private boolean hasTarget = false;
-    private @Nullable String target;
+    protected boolean canFire = false;
+    protected boolean hasTarget = false;
+    protected @Nullable String target;
 
     @Override
     public SatelliteType type() {

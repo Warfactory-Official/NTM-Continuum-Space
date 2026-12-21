@@ -58,11 +58,11 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
 
     public RocketStruct rocket = new RocketStruct();
 
-    private int previousHeight = 0;
-    private int spire;
-    private int[] platforms = new int[0];
+    protected int previousHeight = 0;
+    protected int spire;
+    protected int[] platforms = new int[0];
 
-    private boolean platformFailed = false;
+    protected boolean platformFailed = false;
 
     public int currentStage;
 
@@ -137,7 +137,7 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
         return rocket;
     }
 
-    private void rebuildPlatforms(Level level) {
+    protected void rebuildPlatforms(Level level) {
         MachineRocketAssembly block = RocketBlocks.MACHINE_ROCKET_ASSEMBLY.get();
         BlockPos core = worldPosition;
         int x = core.getX(), y = core.getY(), z = core.getZ();
@@ -190,12 +190,12 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
 
 
     /** 1.7 {@code setBlock(..., machine_rocket_assembly, meta)} under {@code safeRem}: a cell of this VAB. */
-    private void placeCell(Level level, MachineRocketAssembly block, BlockPos at) {
+    protected void placeCell(Level level, MachineRocketAssembly block, BlockPos at) {
         block.placeDynamicCell(level, worldPosition, at);
     }
 
     /** 1.7 {@code setBlockToAir} under {@code safeRem}. */
-    private void removeCell(Level level, MachineRocketAssembly block, BlockPos at) {
+    protected void removeCell(Level level, MachineRocketAssembly block, BlockPos at) {
         block.removeDynamicCell(level, worldPosition, at);
     }
 

@@ -36,7 +36,7 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
 
     public static final int OUTPUT_INTERVAL = 10;
     /** Old {@code AuxParticlePacketNT "foundry"} stream: kept on screen this long after the last pour. */
-    private static final int STREAM_LIFETIME = 15;
+    protected static final int STREAM_LIFETIME = 15;
 
     public boolean operating;
 
@@ -60,7 +60,7 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
     /** Pour-stream sync for the renderer: molten colour (-1 none), length and a server-side lifetime. */
     public int pourColor = -1;
     public float pourLen;
-    private int pourTimer;
+    protected int pourTimer;
 
     public TileEntityMachineMagma(BlockPos pos, BlockState state) {
         super(SpaceMachinesC.MAGMA_BE.get(), pos, state);
@@ -157,11 +157,11 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
     }
 
     /** 1.7 {@code BobMathUtil.lerp}. */
-    private static double lerp(double delta, double start, double end) {
+    protected static double lerp(double delta, double start, double end) {
         return start + delta * (end - start);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));
@@ -181,7 +181,7 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
         };
     }
 
-    private boolean canOperate(Level level, String body) {
+    protected boolean canOperate(Level level, String body) {
         // Currently only functions on Moho, so the simplest solution is acceptable (1.7)
         if (!"moho".equals(body)) return false;
 
@@ -192,7 +192,7 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
     }
 
     /** 1.7: the 3x3 four blocks below the core must be lava (any lava block, source or flowing). */
-    private boolean isValidPosition(Level level) {
+    protected boolean isValidPosition(Level level) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 if (!level.getBlockState(worldPosition.offset(x, -4, z)).is(Blocks.LAVA)) return false;
@@ -201,7 +201,7 @@ public class TileEntityMachineMagma extends TileEntityLoadedBase implements IEne
         return true;
     }
 
-    private void addToStack(Mats.MaterialStack matStack) {
+    protected void addToStack(Mats.MaterialStack matStack) {
         for (Mats.MaterialStack mat : liquids) {
             if (mat.material == matStack.material) {
                 mat.amount += matStack.amount;

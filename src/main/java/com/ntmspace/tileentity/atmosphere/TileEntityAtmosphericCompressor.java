@@ -40,7 +40,7 @@ public class TileEntityAtmosphericCompressor extends TileEntityMachineBase imple
 
     public float rot;
     public float prevRot;
-    private float rotSpeed;
+    protected float rotSpeed;
     public long power = 0;
     public final FluidTankNTM tank = new FluidTankNTM(SpaceFluids.EARTHAIR, 50000);
 
@@ -134,7 +134,7 @@ public class TileEntityAtmosphericCompressor extends TileEntityMachineBase imple
     }
 
     /** 1.7: the body's air unless the compressor stands in a sealed room (no orbit check here, as in 1.7). */
-    private @Nullable CBT_Atmosphere air() {
+    protected @Nullable CBT_Atmosphere air() {
         if (level == null) return null;
         return !AtmosphereHandler.hasAtmosphere(level, worldPosition) ? CelestialTraits.getTrait(level, CBT_Atmosphere.class) : null;
     }
@@ -143,7 +143,7 @@ public class TileEntityAtmosphericCompressor extends TileEntityMachineBase imple
         return power >= getMaxPower() / 50;
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));

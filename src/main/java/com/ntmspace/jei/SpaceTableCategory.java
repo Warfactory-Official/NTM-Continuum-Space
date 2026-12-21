@@ -30,9 +30,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public class SpaceTableCategory<T extends GenericRecipe> extends JEIUniversalHandler<T> {
 
-    private final GenericRecipes table;
-    private final boolean stats;
-    private final int shownFluidSteps;
+    protected final GenericRecipes table;
+    protected final boolean stats;
+    protected final int shownFluidSteps;
 
     public SpaceTableCategory(ViewerType<T> type, String title,
                               GenericRecipes table, boolean stats, ItemStack machine, int shownFluidSteps) {
@@ -101,7 +101,7 @@ public class SpaceTableCategory<T extends GenericRecipe> extends JEIUniversalHan
         builder.addSlot(Role.CRAFTING_STATION, 75, 31).addItemStack(icon());
     }
 
-    private void addSlots(SlotLayout builder, Role role,
+    protected void addSlots(SlotLayout builder, Role role,
                           List<List<ItemStack>> items, FluidStack[] fluids) {
         int count = items.size() + (fluids == null ? 0 : fluids.length);
         var coordinates = role == Role.INPUT ? getInputCoords(count) : getOutputCoords(count);

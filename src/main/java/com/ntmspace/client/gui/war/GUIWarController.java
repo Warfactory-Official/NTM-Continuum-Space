@@ -6,6 +6,7 @@ import com.hbm.packet.ControlEventPayload;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.inventory.war.ContainerMachineWarController;
 import com.ntmspace.tileentity.war.TileEntityMachineWarController;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CharInput;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
@@ -38,11 +39,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public class GUIWarController extends CompatContainerScreen<ContainerMachineWarController> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_controlpanel.png");
-    private static final int MAX_HISTORY = 6; // Number of lines to keep visible (1.7)
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_controlpanel.png");
+    protected static final int MAX_HISTORY = 6; // Number of lines to keep visible (1.7)
 
-    private List<String> commandHistory = new ArrayList<>();
-    private EditBox textField;
+    protected List<String> commandHistory = new ArrayList<>();
+    protected EditBox textField;
 
     public GUIWarController(ContainerMachineWarController menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 204);
@@ -216,20 +217,20 @@ public class GUIWarController extends CompatContainerScreen<ContainerMachineWarC
     }
 
     /** 1.7 {@code sat instanceof SatelliteWar}: the war satellites' class names. */
-    private static boolean isWar(String simpleName) {
+    protected static boolean isWar(String simpleName) {
         return "SatelliteWar".equals(simpleName) || "SatelliteRailgun".equals(simpleName);
     }
 
-    private void addCommandHistory(String text) {
+    protected void addCommandHistory(String text) {
         addToHistory(text, null);
     }
 
-    private void addCommandHistory(String text, ChatFormatting color) {
+    protected void addCommandHistory(String text, ChatFormatting color) {
         addToHistory(text, color);
     }
 
     /** 1.7: a coloured line is {@code ChatComponentText.getFormattedText()}, i.e. the colour code, the text and a reset. */
-    private void addToHistory(String text, ChatFormatting color) {
+    protected void addToHistory(String text, ChatFormatting color) {
         if (color != null) {
             commandHistory.add(color + text + ChatFormatting.RESET);
         } else {

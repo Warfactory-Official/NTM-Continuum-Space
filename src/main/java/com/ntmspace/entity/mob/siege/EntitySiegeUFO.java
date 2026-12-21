@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.DifficultyInstance;
@@ -40,21 +41,21 @@ import org.jspecify.annotations.Nullable;
 public class EntitySiegeUFO extends EntityUFOBase implements IRadiationImmune {
 
     /** 1.7 dataWatcher 12: the tier. Synced by index (runtime), saved by name. */
-    private static final EntityDataAccessor<Integer> TIER =
+    protected static final EntityDataAccessor<Integer> TIER =
             SynchedEntityData.defineId(EntitySiegeUFO.class, EntityDataSerializers.INT);
 
-    private int attackCooldown;
-    private double lastTargetX;
-    private double lastTargetY;
-    private double lastTargetZ;
+    protected int attackCooldown;
+    protected double lastTargetX;
+    protected double lastTargetY;
+    protected double lastTargetZ;
 
-    private int lifetime = 0;
-    private boolean isRetreating = false;
-    private static final int MAX_LIFETIME = 60 * 2 * 20;
+    protected int lifetime = 0;
+    protected boolean isRetreating = false;
+    protected static final int MAX_LIFETIME = 60 * 2 * 20;
 
     /** 1.7 {@code random.break}, vanilla's item-break sound, played by id (a Holder from 1.21 on, an event before). */
-    private static final net.minecraft.sounds.SoundEvent ITEM_BREAK =
-            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("minecraft", "entity.item.break"));
+    protected static final SoundEvent ITEM_BREAK =
+            SoundEvent.createVariableRangeEvent(dev.golem.core.Ids.of("minecraft", "entity.item.break"));
 
     public EntitySiegeUFO(EntityType<? extends EntitySiegeUFO> type, Level level) {
         super(type, level);

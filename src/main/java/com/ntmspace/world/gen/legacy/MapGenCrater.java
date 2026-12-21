@@ -3,9 +3,9 @@ package com.ntmspace.world.gen.legacy;
 /** hbm-space's {@code MapGenCrater} (com.hbm.dim.mapgen, not HBM's world-gen crater), ported line for line. */
 public class MapGenCrater extends MapGen17 {
 
-    private final int chancePerChunk;
-    private int minSize = 8;
-    private int maxSize = 64;
+    protected final int chancePerChunk;
+    protected int minSize = 8;
+    protected int maxSize = 64;
 
     public Block17 regolith;
     public Block17 rock;
@@ -21,7 +21,7 @@ public class MapGenCrater extends MapGen17 {
         this.range = (maxSize / 8) + 1;
     }
 
-    private double depthFunc(double x, double rad, double depth) {
+    protected double depthFunc(double x, double rad, double depth) {
         return CraterGeometry.depth(x, rad, depth, 4);
     }
 

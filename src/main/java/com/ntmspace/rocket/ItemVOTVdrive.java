@@ -44,7 +44,7 @@ public class ItemVOTVdrive extends ItemEnumMulti {
     /** The client's level for tooltips (set by the client start-up; null on a server). */
     public static volatile Supplier<@Nullable Level> clientLevel = () -> null;
 
-    private final DriveBody body;
+    protected final DriveBody body;
 
     public ItemVOTVdrive(Properties properties, DriveBody body) {
         super(DriveBody.class, body, properties);
@@ -241,7 +241,7 @@ public class ItemVOTVdrive extends ItemEnumMulti {
         return InteractionResult.SUCCESS;
     }
 
-    private static void message(@Nullable Player player, String text) {
+    protected static void message(@Nullable Player player, String text) {
         if (player != null) player.sendSystemMessage(Component.literal(text).withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
     }
 

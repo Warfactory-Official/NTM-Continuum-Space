@@ -45,7 +45,7 @@ public class GenLayerRiver17 extends GenLayer17 {
     }
 
     /** 1.7 {@code func_151630_c}. */
-    private static int fold(int id) {
+    protected static int fold(int id) {
         return id >= 2 ? 2 + (id & 1) : id;
     }
 }

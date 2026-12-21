@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * true)} base cells and eight ports), so the frame, cells and ports are HBM's {@link MachineDeuteriumTower}'s.
  */
 public class AtmoTower extends MachineDeuteriumTower implements ICapabilityBlock {
-    private static final MachineCaps CAPS = MachineCaps.of(AtmosphereMachines.ATMO_TOWER_BE)
+    protected static final MachineCaps CAPS = MachineCaps.of(AtmosphereMachines.ATMO_TOWER_BE)
                                                        .powerIn().fluidIn().fluidOut();
 
     @Override

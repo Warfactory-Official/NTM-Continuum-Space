@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class EntityRideableRocketDummy extends CompatEntity implements com.hbm.interfaces.IEntityLookOverlay {
 
-    private static final EntityDataAccessor<Integer> PARENT = SynchedEntityData.defineId(EntityRideableRocketDummy.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> PARENT = SynchedEntityData.defineId(EntityRideableRocketDummy.class, EntityDataSerializers.INT);
 
     public @Nullable EntityRideableRocket parent;
 

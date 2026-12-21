@@ -31,21 +31,21 @@ public class EntityScuttlecrab extends CompatWaterAnimal implements IEntityEnumM
         CLAYINFUSED,
     }
 
-    private static final Scuttlecrab[] VARIANTS = Scuttlecrab.values();
-    private static final EntityDataAccessor<Byte> VARIANT =
+    protected static final Scuttlecrab[] VARIANTS = Scuttlecrab.values();
+    protected static final EntityDataAccessor<Byte> VARIANT =
             SynchedEntityData.defineId(EntityScuttlecrab.class, EntityDataSerializers.BYTE);
 
     /** Walk on the seafloor: the water check answers false while the living update runs. */
-    private boolean seafloorWalking = false;
+    protected boolean seafloorWalking = false;
 
     // crab walk
-    private float crabDirection = 1;
-    private int switchTimer = 0;
+    protected float crabDirection = 1;
+    protected int switchTimer = 0;
 
     // 1.7 EntityLiving.updateEntityActionState state
-    private float randomYawVelocity;
-    private @Nullable Entity currentTarget;
-    private int numTicksToChaseTarget;
+    protected float randomYawVelocity;
+    protected @Nullable Entity currentTarget;
+    protected int numTicksToChaseTarget;
 
     public EntityScuttlecrab(EntityType<? extends EntityScuttlecrab> type, Level level) {
         super(type, level);

@@ -9,9 +9,9 @@ import java.util.Random;
 //dear greg cave guy: sorry im just messing around :p
 public class DoublePerlinNoiseSampler {
 
-	private final double amplitude;
-	private final OctavePerlinNoiseSampler firstSampler;
-	private final OctavePerlinNoiseSampler secondSampler;
+	protected final double amplitude;
+	protected final OctavePerlinNoiseSampler firstSampler;
+	protected final OctavePerlinNoiseSampler secondSampler;
 
 	public static DoublePerlinNoiseSampler create(Random random, int offset, double... octaves) {
 		List<Double> list = new ArrayList<>();
@@ -26,7 +26,7 @@ public class DoublePerlinNoiseSampler {
 		return new DoublePerlinNoiseSampler(random, offset, octaves);
 	}
 
-	private DoublePerlinNoiseSampler(Random random, int offset, List<Double> octaves) {
+	protected DoublePerlinNoiseSampler(Random random, int offset, List<Double> octaves) {
 		this.firstSampler = OctavePerlinNoiseSampler.create(random, offset, octaves);
 		this.secondSampler = OctavePerlinNoiseSampler.create(random, offset, octaves);
 		int i = 2147483647;
@@ -45,7 +45,7 @@ public class DoublePerlinNoiseSampler {
 		this.amplitude = 0.16666666666666666D / createAmplitude(j - i);
 	}
 
-	private static double createAmplitude(int octaves) {
+	protected static double createAmplitude(int octaves) {
 		return 0.1D * (1.0D + 1.0D / (double)(octaves + 1));
 	}
 

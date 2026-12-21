@@ -69,7 +69,7 @@ public class ItemTransporterLinker extends CompatItem {
     public static volatile List<TransporterInfo> currentTransporters = List.of();
 
     /** Opens the linking screen for the clicked transporter; installed by the client (no screen class in common code). */
-    private static Consumer<TransporterInfo> screenOpener = info -> { };
+    protected static Consumer<TransporterInfo> screenOpener = info -> { };
 
     public static void setScreenOpener(Consumer<TransporterInfo> opener) {
         screenOpener = opener;
@@ -128,7 +128,7 @@ public class ItemTransporterLinker extends CompatItem {
         return new ArrayList<>(loadTransporters(server, stack));
     }
 
-    private static Set<TransporterInfo> loadTransporters(MinecraftServer server, ItemStack stack) {
+    protected static Set<TransporterInfo> loadTransporters(MinecraftServer server, ItemStack stack) {
         Set<TransporterInfo> transporters = new LinkedHashSet<>();
         for (Saved saved : SAVED.getOr(stack, List.of())) {
             ServerLevel world = server.getLevel(levelKey(saved.dimension()));
@@ -144,7 +144,7 @@ public class ItemTransporterLinker extends CompatItem {
         return transporters;
     }
 
-    private static void saveTransporters(ItemStack stack, Set<TransporterInfo> transporters) {
+    protected static void saveTransporters(ItemStack stack, Set<TransporterInfo> transporters) {
         List<Saved> list = new ArrayList<>();
         for (TransporterInfo info : transporters) list.add(new Saved(info.dimension, info.x, info.y, info.z));
         SAVED.set(stack, List.copyOf(list));

@@ -78,7 +78,7 @@ public class MapGenVNoise17 {
         }
     }
 
-    private double[] getCellCenter(int cellX, int cellZ, long worldSeed) {
+    protected double[] getCellCenter(int cellX, int cellZ, long worldSeed) {
         long hash = (long) cellX * 341873128712L + (long) cellZ * 132897987541L + worldSeed;
         Random rand = new Random(hash);
         double offsetX = (rand.nextDouble() - 0.5) * cellSize;
@@ -88,7 +88,7 @@ public class MapGenVNoise17 {
         return new double[] {centerX, centerZ};
     }
 
-    private static double distance(double x1, double z1, double x2, double z2) {
+    protected static double distance(double x1, double z1, double x2, double z2) {
         double dx = x1 - x2;
         double dz = z1 - z2;
         return Math.sqrt(dx * dx + dz * dz);

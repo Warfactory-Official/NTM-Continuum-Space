@@ -12,11 +12,11 @@ import java.util.Random;
  */
 public class DresTerrain17 extends LayeredBodyTerrain17 {
 
-    private final Random session;
+    protected final Random session;
 
-    private final VanillaCaves17 caveGenerator = new VanillaCaves17(DunaIkeDresBlocks17.DRES_ROCK);
-    private final MapGenCrater smallCrater = new MapGenCrater(6);
-    private final MapGenCrater largeCrater = new MapGenCrater(64);
+    protected final VanillaCaves17 caveGenerator = new VanillaCaves17(DunaIkeDresBlocks17.DRES_ROCK);
+    protected final MapGenCrater smallCrater = new MapGenCrater(6);
+    protected final MapGenCrater largeCrater = new MapGenCrater(64);
 
     public final Biome17 plains = new Plains();
     public final Biome17 canyon = new Canyon();
@@ -48,7 +48,7 @@ public class DresTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenBaseDres}: no rain, temperature -1, slaked sellafite as top and filler. */
-    private abstract static class Dres extends Biome17 {
+    protected abstract static class Dres extends Biome17 {
 
         Dres(float rootHeight, float heightVariation) {
             this.temperature = -1.0F;
@@ -61,7 +61,7 @@ public class DresTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenDresPlains}, "Dresian Plains". */
-    private final class Plains extends Dres {
+    protected final class Plains extends Dres {
 
         Plains() {
             super(0.625F, 0.04F);
@@ -141,7 +141,7 @@ public class DresTerrain17 extends LayeredBodyTerrain17 {
     }
 
     /** {@code BiomeGenDresCanyon}, "Dres Large Basins". */
-    private final class Canyon extends Dres {
+    protected final class Canyon extends Dres {
 
         Canyon() {
             super(-1F, 0.34F);

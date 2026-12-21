@@ -29,13 +29,13 @@ import org.jetbrains.annotations.Nullable;
  */
 public class EntityCombatDropPod extends CompatThrowableProjectile {
 
-    private static final EntityDataAccessor<Integer> COLOR =
+    protected static final EntityDataAccessor<Integer> COLOR =
             SynchedEntityData.defineId(EntityCombatDropPod.class, EntityDataSerializers.INT);
 
     /** The payload: a saved entity with its registry id under {@code "id"} (1.7 {@code EntityList} name). */
-    private @Nullable CompoundTag entityType;
-    private int amount;
-    private int color;
+    protected @Nullable CompoundTag entityType;
+    protected int amount;
+    protected int color;
 
     public EntityCombatDropPod(EntityType<? extends EntityCombatDropPod> type, Level level) {
         super(type, level);

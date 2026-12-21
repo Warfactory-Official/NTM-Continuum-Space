@@ -69,7 +69,7 @@ public class MachineHydroponic extends BlockMultiblockMachine implements IEnergy
     };
 
     /** The 1.7 {@code bounding} boxes, in the core's frame before 1.7's {@code getAABBRotationOffset}. */
-    private static final AABB[] BOUNDS = {
+    protected static final AABB[] BOUNDS = {
             // Middle
             new AABB(-0.5, 0, -1.5, 0.5, 3, 1.5),
             // Sides

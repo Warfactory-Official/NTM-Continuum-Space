@@ -43,19 +43,19 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class TileEntityMachineLPW2Space extends TileEntityMachineLPW2 implements Propulsion, IFluidStandardReceiverMK2, AudioLoop {
 
-    private static final int ENGINE_UNIT = 0;
-    private static final int PROPELLANT_UNIT = 1;
+    protected static final int ENGINE_UNIT = 0;
+    protected static final int PROPELLANT_UNIT = 1;
 
     public final FluidTankNTM[] tanks;
 
     public boolean isOn;
-    private float speed;
+    protected float speed;
     public double lastTime;
     public double time;
     public float soundtime;
-    private AudioWrapper audio;
+    protected AudioWrapper audio;
 
-    private boolean hasRegistered;
+    protected boolean hasRegistered;
 
     public int fuelCost;
 
@@ -136,7 +136,7 @@ public class TileEntityMachineLPW2Space extends TileEntityMachineLPW2 implements
         return lastTime + (time - lastTime) * partialTicks;
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));

@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.State> {
 
-    private static final double SCALE = 2D;
+    protected static final double SCALE = 2D;
 
     public RenderBFA(EntityRendererProvider.Context context) {
         super(context);
@@ -59,7 +59,7 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
     }
 
     /** 1.7 walked down from {@code ceil(posY)} to 0 for the first non-air block; 0 when there is none. */
-    private static int groundBelow(EntityBFAngel entity) {
+    protected static int groundBelow(EntityBFAngel entity) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int x = Mth.floor(entity.getX());
         int z = Mth.floor(entity.getZ());
@@ -118,12 +118,12 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
         ps.popPose();
     }
 
-    private static void part(PoseStack ps, SubmitSink sink, WavefrontObj m, String name, int light) {
+    protected static void part(PoseStack ps, SubmitSink sink, WavefrontObj m, String name, int light) {
         sink.submitCustomGeometry(ps, CompatRenderTypes.entityCutoutNoCull(SpaceMobModels.BFANGEL),
                 (pose, buffer) -> m.renderPart(name, pose, buffer, light, OverlayTexture.NO_OVERLAY));
     }
 
-    private static void wing(PoseStack ps, SubmitSink sink, WavefrontObj m, String name, int light,
+    protected static void wing(PoseStack ps, SubmitSink sink, WavefrontObj m, String name, int light,
                              Axis first, double firstDegrees, Axis second, double secondDegrees) {
         ps.pushPose();
         ps.mulPose(first.rotationDegrees((float) firstDegrees));
@@ -136,7 +136,7 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
      * 1.7 {@code renderFlash}: 64 triangle fans from a fixed seed (425), each turned five more times on top of the
      * last, centre {@code (1, 0.6, 0.6, intensity^2 * 2)}, rim {@code (0.1, 0.6, 0.1, 0)}, additive, culled.
      */
-    private static void renderFlash(PoseStack ps, SubmitSink sink, double intensity, float seed) {
+    protected static void renderFlash(PoseStack ps, SubmitSink sink, double intensity, float seed) {
         Random random = new Random(425L);
         float scale = 2;
         float centreAlpha = (float) (intensity * intensity) * 2F;
@@ -162,7 +162,7 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
     }
 
     /** 1.7's fan (centre, A, B, C, A) as its three triangles. */
-    private static void ray(PoseStack.Pose pose, VertexConsumer buffer, float centreAlpha, float vert1, float vert2) {
+    protected static void ray(PoseStack.Pose pose, VertexConsumer buffer, float centreAlpha, float vert1, float vert2) {
         float ax = -0.866F * vert2, az = -0.5F * vert2;
         float bx = 0.866F * vert2, bz = -0.5F * vert2;
         float cz = 1.0F * vert2;
@@ -171,7 +171,7 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
         triangle(pose, buffer, centreAlpha, 0F, vert1, cz, ax, vert1, az);
     }
 
-    private static void triangle(PoseStack.Pose pose, VertexConsumer buffer, float centreAlpha,
+    protected static void triangle(PoseStack.Pose pose, VertexConsumer buffer, float centreAlpha,
                                  float x1, float y1, float z1, float x2, float y2, float z2) {
         Vertexes.color(buffer, pose, 0F, 0F, 0F, 1.0F, 0.6F, 0.6F, centreAlpha);
         Vertexes.color(buffer, pose, x1, y1, z1, 0.1F, 0.6F, 0.1F, 0F);

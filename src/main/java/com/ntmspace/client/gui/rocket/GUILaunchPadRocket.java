@@ -5,6 +5,7 @@ import com.hbm.packet.ControlEventPayload;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.inventory.rocket.ContainerLaunchPadRocket;
 import com.ntmspace.tileentity.rocket.TileEntityLaunchPadRocket;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import dev.golem.core.gui.MouseInput;
@@ -25,15 +26,15 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUILaunchPadRocket extends CompatContainerScreen<ContainerLaunchPadRocket> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_launchpad_rocket.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_launchpad_rocket.png");
 
-    private final RocketPreview preview = new RocketPreview();
+    protected final RocketPreview preview = new RocketPreview();
 
     public GUILaunchPadRocket(ContainerLaunchPadRocket menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 188, 236);
     }
 
-    private boolean checkClick(double x, double y, int left, int top, int width, int height) {
+    protected boolean checkClick(double x, double y, int left, int top, int width, int height) {
         return leftPos + left <= x && leftPos + left + width > x && topPos + top < y && topPos + top + height >= y;
     }
 

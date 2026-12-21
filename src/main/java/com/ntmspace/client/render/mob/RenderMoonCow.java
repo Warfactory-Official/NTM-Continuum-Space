@@ -70,7 +70,7 @@ public class RenderMoonCow extends CompatMobRenderer<EntityMoonCow, RenderMoonCo
     }
 
     /** 1.7 {@code RenderUtil.renderBlock(tessellator, 0, 1)}: a unit cube about the origin, faces in its order and UVs. */
-    private static void renderBlock(PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+    protected static void renderBlock(PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
         float[][] faces = {
                 {-0.5F, +0.5F, -0.5F, 1, 1, +0.5F, +0.5F, -0.5F, 0, 1, +0.5F, -0.5F, -0.5F, 0, 0, -0.5F, -0.5F, -0.5F, 1, 0, 0, 0, -1},
                 {-0.5F, +0.5F, +0.5F, 1, 1, -0.5F, +0.5F, -0.5F, 0, 1, -0.5F, -0.5F, -0.5F, 0, 0, -0.5F, -0.5F, +0.5F, 1, 0, -1, 0, 0},

@@ -129,9 +129,9 @@ public class CBT_War extends CelestialBodyTrait {
         }
     }
 
-    private record Saved(int health, int shield, List<Projectile> projectiles) {}
+    protected record Saved(int health, int shield, List<Projectile> projectiles) {}
 
-    private record SavedProjectile(int damage, float traveltime, int size, double x, double y, double z, int animtime,
+    protected record SavedProjectile(int damage, float traveltime, int size, double x, double y, double z, int animtime,
                                    String type, String target) {}
 
     static Codec<CBT_War> codec() {
@@ -165,17 +165,17 @@ public class CBT_War extends CelestialBodyTrait {
 
     public static class Projectile {
 
-        private float traveltime;
-        private int size;
-        private int damage;
-        private int animtime;
-        private float flashtime;
-        private double translateX;
-        private double translateY;
-        private double translateZ;
-        private ProjectileType type;
+        protected float traveltime;
+        protected int size;
+        protected int damage;
+        protected int animtime;
+        protected float flashtime;
+        protected double translateX;
+        protected double translateY;
+        protected double translateZ;
+        protected ProjectileType type;
         public int GUIangle; // is this legal (1.7)
-        private String target = "minecraft:overworld";
+        protected String target = "minecraft:overworld";
 
         public Projectile() {
             this.animtime = 0;

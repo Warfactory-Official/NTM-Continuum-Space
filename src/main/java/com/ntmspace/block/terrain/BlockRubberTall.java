@@ -35,7 +35,7 @@ public class BlockRubberTall extends BlockTerrainPlant implements EntityBlock {
 
     public static final EnumProperty<PlantType.RubberTall> TYPE = EnumProperty.create("type", PlantType.RubberTall.class);
 
-    private final Predicate<BlockState> ground;
+    protected final Predicate<BlockState> ground;
 
     public BlockRubberTall(Properties properties, Predicate<BlockState> ground) {
         super(properties);

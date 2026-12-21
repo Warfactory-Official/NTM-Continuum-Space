@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * multiblock ({@link #placeDynamicCell}); the teardown visits every position they can take. Unusable in orbit.
  */
 public class MachineRocketAssembly extends BlockMultiblockMachine implements ILookOverlay {
-    private static final int[] NO_PLATFORMS = new int[0];
+    protected static final int[] NO_PLATFORMS = new int[0];
 
     public MachineRocketAssembly(Properties properties) {
         super(properties);
@@ -49,7 +49,7 @@ public class MachineRocketAssembly extends BlockMultiblockMachine implements ILo
     @Override public int getOffset() { return 4; }
     @Override public int getHeightOffset() { return 2; }
 
-    private static final int[][] BOXES = {
+    protected static final int[][] BOXES = {
             // Top
             {0, 0, 4, 4, 4, 4},
             // Leggies
@@ -97,7 +97,7 @@ public class MachineRocketAssembly extends BlockMultiblockMachine implements ILo
                     if (!column(x, z)) visitor.cell(pos.setWithOffset(core, x, y, z), MASK_NONE);
     }
 
-    private static boolean column(int x, int z) {
+    protected static boolean column(int x, int z) {
         return x == 0 && z == 0 || Math.abs(x) == 4 && Math.abs(z) == 4;
     }
 
@@ -131,7 +131,7 @@ public class MachineRocketAssembly extends BlockMultiblockMachine implements ILo
                 ? core : super.findClientCore(level, cell);
     }
 
-    private @Nullable BlockPos descend(BlockGetter level, BlockPos.MutableBlockPos pos, BlockPos from) {
+    protected @Nullable BlockPos descend(BlockGetter level, BlockPos.MutableBlockPos pos, BlockPos from) {
         while (readable(level, pos, from)) {
             var state = level.getBlockState(pos);
             if (!state.is(this)) break;
@@ -142,7 +142,7 @@ public class MachineRocketAssembly extends BlockMultiblockMachine implements ILo
         return null;
     }
 
-    private int runStart(BlockGetter level, BlockPos cell, Direction toward) {
+    protected int runStart(BlockGetter level, BlockPos cell, Direction toward) {
         var pos = cell.mutable();
         do {
             pos.move(toward);
@@ -152,7 +152,7 @@ public class MachineRocketAssembly extends BlockMultiblockMachine implements ILo
         return toward.getAxis().choose(pos.getX(), pos.getY(), pos.getZ());
     }
 
-    private static boolean readable(BlockGetter level, BlockPos pos, BlockPos from) {
+    protected static boolean readable(BlockGetter level, BlockPos pos, BlockPos from) {
         return level instanceof Level world ? !world.isOutsideBuildHeight(pos) && world.hasChunkAt(pos)
                 : Math.max(Math.abs(pos.getX() - from.getX()), Math.max(Math.abs(pos.getY() - from.getY()),
                 Math.abs(pos.getZ() - from.getZ()))) <= MultiblockSurface.REGION_REACH;

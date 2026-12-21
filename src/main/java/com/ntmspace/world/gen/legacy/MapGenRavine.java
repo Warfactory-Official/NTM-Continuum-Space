@@ -15,7 +15,7 @@ public class MapGenRavine extends MapGen17 {
     public boolean allowUnderwater = false;
     public double height = 3.0D;
 
-    private final float[] randoms = new float[1024];
+    protected final float[] randoms = new float[1024];
 
     protected void buildRavine(long seed, int chunkX, int chunkZ, Block17[] blocks, double x, double y, double z,
                                float br, float rot, float sr, int from, int to) {
@@ -156,7 +156,7 @@ public class MapGenRavine extends MapGen17 {
         return data[index] == Block17.WATER || data[index] == Block17.FLOWING_WATER;
     }
 
-    private boolean isTopBlock(Block17[] data, int index, int x, int z, int chunkX, int chunkZ) {
+    protected boolean isTopBlock(Block17[] data, int index, int x, int z, int chunkX, int chunkZ) {
         Biome17 biome = world.biomeAt(x + chunkX * 16, z + chunkZ * 16);
         return data[index] == biome.topBlock;
     }

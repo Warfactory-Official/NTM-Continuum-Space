@@ -17,13 +17,13 @@ import net.minecraft.world.level.Level;
 public class CBT_Dyson extends CelestialBodyTrait {
 
     // Correlates an ID with a swarm
-    private HashMap<Integer, Swarm> swarms = new HashMap<>();
+    protected HashMap<Integer, Swarm> swarms = new HashMap<>();
 
-    private static class Swarm {
+    protected static class Swarm {
         int members;
         int consumers;
         // Incremented whenever another consumer is added, copied to consumers at the start of a tick
-        private int addedConsumers;
+        protected int addedConsumers;
 
         Swarm(int members) {
             this.members = members;
@@ -132,7 +132,7 @@ public class CBT_Dyson extends CelestialBodyTrait {
         return copy;
     }
 
-    private int[] pairs() {
+    protected int[] pairs() {
         int[] swarmData = new int[swarms.size() * 2];
         int i = 0;
         for (Entry<Integer, Swarm> entry : swarms.entrySet()) {
@@ -143,7 +143,7 @@ public class CBT_Dyson extends CelestialBodyTrait {
         return swarmData;
     }
 
-    private static CBT_Dyson fromPairs(int[] swarmData) {
+    protected static CBT_Dyson fromPairs(int[] swarmData) {
         CBT_Dyson dyson = new CBT_Dyson();
         for (int i = 0; i + 1 < swarmData.length; i += 2) dyson.swarms.put(swarmData[i], new Swarm(swarmData[i + 1]));
         return dyson;

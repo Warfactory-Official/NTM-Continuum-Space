@@ -31,7 +31,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class MachineDysonReceiver extends BlockMultiblockMachine implements ILookOverlay {
 
     /** The extra boxes of 1.7's {@code fillSpace}: {up offset, dims...}. */
-    private static final int[][] BOXES = {
+    protected static final int[][] BOXES = {
             // Main structure
             {0, 1, 0, 8, -4, 1, 1},
             {0, 4, 0, 4, 0, 1, 1},
@@ -53,7 +53,7 @@ public class MachineDysonReceiver extends BlockMultiblockMachine implements ILoo
     @Override public int[] getDimensions() { return new int[] {2, 0, 4, 2, 2, 2}; }
     @Override public int getOffset() { return 2; }
 
-    private static int[] dims(int[] box) {
+    protected static int[] dims(int[] box) {
         return new int[] {box[1], box[2], box[3], box[4], box[5], box[6]};
     }
 
@@ -86,7 +86,7 @@ public class MachineDysonReceiver extends BlockMultiblockMachine implements ILoo
         return interact(level, core, player, ItemStack.EMPTY);
     }
 
-    private InteractionResult interact(Level level, BlockPos pos, Player player, ItemStack held) {
+    protected InteractionResult interact(Level level, BlockPos pos, Player player, ItemStack held) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) return InteractionResult.SUCCESS;
         if (!(MultiblockSurface.coreEntity(level, pos) instanceof TileEntityDysonReceiver receiver)) return InteractionResult.FAIL;

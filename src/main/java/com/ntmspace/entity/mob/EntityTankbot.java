@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
 public class EntityTankbot extends CompatMonster implements IRadiationImmune {
 
     /** 1.7 dataWatcher 20: the attack target's entity id (0 for none), for the head-tracking renderer. */
-    private static final EntityDataAccessor<Integer> TARGET_ID =
+    protected static final EntityDataAccessor<Integer> TARGET_ID =
             SynchedEntityData.defineId(EntityTankbot.class, EntityDataSerializers.INT);
 
     /** Client: the head's smoothed yaw towards the target (1.7 kept it on the entity, the renderer updated it per frame). */

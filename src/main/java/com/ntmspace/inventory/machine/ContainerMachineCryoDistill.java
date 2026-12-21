@@ -20,8 +20,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerMachineCryoDistill extends AbstractContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityMachineCryoDistill te;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineCryoDistill te;
 
     public ContainerMachineCryoDistill(int id, Inventory playerInv, BlockPos pos) {
         this(id, playerInv, playerInv.player.level().getBlockEntity(pos) instanceof TileEntityMachineCryoDistill t ? t : null);

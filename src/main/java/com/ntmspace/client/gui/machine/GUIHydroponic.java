@@ -4,6 +4,7 @@ import com.hbm.inventory.gui.GuiUtil;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.inventory.machine.ContainerHydroponic;
 import com.ntmspace.tileentity.machine.TileEntityHydroponic;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public class GUIHydroponic extends CompatContainerScreen<ContainerHydroponic> {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_hydrobay.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_hydrobay.png");
 
     public GUIHydroponic(ContainerHydroponic menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 186);

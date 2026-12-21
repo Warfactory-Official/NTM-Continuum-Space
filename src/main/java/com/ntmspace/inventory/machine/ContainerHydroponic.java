@@ -19,10 +19,10 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerHydroponic extends AbstractContainerMenu {
 
-    private static final int MACHINE_SLOTS = 6;
+    protected static final int MACHINE_SLOTS = 6;
 
-    private final Container machine;
-    private final @Nullable TileEntityHydroponic te;
+    protected final Container machine;
+    protected final @Nullable TileEntityHydroponic te;
 
     public ContainerHydroponic(int id, Inventory playerInv, BlockPos pos) {
         this(id, playerInv, playerInv.player.level().getBlockEntity(pos) instanceof TileEntityHydroponic t ? t : null);

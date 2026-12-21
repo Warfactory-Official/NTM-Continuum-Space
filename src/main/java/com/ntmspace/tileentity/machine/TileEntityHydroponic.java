@@ -71,7 +71,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     public static final long LIGHT_POWER = 200;
     public static final int MIN_CO2 = 100;
     public static final int MAX_FERTILIZER = 200;
-    private static final int[] SLOTS = {0, 1, 2, 3, 4, 5};
+    protected static final int[] SLOTS = {0, 1, 2, 3, 4, 5};
     /** 1.7 {@code setBlock(..., 3)}. */
     static final int PLACE_FLAGS = Block.UPDATE_ALL;
     /** 1.7 {@code setBlockMetadataWithNotify(..., 2)}. */
@@ -84,8 +84,8 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     public int fertilizer;
     public static final int maxFertilizer = MAX_FERTILIZER;
 
-    private boolean lightsOn = false;
-    private final int[] prevMeta = new int[3];
+    protected boolean lightsOn = false;
+    protected final int[] prevMeta = new int[3];
 
     public TileEntityHydroponic(BlockPos pos, BlockState state) {
         super(SpaceMachinesB.HYDROBAY_BE.get(), pos, state, SLOT_COUNT);
@@ -210,7 +210,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     }
 
     /** 1.7 swapped the cells between {@code hydrobay} and {@code dummy_beam} under {@code safeRem}. */
-    private void setLamps(ServerLevel level, BlockPos left, BlockPos right, boolean lit) {
+    protected void setLamps(ServerLevel level, BlockPos left, BlockPos right, boolean lit) {
         BlockMultiblockCore.withoutTeardown(() -> {
             for (var at : new BlockPos[] {left, right}) {
                 if (MultiblockCoreIndex.lookup(level, at) != worldPosition.asLong()) continue;
@@ -247,7 +247,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
      * the slots are put back and the plant stays. Kept as 1.7 wrote it: the put-back restores the slots' stack objects,
      * so what an earlier drop already merged into an existing stack stays there.
      */
-    private boolean attemptHarvest(List<ItemStack> drops) {
+    protected boolean attemptHarvest(List<ItemStack> drops) {
         ItemStack[] originals = {inventory.getStackInSlot(3), inventory.getStackInSlot(4), inventory.getStackInSlot(5)};
         for (ItemStack drop : drops) {
             if (!addToOutputs(drop.copy())) {
@@ -259,7 +259,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     }
 
     /** 1.7 {@code InventoryUtil.tryAddItemToInventory(slots, 3, 5, stack) == null}. */
-    private boolean addToOutputs(ItemStack stack) {
+    protected boolean addToOutputs(ItemStack stack) {
         if (stack.isEmpty()) return true;
         for (int i = 3; i <= 5; i++) {
             ItemStack slot = inventory.getStackInSlot(i);
@@ -281,8 +281,8 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
         return false;
     }
 
-    private PortDef[] cachedPowerPorts;
-    private PortDef[] cachedFluidPorts;
+    protected PortDef[] cachedPowerPorts;
+    protected PortDef[] cachedFluidPorts;
 
     public static PortDef[] fluidPorts(BlockPos core, ForgeDirection dir) {
         ForgeDirection rot = dir.getRotation(ForgeDirection.UP);

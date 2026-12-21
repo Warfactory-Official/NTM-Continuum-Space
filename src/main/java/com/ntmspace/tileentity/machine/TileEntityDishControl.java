@@ -23,7 +23,7 @@ public class TileEntityDishControl extends TileEntityMachineBase {
 
     public BlockPos linkPosition = BlockPos.ZERO;
     public boolean isLinked;
-    private boolean foundLink = false;
+    protected boolean foundLink = false;
 
     public TileEntityDishControl(BlockPos pos, BlockState state) {
         super(SpaceMachinesD.DISH_CONTROL_BE.get(), pos, state, 0);
@@ -64,13 +64,13 @@ public class TileEntityDishControl extends TileEntityMachineBase {
         setChanged();
     }
 
-    private boolean linkWithSensor(ItemStack stack) {
+    protected boolean linkWithSensor(ItemStack stack) {
         // Get the StarDar coordinates from the sensor
         BlockPos target = ItemReactorSensor.getTarget(stack);
         return target != null && establishLink(target);
     }
 
-    private boolean establishLink(BlockPos pos) {
+    protected boolean establishLink(BlockPos pos) {
         if (level == null) return false;
 
         // Get the StarDar block

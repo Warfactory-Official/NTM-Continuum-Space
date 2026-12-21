@@ -21,11 +21,11 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerStardar extends AbstractContainerMenu {
 
-    private static final int[] UNSENT = new int[0];
-    private int @Nullable [] sent = UNSENT;
-    private final Player viewer;
-    private final Container machine;
-    private final @Nullable TileEntityMachineStardar te;
+    protected static final int[] UNSENT = new int[0];
+    protected int @Nullable [] sent = UNSENT;
+    protected final Player viewer;
+    protected final Container machine;
+    protected final @Nullable TileEntityMachineStardar te;
 
     public ContainerStardar(int id, Inventory playerInv, BlockPos pos) {
         this(id, playerInv, playerInv.player.level().getBlockEntity(pos) instanceof TileEntityMachineStardar t ? t : null);

@@ -56,9 +56,9 @@ public class TileEntityMachineHTRNeo extends TileEntityCooledBase implements Pro
     public float rotorSpeed;
 
     public float soundtime;
-    private AudioWrapper audio;
+    protected AudioWrapper audio;
 
-    private boolean hasRegistered;
+    protected boolean hasRegistered;
 
     public boolean isOn;
     public int fuelCost;
@@ -167,7 +167,7 @@ public class TileEntityMachineHTRNeo extends TileEntityCooledBase implements Pro
         return new BlockPos(worldPosition.getX() + dir.offsetX * -9, worldPosition.getY(), worldPosition.getZ() + dir.offsetZ * -9);
     }
 
-    private AudioWrapper createAudioLoop() {
+    protected AudioWrapper createAudioLoop() {
         return AudioSystem.getLoopedSound(StationSounds.HTR_LOOP.get(), SoundSource.BLOCKS, worldPosition.getX(), worldPosition.getY(),
                 worldPosition.getZ(), 0.25F, 27.5F, 1.0F, 20);
     }

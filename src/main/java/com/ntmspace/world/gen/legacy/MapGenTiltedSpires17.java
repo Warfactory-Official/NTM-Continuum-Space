@@ -10,9 +10,9 @@ import java.util.Random;
  */
 public class MapGenTiltedSpires17 extends MapGen17 {
 
-    private final int chanceHigh;
-    private final int chanceLow;
-    private final float threshold;
+    protected final int chanceHigh;
+    protected final int chanceLow;
+    protected final float threshold;
 
     public int minSize = 6;
     public int maxSize = 16;
@@ -26,7 +26,7 @@ public class MapGenTiltedSpires17 extends MapGen17 {
     public Block17 regolith;
     public Block17 rock;
 
-    private DoublePerlinNoiseSampler perlin;
+    protected DoublePerlinNoiseSampler perlin;
 
     // Note that the chance is effectively squared, so make it lower than you normally would
     public MapGenTiltedSpires17(int chanceHigh, int chanceLow, float threshold) {

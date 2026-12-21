@@ -13,11 +13,11 @@ import java.util.function.Predicate;
 public class MapGenBubble extends MapGen17 {
 
     /** {@code EnumDeadPlantType.values().length} in 1.7 (generic, grass, flower, bigflower, fern). */
-    private static final int DEAD_PLANT_TYPES = 5;
+    protected static final int DEAD_PLANT_TYPES = 5;
 
-    private final int frequency;
-    private int minSize = 8;
-    private int maxSize = 64;
+    protected final int frequency;
+    protected int minSize = 8;
+    protected int maxSize = 64;
 
     public int minY = 15;
     public int rangeY = 25;

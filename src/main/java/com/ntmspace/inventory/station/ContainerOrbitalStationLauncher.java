@@ -34,9 +34,9 @@ import org.jspecify.annotations.Nullable;
  */
 public class ContainerOrbitalStationLauncher extends CompatContainerMenu {
 
-    private final Container machine;
-    private final @Nullable TileEntityOrbitalStationLauncher launcher;
-    private int layer = 0;
+    protected final Container machine;
+    protected final @Nullable TileEntityOrbitalStationLauncher launcher;
+    protected int layer = 0;
 
     public ContainerOrbitalStationLauncher(int containerId, Inventory playerInventory, BlockPos pos) {
         this(containerId, playerInventory,
@@ -151,8 +151,8 @@ public class ContainerOrbitalStationLauncher extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotLayer}: shown only on its stage's layer. */
-    private class LayerSlot extends Slot {
-        private final int slotLayer;
+    protected class LayerSlot extends Slot {
+        protected final int slotLayer;
 
         LayerSlot(Container container, int index, int x, int y, int layer) {
             super(container, index, x, y);
@@ -171,7 +171,7 @@ public class ContainerOrbitalStationLauncher extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotRocketPart}: a part of one type. */
-    private final class PartSlot extends LayerSlot {
+    protected final class PartSlot extends LayerSlot {
         private final PartType type;
 
         PartSlot(Container container, int index, int x, int y, int layer, PartType type) {
@@ -188,7 +188,7 @@ public class ContainerOrbitalStationLauncher extends CompatContainerMenu {
     }
 
     /** 1.7 {@code SlotDrive}. */
-    private final class DriveSlot extends LayerSlot {
+    protected final class DriveSlot extends LayerSlot {
         DriveSlot(Container container, int index, int x, int y, int layer) {
             super(container, index, x, y, layer);
         }

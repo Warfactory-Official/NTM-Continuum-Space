@@ -43,8 +43,8 @@ public class TileEntityAtmosphericEmitter extends TileEntityLoadedBase implement
 
     public float fan = 0;
     public float prevFan = 0;
-    private @Nullable AudioWrapper audio;
-    private boolean motorSoundActive;
+    protected @Nullable AudioWrapper audio;
+    protected boolean motorSoundActive;
 
     /** Client: the gas plume (HBM's cooling-tower particle in the gas's colour), set by the client start-up. */
     public static volatile @Nullable Consumer<TileEntityAtmosphericEmitter> CLIENT_PARTICLES;
@@ -111,7 +111,7 @@ public class TileEntityAtmosphericEmitter extends TileEntityLoadedBase implement
         return power >= Math.max(tank.getFill() / 2, 1) * 10L;
     }
 
-    private @Nullable AudioWrapper createAudioLoop() {
+    protected @Nullable AudioWrapper createAudioLoop() {
         return AudioSystem.getLoopedSound(ModSounds.MOTOR.get(), SoundSource.BLOCKS, worldPosition.getX(), worldPosition.getY(),
                 worldPosition.getZ(), 0.25F, 10F, 1.0F, 20);
     }
@@ -125,7 +125,7 @@ public class TileEntityAtmosphericEmitter extends TileEntityLoadedBase implement
         }
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));

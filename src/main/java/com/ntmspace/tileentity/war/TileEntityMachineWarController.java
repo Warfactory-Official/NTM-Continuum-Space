@@ -88,7 +88,7 @@ public class TileEntityMachineWarController extends TileEntityMachineBase implem
     }
 
     /** 1.7 {@code sat.getClass().getSimpleName()}: the 1.7 class names, which the port's classes keep. */
-    private static String simpleName(Satellite sat) {
+    protected static String simpleName(Satellite sat) {
         return sat.getClass().getSimpleName();
     }
 

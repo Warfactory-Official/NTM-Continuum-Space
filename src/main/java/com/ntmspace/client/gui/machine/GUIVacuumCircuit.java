@@ -6,6 +6,7 @@ import com.hbm.tileentity.IUpgradeInfoProvider;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.inventory.machine.ContainerVacuumCircuit;
 import com.ntmspace.tileentity.machine.TileEntityMachineVacuumCircuit;
+import dev.golem.core.Ids;
 import dev.golem.core.gui.CompatContainerScreen;
 import dev.golem.core.gui.GuiDraw;
 import java.util.Optional;
@@ -22,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class GUIVacuumCircuit extends CompatContainerScreen<ContainerVacuumCircuit> implements IUpgradeInfoProviderSource {
 
-    private static final Identifier TEXTURE = dev.golem.core.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_vac_cir_station.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_vac_cir_station.png");
 
     public GUIVacuumCircuit(ContainerVacuumCircuit menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 204);

@@ -48,8 +48,8 @@ public abstract class CelestialBodyTrait {
         }
     }
 
-    private static final Map<String, Type<?>> BY_ID = new LinkedHashMap<>();
-    private static final Map<Class<?>, Type<?>> BY_CLASS = new LinkedHashMap<>();
+    protected static final Map<String, Type<?>> BY_ID = new LinkedHashMap<>();
+    protected static final Map<Class<?>, Type<?>> BY_CLASS = new LinkedHashMap<>();
 
     /** Registers a trait kind under {@code id} (1.7 {@code registerTrait}); an id or class registered twice is an error. */
     public static synchronized <T extends CelestialBodyTrait> Type<T> register(String id, Class<T> type, Supplier<T> factory,

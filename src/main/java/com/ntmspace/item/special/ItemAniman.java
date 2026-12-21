@@ -54,7 +54,7 @@ public class ItemAniman extends CompatItem {
         return result;
     }
 
-    private static void apply(Player player, Level level) {
+    protected static void apply(Player player, Level level) {
         com.hbm.config.VersatileConfig.applyPotionSickness(player, 5);
 
         BlockPos pos = new BlockPos(Mth.floor(player.getX()), Mth.floor(player.getY()), Mth.floor(player.getZ()));

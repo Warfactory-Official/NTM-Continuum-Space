@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
  */
 public class RenderRocketCustom extends CompatEntityRenderer<EntityRideableRocket, RocketRenderState> {
 
-    private final RocketPronter pronter = new RocketPronter();
+    protected final RocketPronter pronter = new RocketPronter();
 
     public RenderRocketCustom(EntityRendererProvider.Context context) {
         super(context);

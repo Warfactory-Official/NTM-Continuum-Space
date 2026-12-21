@@ -21,7 +21,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
  */
 public class BlockBodyOreOutgas extends BlockOutgas implements BodyOre {
 
-    private final Supplier<? extends Block> gas;
+    protected final Supplier<? extends Block> gas;
 
     public BlockBodyOreOutgas(Properties properties, Supplier<? extends Block> gas) {
         super(properties, true, 5, true);
