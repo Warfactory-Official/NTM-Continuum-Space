@@ -70,7 +70,7 @@ public final class SatelliteSettings {
                 || menu.getType() != MENU.get() || !menu.stillValid(player)) return;
         var stack = menu.stack();
         var type = XSatelliteRegistry.typeFor(stack);
-        if (type == null || !SpaceSatellites.isSpace(type)) return;
+        if (type == null || !SpaceSatellites.hasSettings(type)) return;
 
         var previous = SpaceSatellites.orbit(stack);
         var resolvedOwner = owner.equals(previous.owner()) ? previous.owner() : player.getName().getString();

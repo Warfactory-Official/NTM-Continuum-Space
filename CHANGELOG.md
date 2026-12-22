@@ -3,6 +3,24 @@
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
+## 1.0.6
+
+Follows hbm-space's "nineeleven" release (1.7 X5911, was X5853).
+
+### Added
+- Anti-satellite platforms show on planets' skies as a red point, and while held as an orbit preview.
+- LBSM's simple crafting makes nickel plates, stainless steel plates and zinc wire, as in hbm-space.
+
+### Changed
+- Nickel and stainless steel plates sit in 1.7's new order in the press and anvil lists.
+- Anti-satellite platforms and missiles are listed after the laboratory modules in the missile tab.
+
+### Fixed
+- Welded stainless steel plates could not be made in the plasma forge: the recipe asked for an item that does not exist.
+- Hoppers no longer reach into the rocket assembly machine and the station launcher, as in 1.7. They could pull out the
+  drives shown there, which are copies.
+- A modified client can no longer link a transporter to a pad that is not on the linker in its hand.
+
 ## 1.0.5
 
 Requires Golem Core 1.0.8 and NTM - Continuum 1.0.8. Use GemRender 0.2.0; older versions are refused.

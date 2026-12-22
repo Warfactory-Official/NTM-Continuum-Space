@@ -128,6 +128,20 @@ public class ItemTransporterLinker extends CompatItem {
         return new ArrayList<>(loadTransporters(server, stack));
     }
 
+    /** Whether {@code stack}'s linking screen, opened on {@code from}, lists the pad at {@code coords}. */
+    public static boolean offers(ItemStack stack, TileEntityTransporterBase from, String dimension, int[] coords) {
+        Level level = from.getLevel();
+        if (level == null || level.getServer() == null || coords.length < 3
+                || !(stack.getItem() instanceof ItemTransporterLinker)) return false;
+        TransporterInfo self = TransporterInfo.from(dimensionOf(level), from);
+        for (TransporterInfo info : loadTransporters(level.getServer(), stack)) {
+            if (info.dimension.equals(dimension) && info.x == coords[0] && info.y == coords[1] && info.z == coords[2]) {
+                return !info.equals(self) && (info.linkedTo == null || info.linkedTo.equals(self));
+            }
+        }
+        return false;
+    }
+
     protected static Set<TransporterInfo> loadTransporters(MinecraftServer server, ItemStack stack) {
         Set<TransporterInfo> transporters = new LinkedHashSet<>();
         for (Saved saved : SAVED.getOr(stack, List.of())) {

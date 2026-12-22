@@ -1,5 +1,6 @@
 package com.ntmspace.gametest;
 
+import com.hbm.blocks.multiblock.BlockMultiblockCore;
 import com.hbm.blocks.multiblock.MultiblockHandlerXR;
 import com.hbm.blocks.multiblock.MultiblockSurface;
 import com.hbm.inventory.fluid.FluidType;
@@ -29,6 +30,7 @@ import com.ntmspace.orbit.StationDock;
 import com.ntmspace.registry.RocketBlocks;
 import com.ntmspace.registry.RocketItems;
 import com.ntmspace.registry.StationBlocks;
+import com.ntmspace.registry.StationLauncherBlocks;
 import com.ntmspace.rocket.DriveBody;
 import com.ntmspace.rocket.DriveData;
 import com.ntmspace.rocket.ItemCustomRocket;
@@ -54,11 +56,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 
 /**
  * The rocket family's GameTests. The fuel, mass and height expectations come from hbm-space's own
@@ -137,6 +141,12 @@ public final class RocketGameTests {
     /** The VAB's and station launcher's drive slots hold ghost copies: no slot click, collect-all included, takes one. */
     public static final GameTests.Function DRIVE_GHOSTS = TESTS.function("rocket_drive_slots_never_taken", 20,
             () -> RocketGameTests::driveGhosts);
+
+    /** A hopper takes no ghost drive out of the VAB or the station launcher. */
+    public static final GameTests.Function VAB_HOPPER = TESTS.function("rocket_assembly_closed_to_hoppers", 60, 8,
+            () -> helper -> closedToHoppers(helper, RocketBlocks.MACHINE_ROCKET_ASSEMBLY.get(), TileEntityMachineRocketAssembly.SLOT_DRIVES));
+    public static final GameTests.Function LAUNCHER_HOPPER = TESTS.function("rocket_station_launcher_closed_to_hoppers", 60, 8,
+            () -> helper -> closedToHoppers(helper, StationLauncherBlocks.ORBITAL_STATION_LAUNCHER.get(), TileEntityOrbitalStationLauncher.SLOT_DRIVES));
 
     private RocketGameTests() {}
 
@@ -324,6 +334,21 @@ public final class RocketGameTests {
             }
         }
         helper.succeed();
+    }
+
+    private static void closedToHoppers(GameTestHelper helper, BlockMultiblockCore block, int driveSlot) {
+        ServerLevel level = helper.getLevel();
+        BlockPos core = helper.absolutePos(GameTests.paddedCentre(8, 4));
+        MultiblockHandlerXR.placeAssembled(level, core, block, Direction.NORTH);
+        level.setBlock(core.below(), Blocks.HOPPER.defaultBlockState(), 3);
+        Container machine = (Container) level.getBlockEntity(core);
+        machine.setItem(0, new ItemStack(RocketItems.HARD_DRIVE.get()));
+        machine.setItem(driveSlot, new ItemStack(RocketItems.HARD_DRIVE.get()));
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(((Container) level.getBlockEntity(core.below())).isEmpty(), "the hopper took a drive");
+            helper.assertTrue(!machine.getItem(driveSlot).isEmpty() && !machine.getItem(0).isEmpty(), "the machine keeps its items");
+            helper.succeed();
+        });
     }
 
     private static void vab(GameTestHelper helper) {

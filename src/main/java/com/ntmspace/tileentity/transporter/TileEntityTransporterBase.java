@@ -570,6 +570,14 @@ public abstract class TileEntityTransporterBase extends TileEntityMachineBase
         super.preRemoveSideEffects(pos, state);
     }
 
+    /** port: 1.7 takes any target the client names; only the pads the sender's linker screen offers are linked here. */
+    @Override
+    public void receiveControl(Player player, CompoundTag nbt) {
+        if (Tags.contains(nbt, "linkedTo") && !ItemTransporterLinker.offers(player.getMainHandItem(), this,
+                Tags.getStringOr(nbt, "dimension", ""), Tags.getIntArrayOr(nbt, "linkedTo", new int[0]))) return;
+        receiveControl(nbt);
+    }
+
     // Is commutative, will automatically link and unlink its pair
     @Override
     public void receiveControl(CompoundTag nbt) {

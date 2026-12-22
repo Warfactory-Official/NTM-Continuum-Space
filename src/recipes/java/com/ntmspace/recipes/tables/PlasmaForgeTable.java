@@ -3,7 +3,6 @@ package com.ntmspace.recipes.tables;
 import static com.hbm.inventory.OreDictManager.*;
 
 import com.hbm.inventory.RecipesCommon.ComparableStack;
-import com.hbm.inventory.RecipesCommon.TagStack;
 import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.material.MaterialShapes;
@@ -18,10 +17,6 @@ import com.hbm.items.ModSingularityItems;
 import com.hbm.items.ModUpgradeItems;
 import com.ntmspace.inventory.material.SpaceAlloyMaterials;
 import com.ntmspace.registry.DysonContent;
-import dev.golem.core.Ids;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -45,7 +40,7 @@ public final class PlasmaForgeTable extends GenericTableSource<PlasmaForgeRecipe
         // after plsm.weldosmiridium
         this.register(at(orderOf("hbm:plasma_forge/weldosmiridium"), (PlasmaForgeRecipe) new PlasmaForgeRecipe("plsm.weldstainless").setInputEnergy(500_000).setup(125, 20_000L)
                 .outputItems(new ItemStack(ModAutogenItems.get(MaterialShapes.WELDEDPLATE, STAINLESS), 1))
-                .inputItems(new TagStack(TagKey.create(Registries.ITEM, Ids.of("c", "plates_cast/stainless_steel")), 2)).setGroup(autoPlate, this)));
+                .inputItems(STAINLESS.plateCast().count(2)).setGroup(autoPlate, this)));
 
         // after plsm.dfcstabilizer
         this.register(at(dyson, (PlasmaForgeRecipe) new PlasmaForgeRecipe("plsm.dysonlauncher").setInputEnergy(50_000_000).setup(1_200, 10_000_000).outputItems(new ItemStack(DysonContent.DYSON_LAUNCHER.get()))

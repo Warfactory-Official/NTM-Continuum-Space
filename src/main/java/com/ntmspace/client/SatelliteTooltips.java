@@ -28,7 +28,7 @@ public final class SatelliteTooltips {
 
     private static void append(ItemStack stack, List<Component> lines) {
         var type = XSatelliteRegistry.typeFor(stack);
-        if (type == null || !SpaceSatellites.isSpace(type)) return;
+        if (type == null || !SpaceSatellites.hasSettings(type)) return;
         var client = Minecraft.getInstance();
         int mass = SpaceSatellites.launchMass(stack);
         // HBM's chip lines: 1.7 ItemSatellite shows the frequency under Shift and Gerald's text after the orbit

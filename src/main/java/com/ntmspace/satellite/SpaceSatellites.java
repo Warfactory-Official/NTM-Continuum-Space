@@ -107,6 +107,7 @@ public final class SpaceSatellites {
         COLORS.put("detector", new float[] {0.1F, 0.2F, 0.3F});
         COLORS.put("ray_scan", new float[] {0.1F, 0.2F, 0.3F});
         COLORS.put("science", new float[] {0.2F, 0.64F, 0.8F});
+        COLORS.put("asat", new float[] {0.8F, 0.25F, 0.25F});
     }
 
     private static boolean installed;
@@ -230,9 +231,17 @@ public final class SpaceSatellites {
         return null;
     }
 
-    /** Whether Space registered this satellite kind's orbit settings and sky colour. */
+    /** Whether Space registered a sky colour for this satellite kind, so it is drawn on the sky. */
     public static boolean isSpace(SatelliteType type) {
         return COLORS.containsKey(type.name());
+    }
+
+    /**
+     * Whether its item is one of hbm-space's payloads, with a mass, an orbit tooltip and the settings screen. The
+     * anti-satellite platform is HBM's plain item: only the linker gives it settings.
+     */
+    public static boolean hasSettings(SatelliteType type) {
+        return isSpace(type) && type != SatelliteType.ASAT;
     }
 
     /** 1.7 {@code XSatelliteRegistry.getRegisteredColor}: a satellite type's colour (white for one hbm-space lacked). */
@@ -252,7 +261,10 @@ public final class SpaceSatellites {
 
     /** The orbit settings of a satellite in orbit (1.7 {@code SatelliteBase} fields). */
     public static SatelliteOrbit orbit(Satellite sat) {
-        return SatelliteOrbit.read(sat.extra, color(sat.type()));
+        SatelliteOrbit saved = SatelliteOrbit.read(sat.extra, color(sat.type()));
+        // platforms launched before the type had a colour were saved with the white fallback
+        boolean uncoloured = sat.type() == SatelliteType.ASAT && saved.equals(SatelliteOrbit.defaults(color(null)));
+        return uncoloured ? SatelliteOrbit.defaults(color(sat.type())) : saved;
     }
 
     /** 1.7 {@code SatelliteBase.copyItemData}, which the linker ran when both chips were satellite items. */

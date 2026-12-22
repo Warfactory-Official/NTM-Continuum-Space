@@ -1,6 +1,7 @@
 package com.ntmspace.gametest;
 
 import com.google.gson.JsonElement;
+import com.hbm.config.GeneralConfig;
 import com.hbm.inventory.material.MaterialShapes;
 import com.hbm.inventory.material.Mats;
 import com.hbm.inventory.material.NTMMaterial;
@@ -17,6 +18,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -120,6 +123,7 @@ public final class RecipeChangeCraftingGameTests {
         ServerLevel level = helper.getLevel();
         List<String> errors = new ArrayList<>();
         int checked = 0;
+        Set<String> gated = new TreeSet<>();
         // another installed mod may remove one of these on purpose (its recipe_removals list; the dev probe does)
         java.util.Set<String> removed = new java.util.HashSet<>();
         for (JsonElement list : DataFiles.read(dev.golem.core.world.RecipeTables.REMOVALS, level.getServer().getResourceManager()).values()) {
@@ -132,7 +136,20 @@ public final class RecipeChangeCraftingGameTests {
             if (!id.startsWith(NtmSpace.MOD_ID + ":crafting/") && !id.startsWith(NtmSpace.MOD_ID + ":smelting/")) continue;
             if (removed.contains(id)) continue;
             checked++;
+            if (file.getValue().getAsJsonObject().has("golem:requires")) {
+                gated.add(id);
+                boolean lbsm = GeneralConfig.enableLBSM && GeneralConfig.enableLBSMSimpleCrafting;
+                if (Recipes.hasRecipe(level, NtmSpace.MOD_ID, id.substring(id.indexOf(':') + 1)) != lbsm) {
+                    errors.add(id + " does not follow the LBSM option");
+                }
+                continue;
+            }
             if (!Recipes.hasRecipe(level, NtmSpace.MOD_ID, id.substring(id.indexOf(':') + 1))) errors.add(id + " not loaded");
+        }
+        // CraftingManager's enableLBSMSimpleCrafting rows
+        if (!gated.equals(Set.of("ntmspace:crafting/plate_nickel_lbsm", "ntmspace:crafting/plate_stainless_lbsm",
+                "ntmspace:crafting/wire_fine_zinc_lbsm"))) {
+            errors.add("config rows " + gated);
         }
         if (checked < 150) errors.add("only " + checked + " crafting/smelting files found");
         NtmSpace.LOG.info("recipe_change_crafting_files_load: {} files, {} not loaded", checked, errors.size());

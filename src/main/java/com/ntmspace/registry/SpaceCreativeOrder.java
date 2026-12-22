@@ -168,9 +168,11 @@ public final class SpaceCreativeOrder {
         // ModItems:5752, 6649-6653, 7177: charge variants and the remaining item anchors.
         ModTabs.displayStacks(HbmTab.CONTROL, SpaceMobs.CORE_ANGEL, () -> SpaceMobs.CORE_ANGEL.get().creativeStacks());
         ModTabs.insertAfter(HbmTab.CONTROL, "hbm:cube_power", "ntmspace:core_angel");
+        // port: hbm-space hides the anti-satellite pair (it has no icon there); it is listed after the modules as in HBM.
         // 1.7 ModItems: the two science modules, the ID chip, then the satellites in registration order.
         ModTabs.insertAfter(HbmTab.MISSILES, "hbm:satellite_science_assembler", "hbm:satellite_science_sensor",
-                "hbm:sat_chip", "hbm:satellite_spy", "hbm:satellite_scanner", "hbm:satellite_radar",
+                "hbm:satellite_asat", "hbm:satellite_asat_ammo", "hbm:sat_chip",
+                "hbm:satellite_spy", "hbm:satellite_scanner", "hbm:satellite_radar",
                 "hbm:satellite_death_ray", "hbm:satellite_relay", "hbm:satellite_xenium_resonator",
                 "hbm:satellite_miner_astro", "hbm:satellite_miner_lunar", "hbm:sat_gerald",
                 "hbm:satellite_precision_laser", "hbm:satellite_detector", "hbm:satellite_ray_scan",

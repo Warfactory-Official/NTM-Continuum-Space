@@ -5,6 +5,7 @@ import com.google.gson.JsonPrimitive;
 import com.hbm.inventory.RecipesCommon.AStack;
 import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.Fluids;
+import com.hbm.inventory.material.MaterialShapes;
 import com.hbm.inventory.recipes.AnnihilatorRecipes;
 import com.hbm.inventory.recipes.ArcWelderRecipes;
 import com.hbm.inventory.recipes.OutgasserRecipes;
@@ -15,9 +16,11 @@ import com.hbm.inventory.recipes.SolderingRecipes;
 import com.hbm.inventory.recipes.loader.GenericRecipe;
 import com.hbm.inventory.recipes.loader.ItemSpec;
 import com.hbm.inventory.recipes.loader.RecipeText;
+import com.hbm.items.ModAutogenItems;
 import com.hbm.items.machine.ItemFluidIcon;
 import com.hbm.items.machine.ItemRBMKPellet;
 import com.mojang.serialization.JsonOps;
+import com.ntmspace.inventory.material.SpaceAlloyMaterials;
 import dev.golem.core.Ids;
 import dev.golem.core.gametest.GameTests;
 import java.util.ArrayList;
@@ -253,7 +256,11 @@ public final class RecipeChangeNuclearGameTests {
     private static void plasmaForge(GameTestHelper helper) {
         List<String> errors = new ArrayList<>();
         checkForge(errors, "plsm.weldstainless", "ntmspace:plate_welded_stainless", 125, 20_000L, 500_000L, null, 0,
-                "#c:plates_cast/stainless_steel x2");
+                "mat:stainless/CASTPLATE x2");
+        ItemStack cast = new ItemStack(ModAutogenItems.get(MaterialShapes.CASTPLATE, SpaceAlloyMaterials.STAINLESS), 2);
+        if (!PlasmaForgeRecipes.INSTANCE.getRecipe("plsm.weldstainless").inputItem[0].matchesRecipe(cast, true)) {
+            errors.add("plsm.weldstainless refuses cast stainless plates");
+        }
         String osm = "mat:osmiridium/WELDEDPLATE x16", cmb = "mat:combine_steel/WELDEDPLATE x16";
         checkForge(errors, "plsm.dysonlauncher", "ntmspace:dyson_launcher", 1_200, 10_000_000L, 50_000_000L, "hbm:stellar_flux", 8_000,
                 osm, cmb, "mat:stainless/WELDEDPLATE x16", "hbm:circuit_controller_advanced x8");

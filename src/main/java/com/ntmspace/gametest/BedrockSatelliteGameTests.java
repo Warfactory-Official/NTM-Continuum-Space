@@ -116,6 +116,9 @@ public final class BedrockSatelliteGameTests {
     /** The space laboratory is a Space satellite (1.7 colour, orbit settings, 28 t, sky) that no hand or rocket launches. */
     public static final GameTests.Function SAT_SCIENCE = TESTS.function("satellite_science_is_space_satellite", 20,
             () -> BedrockSatelliteGameTests::satelliteScience);
+    /** The anti-satellite platform: its colour on the sky, and still HBM's plain item in the hand. */
+    public static final GameTests.Function SAT_ASAT = TESTS.function("satellite_asat_on_the_sky", 20,
+            () -> BedrockSatelliteGameTests::satelliteAsat);
 
     /** The Dyson relay and the war satellite tell a ground station their item's name. */
     public static final GameTests.Function SAT_INFO = TESTS.function("satellite_info_names", 20,
@@ -718,13 +721,44 @@ public final class BedrockSatelliteGameTests {
         } else if (!settings.equals(SpaceSatellites.orbit(sat))) {
             errors.add("orbit settings not copied at launch: " + SpaceSatellites.orbit(sat));
         }
-        boolean drawn = false;
-        for (SatelliteSky.Sat seen : SatelliteSky.view(level).satellites()) {
-            if (seen.freq() == freq && seen.orbit().equals(settings)) drawn = true;
-        }
-        if (!drawn) errors.add("the laboratory is not sent to the sky");
+        if (!drawn(level, freq, settings)) errors.add("the laboratory is not sent to the sky");
         SatelliteSavedData.get(level).descend(freq);
         finish(helper, errors);
+    }
+
+    private static void satelliteAsat(GameTestHelper helper) {
+        List<String> errors = new ArrayList<>();
+        ItemStack platform = XSatelliteRegistry.stackFor(SatelliteType.ASAT);
+        // 1.7 registerSatellite(SatelliteASAT.class, ..., 0.8F, 0.25F, 0.25F)
+        SatelliteOrbit defaults = SpaceSatellites.orbit(platform);
+        if (defaults.colorR() != 0.8F || defaults.colorG() != 0.25F || defaults.colorB() != 0.25F
+                || defaults.altitude() != 100F) {
+            errors.add("platform defaults " + defaults);
+        }
+        if (SpaceSatellites.hasSettings(SatelliteType.ASAT) || !SpaceSatellites.hasSettings(SatelliteType.SCIENCE)) {
+            errors.add("the platform has Space's settings screen, or the laboratory has none");
+        }
+        if (RocketParts.get(platform) != null || TileEntityMachineRocketAssembly.isCapsule(platform)
+                || SatelliteItems.byHand(SatelliteType.ASAT)) {
+            errors.add("the platform is a rocket payload or launches by hand");
+        }
+
+        ServerLevel level = helper.getLevel();
+        int freq = freeFrequency(level);
+        XSatelliteRegistry.orbit(level, platform, freq, 0, 80, 0);
+        if (!drawn(level, freq, defaults)) errors.add("the platform is not sent to the sky");
+        SatelliteOrbit.defaults(new float[] {1F, 1F, 1F}).write(SatelliteSavedData.get(level).getSatFromFreq(freq).extra);
+        if (!drawn(level, freq, defaults)) errors.add("a platform saved without a colour is not red");
+        SatelliteSavedData.get(level).descend(freq);
+        if (drawn(level, freq, defaults)) errors.add("a platform shot down is still sent to the sky");
+        finish(helper, errors);
+    }
+
+    private static boolean drawn(ServerLevel level, int freq, SatelliteOrbit orbit) {
+        for (SatelliteSky.Sat seen : SatelliteSky.view(level).satellites()) {
+            if (seen.freq() == freq && seen.orbit().equals(orbit)) return true;
+        }
+        return false;
     }
 
     private static RocketStruct onStage(ItemStack payload) {
@@ -754,7 +788,8 @@ public final class BedrockSatelliteGameTests {
             ids.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         }
         // 1.7 names: satellite (assembler, sensor), sat_chip, sat_mapper .. sat_science, sat_dyson_relay, sat_coord ..
-        List<String> expected = List.of("hbm:satellite_science_assembler", "hbm:satellite_science_sensor", "hbm:sat_chip",
+        List<String> expected = List.of("hbm:satellite_science_assembler", "hbm:satellite_science_sensor",
+                "hbm:satellite_asat", "hbm:satellite_asat_ammo", "hbm:sat_chip",
                 "hbm:satellite_spy", "hbm:satellite_scanner", "hbm:satellite_radar", "hbm:satellite_death_ray",
                 "hbm:satellite_relay", "hbm:satellite_xenium_resonator", "hbm:satellite_miner_astro",
                 "hbm:satellite_miner_lunar", "hbm:sat_gerald", "hbm:satellite_precision_laser", "hbm:satellite_detector",

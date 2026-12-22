@@ -71,10 +71,15 @@ public class TileEntityMachineLPW2Space extends TileEntityMachineLPW2 implements
         moduleFluidPorts = new ModulePortManFluidAdaptive(this).setInputTanks(getReceivingTanks());
     }
 
+    /** The fuel ports, which 1.7 updates first each tick in orbit (GameTests call it outside orbit). */
+    public void updatePorts() {
+        moduleFluidPorts.update(getPorts());
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileEntityMachineLPW2Space te) {
         if (!Orbit.inOrbit(level)) return;
 
-        te.moduleFluidPorts.update(te.getPorts());
+        te.updatePorts();
 
         if (!te.hasRegistered) {
             if (te.isFacingPrograde()) te.registerPropulsion();

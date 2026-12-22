@@ -58,11 +58,11 @@ public final class RecipeChangeMetalGameTests {
         pressRow(errors, StampType.PLATE, "ntmspace:ingot_nickel", "ntmspace:plate_nickel", 1);
         pressRow(errors, StampType.PLATE, "ntmspace:ingot_stainless", "ntmspace:plate_stainless", 1);
         pressRow(errors, StampType.WIRE, "ntmspace:ingot_zinc", "ntmspace:wire_fine_zinc", 8);
-        // 1.7 order: titanium, nickel, aluminium / steel, stainless, lead
+        // 1.7 loops Mats.orderedList: lead, nickel, steel / saturnite, stainless
         List<String> outputs = new ArrayList<>();
         for (PressRecipes.PressRecipe r : PressRecipes.getRecipes()) outputs.add(id(r.output()));
-        follows(errors, outputs, "hbm:plate_titanium", "ntmspace:plate_nickel");
-        follows(errors, outputs, "hbm:plate_steel", "ntmspace:plate_stainless");
+        follows(errors, outputs, "hbm:plate_lead", "ntmspace:plate_nickel");
+        follows(errors, outputs, "hbm:plate_saturnite", "ntmspace:plate_stainless");
         follows(errors, outputs, "hbm:wire_fine_zirconium", "ntmspace:wire_fine_zinc");
         RecipeChangeGameTests.finish(helper, errors);
     }
@@ -212,6 +212,12 @@ public final class RecipeChangeMetalGameTests {
         // construction: id, tier, first input (stack that must match, count), output id, output count
         construction(errors, "plate_nickel", 3, "ntmspace:ingot_nickel", 1, 1, "ntmspace:plate_nickel", 1);
         construction(errors, "plate_stainless", 3, "ntmspace:ingot_stainless", 1, 1, "ntmspace:plate_stainless", 1);
+        List<String> outputs = new ArrayList<>();
+        for (AnvilRecipes.AnvilConstructionRecipe r : AnvilRecipes.getConstruction()) {
+            outputs.add(r.output.isEmpty() ? "" : id(r.output.get(0).stack));
+        }
+        follows(errors, outputs, "hbm:plate_lead", "ntmspace:plate_nickel");
+        follows(errors, outputs, "hbm:plate_saturnite", "ntmspace:plate_stainless");
         construction(errors, "wire_fine_zinc", 4, "ntmspace:ingot_zinc", 1, 1, "ntmspace:wire_fine_zinc", 8);
         construction(errors, "coke_coal", 3, "ntmspace:powder_coke_coal", 1, 1, "hbm:coke_coal", 1);
         construction(errors, "coke_lignite", 3, "ntmspace:powder_coke_lignite", 1, 1, "hbm:coke_lignite", 1);

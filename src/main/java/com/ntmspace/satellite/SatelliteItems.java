@@ -43,7 +43,7 @@ public final class SatelliteItems {
     public static InteractionResult use(ItemStack stack, SatelliteType type, Level level, Player player, InteractionHand hand) {
         if (player.isSpectator() || player.getItemInHand(hand) != stack || stack.isEmpty()
                 || XSatelliteRegistry.typeFor(stack) != type) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        if (type == null || !SpaceSatellites.isSpace(type)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (type == null || !SpaceSatellites.hasSettings(type)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (player.isShiftKeyDown()) {
             if (player instanceof ServerPlayer serverPlayer) SatelliteSettings.open(serverPlayer, hand);

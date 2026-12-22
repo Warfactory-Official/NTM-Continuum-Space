@@ -7,6 +7,7 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.lib.DirPos;
 import com.hbm.lib.ForgeDirection;
+import com.hbm.packet.HbmPackets;
 import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.tileentity.machine.storage.TileEntityBarrel;
 import com.hbm.tileentity.network.TileEntityFluidDuctNT;
@@ -29,6 +30,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -66,6 +70,10 @@ public final class TransporterGameTests {
     /** The linker saves both pads by level id; a link is made and broken for both pads at once. */
     public static final GameTests.Function LINK = TESTS.function("transporter_link_with_linker", 40, 8,
             () -> TransporterGameTests::link);
+
+    /** A control packet links only what the sender's linker screen offers. */
+    public static final GameTests.Function LINK_PACKET = TESTS.function("transporter_link_needs_the_linker", 40, 8,
+            () -> TransporterGameTests::linkPacket);
 
     /** One shipment: 10 ingots and 5,000 mB of water arrive; 800 mB of hydrogen and of oxygen are burned. */
     public static final GameTests.Function TRANSFER = TESTS.function("transporter_transfer_items_and_fluid", 100, 8,
@@ -264,6 +272,36 @@ public final class TransporterGameTests {
         unlink.putBoolean("unlink", true);
         b.receiveControl(unlink);
         helper.assertTrue(a.getLinkedTransporter() == null && b.getLinkedTransporter() == null, "unlink clears both pads");
+        helper.succeed();
+    }
+
+    private static void linkPacket(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos centre = GameTests.paddedCentre(8, 2);
+        TileEntityTransporterRocket a = place(helper, centre.offset(-5, 0, 0), Direction.NORTH);
+        TileEntityTransporterRocket b = place(helper, centre.offset(4, 0, 0), Direction.NORTH);
+        String dimension = ItemTransporterLinker.dimensionOf(level);
+        ServerPlayer player = GameTestHelpers.detachedServerPlayer(helper);
+        BlockPos beside = a.getBlockPos().above(2);
+        player.setPos(beside.getX() + 0.5, beside.getY(), beside.getZ() + 0.5);
+
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo(dimension, b.getBlockPos()));
+        helper.assertTrue(a.getLinkedTransporter() == null && b.getLinkedTransporter() == null, "linked without a linker");
+
+        ItemStack linker = new ItemStack(TransporterBlocks.TRANSPORTER_LINKER.get());
+        ItemTransporterLinker.addTransporter(linker, level, a);
+        player.setItemInHand(InteractionHand.MAIN_HAND, linker);
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo(dimension, b.getBlockPos()));
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo(dimension, a.getBlockPos()));
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo("not a level", b.getBlockPos()));
+        helper.assertTrue(a.getLinkedTransporter() == null && b.getLinkedTransporter() == null, "linked a pad not on the linker, or itself");
+
+        ItemTransporterLinker.addTransporter(linker, level, b);
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo(dimension, b.getBlockPos()));
+        helper.assertTrue(a.getLinkedTransporter() != null && a.getLinkedTransporter().pos().equals(b.getBlockPos())
+                && b.getLinkedTransporter() != null, "the linker's own pads link");
+        HbmPackets.handleControl(player, a.getBlockPos(), linkTo("not a level", b.getBlockPos()));
+        helper.assertTrue(a.getLinkedTransporter() != null && b.getLinkedTransporter() != null, "a refused packet leaves the link alone");
         helper.succeed();
     }
 

@@ -28,10 +28,12 @@ import dev.golem.core.data.DataOut;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -53,7 +55,7 @@ import org.jspecify.annotations.Nullable;
  * full tanks; it spawns the rideable rocket hanging under the port, docked, and empties the machine. No power (1.7's
  * power code is commented out). Stack limit 8.
  */
-public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase implements MenuProvider, IControlReceiver,
+public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase implements MenuProvider, WorldlyContainer, IControlReceiver,
         IFluidStandardReceiverMK2 {
 
     public static final int SLOT_DRIVE = 0;
@@ -273,6 +275,22 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         if (index == SLOT_DRIVE && !(stack.getItem() instanceof ItemVOTVdrive)) return false;
         if (index == SLOT_FUEL_IN && stack.getItem() != ModFuelItems.rocket_fuel.get()) return false;
         return true;
+    }
+
+    /** 1.7 gives automation no slot here, and the drive slots hold ghost copies. */
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[0];
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return false;
     }
 
     /** 1.7 {@code isBreaking}: the drive slots hold ghost copies, which are not dropped. */

@@ -9,6 +9,7 @@ import static dev.golem.core.dejson.Crafting.componentShapeless;
 import static dev.golem.core.dejson.Crafting.fluid;
 import static dev.golem.core.dejson.Crafting.item;
 import static dev.golem.core.dejson.Crafting.key;
+import static dev.golem.core.dejson.Crafting.requires;
 import static dev.golem.core.dejson.Crafting.rows;
 import static dev.golem.core.dejson.Crafting.shaped;
 import static dev.golem.core.dejson.Crafting.shapeless;
@@ -283,6 +284,15 @@ public final class SpaceCraftingRecipes {
         shapeless(NS, "pvc_planks", ns("pvc_planks"), 4, ns("pvc_log"));
         shapeless(NS, "oak_planks_from_laythe_root", "minecraft:oak_planks", 4, ns("laythe_root"));
         shaped(NS, "paper_from_vinyl_planks", "minecraft:paper", 3, rows("LL"), "L", ns("vinyl_planks"));
+
+        // enableLBSM && enableLBSMSimpleCrafting: hbm-space's own plates, and zinc from the wire loop
+        String lbsm = "lbsm_simple_crafting";
+        requires(shaped(NS, "crafting/plate_nickel_lbsm", ns("plate_nickel"), 4, rows("##", "##"),
+                "#", "#c:ingots/nickel_pure"), lbsm);
+        requires(shaped(NS, "crafting/plate_stainless_lbsm", ns("plate_stainless"), 4, rows("##", "##"),
+                "#", "#c:ingots/stainless"), lbsm);
+        requires(shaped(NS, "crafting/wire_fine_zinc_lbsm", ns("wire_fine_zinc"), 24, rows("###"),
+                "#", "#c:ingots/zinc"), lbsm);
 
         shaped(NS, "crafting/stonebrick", "minecraft:stone_bricks", 4, rows("SS", "SS"), "S", "#c:stones");
         for (String wire : new String[] {"aluminium", "copper"}) {
