@@ -5,6 +5,9 @@ Each release has a `## <version>` section; the release workflow uploads only the
 
 ## 1.0.6
 
+Requires Golem Core 1.0.9 and NTM - Continuum 1.0.9. Use GemRender 0.2.1; older versions are refused, as
+0.2.0 can crash at startup on 1.20.1 Forge next to other mods that change entity rendering.
+
 Follows hbm-space's "nineeleven" release (1.7 X5911, was X5853).
 
 ### Added
@@ -14,6 +17,7 @@ Follows hbm-space's "nineeleven" release (1.7 X5911, was X5853).
 ### Changed
 - Nickel and stainless steel plates sit in 1.7's new order in the press and anvil lists.
 - Anti-satellite platforms and missiles are listed after the laboratory modules in the missile tab.
+- Private fields and methods of Space's extendable classes are protected, so other addons can subclass and override them.
 
 ### Fixed
 - Welded stainless steel plates could not be made in the plasma forge: the recipe asked for an item that does not exist.

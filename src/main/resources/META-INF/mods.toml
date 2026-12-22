@@ -33,11 +33,11 @@ versionRange = "[${hbm_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
-# GemRender before 0.2.0 is refused.
+# GemRender before 0.2.1 is refused (0.2.0 can crash at startup on 1.20.1 Forge next to other rendering mods).
 [[dependencies.${mod_id}]]
 modId = "gemrender"
 mandatory = false
-versionRange = "[0.2.0,)"
+versionRange = "[0.2.1,)"
 ordering = "NONE"
 side = "CLIENT"
 
