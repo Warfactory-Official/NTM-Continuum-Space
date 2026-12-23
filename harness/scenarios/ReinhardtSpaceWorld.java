@@ -15,9 +15,9 @@ import java.util.zip.GZIPInputStream;
  * multiblocks whole, saved data, NTM: Space's traits and stations) and the terrain world, whose ten bodies and orbit move
  * to NTM: Space. 1.21.1 NeoForge only. {@code REINHARDT_FIXTURES} must name copies with commands allowed (teleports).
  */
+@Runs(on = "1.21.1-neoforge", tags = "import")
 public class ReinhardtSpaceWorld implements Scenario {
     public void run(Client c) throws Exception {
-        if (!c.node().startsWith("1.21.1-neoforge")) return;
         Path saves = Path.of("versions/1.21.1-neoforge/runs/harness/saves");
         Path fixtures = fixtures();
 

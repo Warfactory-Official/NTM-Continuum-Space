@@ -90,8 +90,8 @@ public final class SpaceChemicalPlant implements Scenario {
         c.waitTicks(3);
         c.click(gl + 160, gt + 98);                // confirm and close
         c.waitTicks(6);
-        if (c.screenClass() != null && c.screenClass().contains("RecipeSelector")) close(c);
-        String nbt = nbt(c, CHEM_X, L, Z);
+        if (c.screenClass() != null && c.screenClass().contains("RecipeSelector")) c.closeScreen();
+        String nbt = c.nbt(CHEM_X, L, Z);
         Expect.that(nbt.contains("recipe0:\"chem.hcl\""), "the selector picked NTM: Space's chem.hcl; nbt " + nbt);
 
         if (c.screenClass() == null) open(c);
@@ -116,11 +116,6 @@ public final class SpaceChemicalPlant implements Scenario {
         Expect.logCleanSinceMark(c, "(?i)(exception|couldn't parse|failed to load).*(recipe|chemical|ntmspace|golem)");
     }
 
-    private static String nbt(Client c, int x, int y, int z) {
-        JsonObject be = c.blockEntity(x, y, z);
-        return be.has("nbt") && !be.get("nbt").isJsonNull() ? be.get("nbt").getAsString().replaceAll("\\s+", "") : "";
-    }
-
     private static void standAt(Client c, double x, double y, double z) {
         c.cmd("attribute @s minecraft:player.block_interaction_range base set 4.5");
         c.teleport(x, y, z);
@@ -133,12 +128,6 @@ public final class SpaceChemicalPlant implements Scenario {
         Fixtures.interact(c, CHEM_X, L + 1, Z);
         c.waitScreen("GUIMachineChemicalPlant", 5_000L);
         Expect.screenStaysOpen(c, "GUIMachineChemicalPlant", 5);
-    }
-
-    private static void close(Client c) {
-        c.key("escape");
-        c.waitScreen("none", 5_000L);
-        c.waitTicks(2);
     }
 
     private static void closeScreens(Client c) {

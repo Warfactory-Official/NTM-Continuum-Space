@@ -1,12 +1,14 @@
 import com.google.gson.JsonObject;
 import dev.golem.harness.api.Client;
 import dev.golem.harness.api.Expect;
+import dev.golem.harness.api.Runs;
 import dev.golem.harness.api.Scenario;
 
 /**
  * NTM: Space issue 13: planets are 320 tall from y 0. Run once on a build with 256-tall planets (saves a Duna marker in
  * world gh13_tall), then on the 320 build: the old chunks keep their blocks, take sky light above y 256 and build to 319.
  */
+@Runs(manual = "runs twice: on a build with 256-tall planets, then on this one")
 public class Gh13TallPlanets implements Scenario {
 
     private static final String WORLD = "gh13_tall";

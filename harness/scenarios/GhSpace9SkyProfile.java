@@ -1,5 +1,6 @@
 import com.google.gson.JsonObject;
 import dev.golem.harness.api.Client;
+import dev.golem.harness.api.Runs;
 import dev.golem.harness.api.Scenario;
 
 /**
@@ -7,6 +8,7 @@ import dev.golem.harness.api.Scenario;
  * builds for identical pixels), then one {@code /golem profiler 20} capture at night looking up (every body and its
  * crescent in view) and one at noon, written to the run's {@code golem} folder in that order. Asserts nothing.
  */
+@Runs(tags = "profile", manual = "measures frame cost, checks nothing")
 public final class GhSpace9SkyProfile implements Scenario {
 
     private static final int SKY_TICKS = 13_600;

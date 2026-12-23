@@ -57,7 +57,7 @@ public final class Gh10StationPort implements Scenario {
             if (made < 1) c.waitTicks(10);
         }
         c.screenshot("02-station-port-done");
-        close(c);
+        c.closeScreen();
         Expect.that(made >= 1, "the assembly machine made an orbital station port from vanilla glass; nbt " + nbt(c));
         Expect.that(count(nbt(c), "minecraft:glass") == 0, "the eight glass were consumed; nbt " + nbt(c));
 
@@ -91,7 +91,7 @@ public final class Gh10StationPort implements Scenario {
             c.click(gl + 160, gt + 98);
             c.waitTicks(4);
         }
-        if (c.screenClass() != null) close(c);
+        if (c.screenClass() != null) c.closeScreen();
         Expect.that(nbt(c).contains(want), RECIPE + " picked in the selector; " + nbt(c));
     }
 
@@ -128,12 +128,6 @@ public final class Gh10StationPort implements Scenario {
         Fixtures.interact(c, X, L + 1, Z + 1);
         c.waitScreen(SCREEN, 5_000L);
         Expect.screenStaysOpen(c, SCREEN, 5);
-    }
-
-    private static void close(Client c) {
-        c.key("escape");
-        c.waitScreen("none", 5_000L);
-        c.waitTicks(2);
     }
 
     private static JsonObject editBox(Client c) {

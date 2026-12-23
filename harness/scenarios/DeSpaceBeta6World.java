@@ -15,9 +15,9 @@ import java.util.zip.GZIPInputStream;
  * {@code despace_beta6} from {@code DESPACE_WORLD_6}: a chest and a shaft brick at (4|6, -60, 4), on the Mun a chest, a
  * separator and a baited pedestal at (8..10, 70, 8), and a chest on Duna at (8, 90, 8). 1.21.1 NeoForge only.
  */
+@Runs(on = "1.21.1-neoforge", env = "DESPACE_WORLD_6", tags = "import")
 public class DeSpaceBeta6World implements Scenario {
     public void run(Client c) throws Exception {
-        if (!c.node().startsWith("1.21.1-neoforge")) return;
         c.leaveWorld(60000);
         Path world = Path.of("versions/1.21.1-neoforge/runs/harness/saves").resolve("despace_beta6");
         if (Files.exists(world)) delete(world);

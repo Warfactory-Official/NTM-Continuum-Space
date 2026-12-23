@@ -16,9 +16,9 @@ import java.util.zip.GZIPInputStream;
  * (1070|1072, 64, 1000), uranium ore and a steel block at (1050|1051, 64, 1000), and a chest on the Mun at (8, 70, 8).
  * 1.21.1 NeoForge only.
  */
+@Runs(on = "1.21.1-neoforge", env = "DESPACE_WORLD_5", tags = "import")
 public class DeSpaceBeta5World implements Scenario {
     public void run(Client c) throws Exception {
-        if (!c.node().startsWith("1.21.1-neoforge")) return;
         c.leaveWorld(60000);
         Path saves = Path.of("versions/1.21.1-neoforge/runs/harness/saves");
         Path world = saves.resolve("despace_beta5");

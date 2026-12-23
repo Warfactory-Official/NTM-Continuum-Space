@@ -1,6 +1,7 @@
 import dev.golem.harness.api.Client;
 import dev.golem.harness.api.Expect;
 import dev.golem.harness.api.Fixtures;
+import dev.golem.harness.api.Runs;
 import dev.golem.harness.api.Scenario;
 
 import java.util.List;
@@ -8,12 +9,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * NTM: Space thrusters on Sable ships (1.21.1 NeoForge with {@code ORG_GRADLE_PROJECT_sable.run=true}). Each thruster is
+ * NTM: Space thrusters on Sable ships (1.21.1 NeoForge with {@code up --with sable}). Each thruster is
  * placed by hand twice from the same spot and aim: once on an iron block that is then assembled into a ship, once onto
  * that iron block after it became a ship. Both ships must weigh the same: a thruster placed onto a ship lost every
  * block that fell in a plot chunk the ship did not have yet. Then the HTR-F NEO's plasma end against a fusion torus:
  * the torus draws the connector of an arm whose receiver it found.
  */
+@Runs(on = "1.21.1-neoforge", with = "sable")
 public final class SableThrusters implements Scenario {
 
     private static final int Y = 100, D = Y + 1;
@@ -27,7 +29,7 @@ public final class SableThrusters implements Scenario {
         c.waitTicks(2);
         c.resetWorld();
         c.cmd("gamemode creative");
-        c.cmd("sable remove @e");
+        c.tryCmd("sable remove @e");
         c.markLog();
         for (int i = 0; i < THRUSTERS.length; i++) {
             String id = THRUSTERS[i];
@@ -52,7 +54,7 @@ public final class SableThrusters implements Scenario {
         c.waitTicks(20);
         double mass = mass(c);
         view(c, x, z, name + "-assembled");
-        c.cmd("sable remove @e");
+        c.tryCmd("sable remove @e");
         c.waitTicks(5);
         return mass;
     }
@@ -69,7 +71,7 @@ public final class SableThrusters implements Scenario {
         double mass = mass(c);
         Expect.that(mass > deck, id + " added no mass to the ship (" + deck + " -> " + mass + ")");
         view(c, x, z, name + "-placed");
-        c.cmd("sable remove @e");
+        c.tryCmd("sable remove @e");
         c.waitTicks(5);
         return mass;
     }

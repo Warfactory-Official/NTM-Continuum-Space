@@ -1,4 +1,5 @@
 import dev.golem.harness.api.Client;
+import dev.golem.harness.api.Runs;
 import dev.golem.harness.api.Scenario;
 
 /**
@@ -6,6 +7,7 @@ import dev.golem.harness.api.Scenario;
  * altitude, the Mun facing Kerbin, Eve, Duna, Laythe at sunset, a station in orbit), written to the run's
  * {@code golem} folder in that order, each after a screenshot named like it. Asserts nothing.
  */
+@Runs(tags = "profile", manual = "measures frame cost, checks nothing")
 public final class SkyProfileTour implements Scenario {
 
     @Override

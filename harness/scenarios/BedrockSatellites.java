@@ -104,7 +104,7 @@ public final class BedrockSatellites implements Scenario {
         c.screenshot("11-duna-centrifuge-done");
         Expect.slotHolds(c, 2, "ntmspace:bedrock_ore_primary_duna_light", 1);
         Expect.slotHolds(c, 3, "minecraft:gravel", 1);
-        close(c);
+        c.closeScreen();
 
         // ---------------------------------------------------------------- the Mun: linker and a launched satellite
         c.cmd("execute in ntmspace:mun run tp @s 0 " + G + " 0");
@@ -127,7 +127,7 @@ public final class BedrockSatellites implements Scenario {
         c.screenshot("20-mun-linker");
         Expect.slotHolds(c, 0, "hbm:satellite_spy", 1);
         Expect.slotHolds(c, 1, "hbm:sat_coord", 1);
-        close(c);
+        c.closeScreen();
 
         int freq = 700_000 + (int) (System.currentTimeMillis() % 100_000);
         Fixtures.giveOnly(c, "hbm:satellite_spy", 1);
@@ -201,12 +201,6 @@ public final class BedrockSatellites implements Scenario {
             }
         }
         return null;
-    }
-
-    private static void close(Client c) {
-        c.key("escape");
-        c.waitScreen("none", 5_000L);
-        c.waitTicks(2);
     }
 
     private static void clickFromInventory(Client c, String id, int machineSlot) {

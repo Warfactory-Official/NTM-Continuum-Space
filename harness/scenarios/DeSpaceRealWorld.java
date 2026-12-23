@@ -16,9 +16,9 @@ import java.util.stream.Stream;
  * PLSS and the linker, the satellites are listed in the levels they were filed in, and the rocket DE: Space built flies
  * from Kerbin to the Mun. {@code DESPACE_WORLD} names the world; 1.21.1 NeoForge only.
  */
+@Runs(on = "1.21.1-neoforge", env = "DESPACE_WORLD", tags = "import")
 public class DeSpaceRealWorld implements Scenario {
     public void run(Client c) throws Exception {
-        if (!c.node().startsWith("1.21.1-neoforge")) return;
         c.leaveWorld(60000);
         Path saves = Path.of("versions/1.21.1-neoforge/runs/harness/saves");
         try (Stream<Path> old = Files.list(saves)) {

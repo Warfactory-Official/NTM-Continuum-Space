@@ -12,9 +12,9 @@ import java.util.stream.Stream;
  * chest of fuses and Create motors on the Mun at (8, 70, 8), copied in as {@code despace_beta4} from
  * {@code DESPACE_WORLD_4}. Both mods' data must import in one run. 1.21.1 NeoForge only.
  */
+@Runs(on = "1.21.1-neoforge", env = "DESPACE_WORLD_4", tags = "import")
 public class DeSpaceBeta4World implements Scenario {
     public void run(Client c) throws Exception {
-        if (!c.node().startsWith("1.21.1-neoforge")) return;
         c.leaveWorld(60000);
         Path saves = Path.of("versions/1.21.1-neoforge/runs/harness/saves");
         Path world = saves.resolve("despace_beta4");
