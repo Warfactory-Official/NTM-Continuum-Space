@@ -197,6 +197,12 @@ public final class SolarSystem {
         for (Body satellite : body.satellites) index(satellite);
     }
 
+    static void attach(Body parent, Body body) {
+        body.parent = parent;
+        parent.satellites.add(body);
+        index(body);
+    }
+
     private SolarSystem() {}
 
     public static Body body(String name) {

@@ -1,6 +1,16 @@
 package com.ntmspace.world;
 
+import com.hbm.inventory.fluid.Fluids;
+import com.ntmspace.fluid.SpaceFluids;
+import com.ntmspace.orbit.Orbit;
+import com.ntmspace.trait.CBT_Atmosphere;
+import com.ntmspace.trait.CelestialBodyTrait;
+import dev.golem.core.world.TimeOfDay;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
@@ -90,19 +100,68 @@ public final class CelestialBodies {
      */
     public static final Body THATMO = new Body("thatmo", 2.788e21F, 286, 0.005D, false, "ntmspace:nitrogen");
 
-    private static final Map<ResourceKey<Level>, Body> BY_LEVEL = Map.ofEntries(
-            Map.entry(Level.OVERWORLD, KERBIN),
-            Map.entry(SpaceDimensions.MUN, MUN),
-            Map.entry(SpaceDimensions.EVE, EVE),
-            Map.entry(SpaceDimensions.MOHO, MOHO),
-            Map.entry(SpaceDimensions.MINMUS, MINMUS),
-            Map.entry(SpaceDimensions.DUNA, DUNA),
-            Map.entry(SpaceDimensions.IKE, IKE),
-            Map.entry(SpaceDimensions.DRES, DRES),
-            Map.entry(SpaceDimensions.LAYTHE, LAYTHE),
-            Map.entry(SpaceDimensions.TEKTO, TEKTO),
-            // 1.7: getBody fell back to Kerbin on the Thatmo dimension, see THATMO
-            Map.entry(SpaceDimensions.THATMO, KERBIN));
+    private static final Map<ResourceKey<Level>, Body> BY_LEVEL = new LinkedHashMap<>();
+    private static final Map<String, Map<Class<? extends CelestialBodyTrait>, CelestialBodyTrait>> TRAITS = new LinkedHashMap<>();
+    private static final Map<String, ResourceKey<Level>> LEVELS = new LinkedHashMap<>();
+
+    static {
+        bind(Level.OVERWORLD, KERBIN);
+        bind(SpaceDimensions.MUN, MUN);
+        bind(SpaceDimensions.MINMUS, MINMUS);
+        bind(SpaceDimensions.DUNA, DUNA);
+        bind(SpaceDimensions.MOHO, MOHO);
+        bind(SpaceDimensions.DRES, DRES);
+        bind(SpaceDimensions.EVE, EVE);
+        bind(SpaceDimensions.IKE, IKE);
+        bind(SpaceDimensions.LAYTHE, LAYTHE);
+        bind(SpaceDimensions.TEKTO, TEKTO);
+        BY_LEVEL.put(SpaceDimensions.THATMO, KERBIN);
+    }
+
+    private static void bind(ResourceKey<Level> key, Body body) {
+        BY_LEVEL.put(key, body);
+        LEVELS.put(body.name(), key);
+    }
+
+    public static ResourceKey<Level> level(String name) {
+        return LEVELS.get(name);
+    }
+
+    public static Set<String> landableNames() {
+        return Collections.unmodifiableSet(LEVELS.keySet());
+    }
+
+    public static Map<Class<? extends CelestialBodyTrait>, CelestialBodyTrait> defaults(String name) {
+        return TRAITS.getOrDefault(name, Map.of());
+    }
+
+    /** Register on both sides during common setup, after fluids and before client setup. */
+    public static synchronized SolarSystem.Body register(String name, ResourceKey<Level> key, String parentName,
+            float massKg, float radiusKm, float orbitKm, int rotation, int rgb, CelestialBodyTrait... traits) {
+        Objects.requireNonNull(key);
+        var parent = SolarSystem.body(parentName);
+        if (parent == null || !name.matches("[a-z0-9_]+") || SolarSystem.body(name) != null || name.equals("orbit")
+                || BY_LEVEL.containsKey(key) || key.equals(Orbit.ORBIT) || key.equals(Level.NETHER) || key.equals(Level.END)
+                || !(massKg > 0 && radiusKm > 0 && orbitKm > parent.radiusKm + radiusKm)
+                || !Float.isFinite(massKg) || !Float.isFinite(orbitKm) || rotation == 0) {
+            throw new IllegalArgumentException("Invalid or duplicate celestial body " + name + " at " + key);
+        }
+        Map<Class<? extends CelestialBodyTrait>, CelestialBodyTrait> initial = new LinkedHashMap<>();
+        for (var trait : traits) {
+            if (initial.put(trait.getClass(), trait.copy()) != null) throw new IllegalArgumentException("Duplicate trait " + trait);
+        }
+        var air = (CBT_Atmosphere) initial.get(CBT_Atmosphere.class);
+        boolean breathable = air != null && (air.hasFluid(SpaceFluids.EARTHAIR, 0.19) || air.hasFluid(Fluids.OXYGEN, 0.09));
+        var surface = new Body(name, massKg, radiusKm, air == null ? 0 : air.getPressure(), breathable,
+                air == null || air.fluids.isEmpty() ? null : air.fluids.get(0).fluid.getRegistryName());
+        float[] color = {(rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F};
+        var body = new SolarSystem.Body(name, massKg, radiusKm, orbitKm, 0, 0, 0, 0, rotation, color, 0, null, null);
+        TimeOfDay.autoClock(key);
+        TRAITS.put(name, Collections.unmodifiableMap(initial));
+        bind(key, surface);
+        SolarSystem.attach(parent, body);
+        return body;
+    }
 
     private CelestialBodies() {}
 

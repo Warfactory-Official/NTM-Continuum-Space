@@ -7,6 +7,11 @@ import com.hbm.api.registry.NamedRegistry;
 import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.items.machine.ItemFELCrystal;
+import com.ntmspace.orbit.Orbit;
+import com.ntmspace.trait.CBT_Temperature;
+import com.ntmspace.trait.CelestialTraits;
+import com.ntmspace.world.CelestialBodies;
+import com.ntmspace.world.SolarSystem;
 import dev.golem.core.gametest.GameTests;
 import java.util.ArrayList;
 import java.util.List;
@@ -221,6 +226,21 @@ public final class ProbeRegistryGameTests {
         var server = helper.getLevel().getServer();
         var mun = com.ntmspace.world.SpaceDimensions.MUN;
         var probe = ProbeWorld.LEVEL;
+        if (ProbeWorld.planetEnabled()) {
+            var body = SolarSystem.body("probe");
+            expect(errors, body != null && body.parent == SolarSystem.body("kerbin")
+                    && CelestialTraits.allBodies().contains("probe"), "probe moon");
+            expect(errors, Orbit.isLandable(body) && Orbit.levelOf(body).equals(probe)
+                    && CelestialBodies.of(probe).radiusKm() == 10, "probe surface");
+            var temperature = CelestialTraits.getDefaultTrait("probe", CBT_Temperature.class);
+            expect(errors, temperature != null && temperature.degrees == 42, "probe defaults");
+            try {
+                CelestialBodies.register("other", probe, "kerbin", 1e18F, 10, 9500, 12000, 0);
+                errors.add("duplicate surface accepted");
+            } catch (IllegalArgumentException expected) {
+                expect(errors, SolarSystem.body("other") == null, "partial registration");
+            }
+        }
         expect(errors, dev.golem.core.world.Dimensions.isDeclared(mun) && dev.golem.core.world.Dimensions.isDeclared(probe),
                 "Dimensions.dimension: both declared");
         // the GameTest world has the vanilla levels only; the harness scenario ProbeCoexistence visits both addons' levels

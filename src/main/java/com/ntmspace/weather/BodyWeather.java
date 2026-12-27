@@ -76,7 +76,7 @@ public final class BodyWeather {
         if (body == null) return;
         var weather = CBT_Weather.ensureTrait(body.name);
         if (weather != null) {
-            weather.forceClear(COMMAND_RANDOM, COMMAND_RANDOM.nextInt(168000) + 12000);
+            weather.forceClear(COMMAND_RANDOM, CBT_Weather.getClearDuration(COMMAND_RANDOM));
             CelestialTraits.markChanged();
         }
         if (TimeOfDay.hasOwnClock(level) && TimeOfDay.advancing(level)) {
@@ -96,8 +96,8 @@ public final class BodyWeather {
             throw new SimpleCommandExceptionType(
                     Component.translatable("commands.hbmspace.weather.no_cycle")).create();
         }
-        var ticks = duration < 0 ? (300 + level.getRandom().nextInt(600)) * 20 : duration;
         var name = mode.name().toLowerCase(Locale.ROOT);
+        var ticks = duration < 0 ? defaultDuration(name) : duration;
         apply(weather, name, ticks);
         source.sendSuccess(() -> Component.translatable("commands.weather.set." + name), true);
         return ticks;
@@ -170,7 +170,7 @@ public final class BodyWeather {
 
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> mode(String mode) {
         return Commands.literal(mode)
-                .executes(context -> set(context.getSource(), mode, (300 + new Random().nextInt(600)) * 20))
+                .executes(context -> set(context.getSource(), mode, defaultDuration(mode)))
                 .then(Commands.argument("seconds", IntegerArgumentType.integer(1, 1_000_000))
                         .executes(context -> set(context.getSource(), mode,
                                 IntegerArgumentType.getInteger(context, "seconds") * 20)));
@@ -204,6 +204,10 @@ public final class BodyWeather {
         }
         var body = CelestialBodies.of(dimension);
         return body == null ? null : SolarSystem.body(body.name());
+    }
+
+    private static int defaultDuration(String mode) {
+        return mode.equals("clear") ? CBT_Weather.getClearDuration(COMMAND_RANDOM) : (300 + COMMAND_RANDOM.nextInt(600)) * 20;
     }
 
     private static void apply(CBT_Weather weather, String mode, int duration) {

@@ -174,18 +174,8 @@ public final class SpaceSkies {
      * so is Thatmo's level (see the class comment); null for a level that is no body.
      */
     public static SolarSystem.Body body(Level level) {
-        if (level.dimension().equals(Level.OVERWORLD)) return SolarSystem.body("kerbin");
-        if (level.dimension().equals(SpaceDimensions.MUN)) return SolarSystem.body("mun");
-        if (level.dimension().equals(SpaceDimensions.EVE)) return SolarSystem.body("eve");
-        if (level.dimension().equals(SpaceDimensions.MOHO)) return SolarSystem.body("moho");
-        if (level.dimension().equals(SpaceDimensions.MINMUS)) return SolarSystem.body("minmus");
-        if (level.dimension().equals(SpaceDimensions.DUNA)) return SolarSystem.body("duna");
-        if (level.dimension().equals(SpaceDimensions.IKE)) return SolarSystem.body("ike");
-        if (level.dimension().equals(SpaceDimensions.DRES)) return SolarSystem.body("dres");
-        if (level.dimension().equals(SpaceDimensions.LAYTHE)) return SolarSystem.body("laythe");
-        if (level.dimension().equals(SpaceDimensions.TEKTO)) return SolarSystem.body("tekto");
-        if (level.dimension().equals(SpaceDimensions.THATMO)) return SolarSystem.body("kerbin");
-        return null;
+        var surface = CelestialBodies.of(level);
+        return surface == null ? null : SolarSystem.body(surface.name());
     }
 
     /** Whether {@code level} is Kerbin's own surface, the overworld (vanilla's time of day). */

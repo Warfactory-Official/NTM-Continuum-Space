@@ -8,7 +8,7 @@ import com.ntmspace.fluid.SpaceFluids;
 import com.ntmspace.world.Atmospheres;
 import com.ntmspace.world.CelestialBodies;
 import com.ntmspace.world.SolarSystem;
-import com.ntmspace.world.SpaceDimensions;
+import dev.golem.core.Ids;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
@@ -87,22 +87,6 @@ public final class CelestialTraits {
     /** The star (1.7 {@code getStar}: the root of the tree). */
     public static final String KERBOL = "kerbol";
 
-    private static final Map<String, ResourceKey<Level>> LEVELS = new LinkedHashMap<>();
-
-    static {
-        LEVELS.put("kerbin", Level.OVERWORLD);
-        LEVELS.put("mun", SpaceDimensions.MUN);
-        LEVELS.put("minmus", SpaceDimensions.MINMUS);
-        LEVELS.put("moho", SpaceDimensions.MOHO);
-        LEVELS.put("eve", SpaceDimensions.EVE);
-        LEVELS.put("duna", SpaceDimensions.DUNA);
-        LEVELS.put("ike", SpaceDimensions.IKE);
-        LEVELS.put("dres", SpaceDimensions.DRES);
-        LEVELS.put("laythe", SpaceDimensions.LAYTHE);
-        LEVELS.put("tekto", SpaceDimensions.TEKTO);
-        // thatmo: no level of its own in hbm-space (its dimension resolves to Kerbin)
-    }
-
     /** The body {@code level} is (Kerbin for any level that is no body). */
     public static String bodyOf(Level level) {
         CelestialBodies.Body body = CelestialBodies.of(level);
@@ -111,22 +95,22 @@ public final class CelestialTraits {
 
     /** The body a level id ({@code "ntmspace:duna"}) is. */
     public static String bodyOfLevelId(String levelId) {
-        for (Map.Entry<String, ResourceKey<Level>> entry : LEVELS.entrySet()) {
-            if (dev.golem.core.Ids.keyId(entry.getValue()).toString().equals(levelId)) return entry.getKey();
+        for (String name : CelestialBodies.landableNames()) {
+            if (Ids.keyId(CelestialBodies.level(name)).toString().equals(levelId)) return name;
         }
         return KERBIN;
     }
 
     /** The level of {@code body} if it has one and it is loaded, else null. */
     public static @Nullable ServerLevel levelOf(String body) {
-        ResourceKey<Level> key = LEVELS.get(body);
+        ResourceKey<Level> key = CelestialBodies.level(body);
         MinecraftServer server = CelestialTraits.server;
         return key == null || server == null ? null : server.getLevel(key);
     }
 
     /** The level key of {@code body}, or null for a body without a level. */
     public static @Nullable ResourceKey<Level> levelKeyOf(String body) {
-        return LEVELS.get(body);
+        return CelestialBodies.level(body);
     }
 
     /** 1.7 {@code getStar}: the root of the body's tree. */
@@ -176,6 +160,11 @@ public final class CelestialTraits {
         return map;
     }
 
+    private static Map<Class<? extends CelestialBodyTrait>, CelestialBodyTrait> defaultsFor(String body) {
+        var builtIn = defaults().get(body);
+        return builtIn == null ? CelestialBodies.defaults(body) : builtIn;
+    }
+
     private static void put(Map<String, Map<Class<? extends CelestialBodyTrait>, CelestialBodyTrait>> map, String body,
                             CelestialBodyTrait... traits) {
         // 1.7 CelestialBody.traits is a LinkedHashMap: defaults iterate in withTraits order
@@ -186,18 +175,18 @@ public final class CelestialTraits {
 
     /** 1.7 {@code hasDefaultTrait}. */
     public static boolean hasDefaultTrait(String body, Class<? extends CelestialBodyTrait> trait) {
-        return defaults().getOrDefault(body, Map.of()).containsKey(trait);
+        return defaultsFor(body).containsKey(trait);
     }
 
     /** The body's default traits, in 1.7's order; don't modify them. */
     public static Collection<CelestialBodyTrait> defaultTraits(String body) {
-        return defaults().getOrDefault(body, Map.of()).values();
+        return defaultsFor(body).values();
     }
 
     /** 1.7 {@code getDefaultTrait}: a copy of the body's default trait, or null. */
     @SuppressWarnings("unchecked")
     public static <T extends CelestialBodyTrait> @Nullable T getDefaultTrait(String body, Class<T> trait) {
-        CelestialBodyTrait value = defaults().getOrDefault(body, Map.of()).get(trait);
+        CelestialBodyTrait value = defaultsFor(body).get(trait);
         return value == null ? null : (T) value.copy();
     }
 
@@ -306,7 +295,7 @@ public final class CelestialTraits {
             traits = current == null ? null : current.getTraits(body);
         }
         if (traits != null) return traits;
-        return defaults().getOrDefault(body, Map.of());
+        return defaultsFor(body);
     }
 
     // ---------------------------------------------------------------------------------------------------------------
@@ -344,7 +333,7 @@ public final class CelestialTraits {
         if (saved != null) {
             traits.putAll(saved);
         } else {
-            for (CelestialBodyTrait trait : defaults().getOrDefault(body, Map.of()).values()) traits.put(trait.getClass(), trait.copy());
+            for (CelestialBodyTrait trait : defaultsFor(body).values()) traits.put(trait.getClass(), trait.copy());
         }
         return traits;
     }

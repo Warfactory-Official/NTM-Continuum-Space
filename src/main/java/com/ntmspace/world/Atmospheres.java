@@ -64,14 +64,18 @@ public final class Atmospheres {
     public static List<Entry> of(String body) {
         List<Entry> runtime = com.ntmspace.trait.CelestialTraits.clientAtmosphere(body);
         if (runtime != null) return runtime;
-        return AIR.getOrDefault(body, List.of());
+        var air = (CBT_Atmosphere) CelestialBodies.defaults(body).get(CBT_Atmosphere.class);
+        return air == null ? AIR.getOrDefault(body, List.of()) : entries(air);
     }
 
     /** Reads the live trait on the side making the query; absent server atmosphere stays absent. */
     public static List<Entry> of(String body, boolean client) {
         if (client) return of(body);
         var atmosphere = CelestialTraits.getTrait(body, CBT_Atmosphere.class, false);
-        if (atmosphere == null) return List.of();
+        return atmosphere == null ? List.of() : entries(atmosphere);
+    }
+
+    private static List<Entry> entries(CBT_Atmosphere atmosphere) {
         var entries = new ArrayList<Entry>(atmosphere.fluids.size());
         for (var fluid : atmosphere.fluids) entries.add(new Entry(fluid.fluid.getRegistryName(), fluid.pressure));
         return List.copyOf(entries);

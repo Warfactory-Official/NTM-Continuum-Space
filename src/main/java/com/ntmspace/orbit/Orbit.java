@@ -3,10 +3,7 @@ package com.ntmspace.orbit;
 import com.ntmspace.NtmSpace;
 import com.ntmspace.world.CelestialBodies;
 import com.ntmspace.world.SolarSystem;
-import com.ntmspace.world.SpaceDimensions;
 import dev.golem.core.world.Dimensions;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
@@ -33,25 +30,6 @@ public final class Orbit {
     /** hbm-space {@code SpaceConfig.maxStationDistance} default: how far from the centre new stations are placed. */
     public static final int MAX_STATION_DISTANCE = 32_000;
 
-    /**
-     * The bodies with a surface level, by body name (1.7 {@code CelestialBody.dimensionId}; Kerbin is the overworld).
-     * Thatmo's body has no level in hbm-space (see {@link CelestialBodies#THATMO}).
-     */
-    private static final Map<String, ResourceKey<Level>> LEVELS = new LinkedHashMap<>();
-
-    static {
-        LEVELS.put("kerbin", Level.OVERWORLD);
-        LEVELS.put("mun", SpaceDimensions.MUN);
-        LEVELS.put("minmus", SpaceDimensions.MINMUS);
-        LEVELS.put("duna", SpaceDimensions.DUNA);
-        LEVELS.put("moho", SpaceDimensions.MOHO);
-        LEVELS.put("dres", SpaceDimensions.DRES);
-        LEVELS.put("eve", SpaceDimensions.EVE);
-        LEVELS.put("ike", SpaceDimensions.IKE);
-        LEVELS.put("laythe", SpaceDimensions.LAYTHE);
-        LEVELS.put("tekto", SpaceDimensions.TEKTO);
-    }
-
     private Orbit() {}
 
     public static void init() {
@@ -69,18 +47,18 @@ public final class Orbit {
      * 1.7's {@code CelestialBody.getBody} fell back to Kerbin.
      */
     public static ResourceKey<Level> levelOf(SolarSystem.Body body) {
-        ResourceKey<Level> level = body == null ? null : LEVELS.get(body.name);
+        ResourceKey<Level> level = body == null ? null : CelestialBodies.level(body.name);
         return level == null ? Level.OVERWORLD : level;
     }
 
     /** Whether {@code body} has a surface level of its own (1.7 {@code CelestialBody.getLandableBodies}). */
     public static boolean isLandable(SolarSystem.Body body) {
-        return body != null && LEVELS.containsKey(body.name);
+        return body != null && CelestialBodies.level(body.name) != null;
     }
 
     /** The landable bodies in hbm-space's {@code SolarSystem.Body} order (ORBIT excluded). */
     public static Iterable<String> landableNames() {
-        return LEVELS.keySet();
+        return CelestialBodies.landableNames();
     }
 
     /**
@@ -88,21 +66,16 @@ public final class Orbit {
      * overworld, a level that is no body, and the orbit level itself (1.7 had no body for the orbit dimension).
      */
     public static SolarSystem.Body bodyOf(Level level) {
-        for (Map.Entry<String, ResourceKey<Level>> entry : LEVELS.entrySet()) {
-            if (entry.getValue().equals(level.dimension())) return SolarSystem.body(entry.getKey());
-        }
-        return SolarSystem.body("kerbin");
+        var surface = CelestialBodies.of(level);
+        return SolarSystem.body(surface == null ? "kerbin" : surface.name());
     }
 
     /** The surface air pressure of a body in atm (1.7 {@code CBT_Atmosphere.getPressure()}), 0 without air. */
     public static double pressureOf(SolarSystem.Body body) {
         if (body == null) return 0;
-        for (CelestialBodies.Body known : new CelestialBodies.Body[] {CelestialBodies.KERBIN, CelestialBodies.MUN,
-                CelestialBodies.EVE, CelestialBodies.MOHO, CelestialBodies.MINMUS, CelestialBodies.DUNA, CelestialBodies.IKE,
-                CelestialBodies.DRES, CelestialBodies.LAYTHE, CelestialBodies.TEKTO, CelestialBodies.THATMO}) {
-            if (known.name().equals(body.name)) return known.pressure();
-        }
-        return 0;
+        if (body.name.equals("thatmo")) return CelestialBodies.THATMO.pressure();
+        var key = CelestialBodies.level(body.name);
+        return key == null ? 0 : CelestialBodies.of(key).pressure();
     }
 
     /**

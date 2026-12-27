@@ -2,6 +2,7 @@ package com.ntmspace.trait;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.golem.core.world.Weathers;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -118,7 +119,7 @@ public class CBT_Weather extends CelestialBodyTrait {
         return rand.nextInt(12000) + 12000;
     }
 
-    protected static int getClearDuration(Random rand) {
+    public static int getClearDuration(Random rand) {
         return rand.nextInt(168000) + 12000;
     }
 
@@ -198,6 +199,24 @@ public class CBT_Weather extends CelestialBodyTrait {
             stateChanged = true;
         }
 
+        var server = CelestialTraits.server();
+        var rules = level != null ? level : server == null ? null : server.overworld();
+        if (rules == null || Weathers.advancing(rules)) {
+            stateChanged |= advanceTimers(rand, lightningSeverity);
+        }
+
+        prevThunderStrength = thunderStrength;
+        thunderStrength = Mth.clamp(thunderStrength + (thundering ? 0.01F : -0.01F), 0.0F, 1.0F);
+
+        prevRainStrength = rainStrength;
+        rainStrength = Mth.clamp(rainStrength + (raining ? 0.01F : -0.01F), 0.0F, 1.0F);
+
+        // 1.7 mixed the dimension number into the periodic save; the body name's hash spreads the bodies the same way
+        return stateChanged || Math.floorMod(body.hashCode() + (int) tick, SAVE_INTERVAL) == 0;
+    }
+
+    protected boolean advanceTimers(Random rand, float lightningSeverity) {
+        boolean stateChanged = false;
         if (thunderTime <= 0) {
             thunderTime = thundering ? getStormDuration(rand, lightningSeverity) : getThunderClearDuration(rand, lightningSeverity);
             stateChanged = true;
@@ -209,9 +228,6 @@ public class CBT_Weather extends CelestialBodyTrait {
                 stateChanged = true;
             }
         }
-
-        prevThunderStrength = thunderStrength;
-        thunderStrength = Mth.clamp(thunderStrength + (thundering ? 0.01F : -0.01F), 0.0F, 1.0F);
 
         if (rainTime <= 0) {
             rainTime = raining ? getRainDuration(rand) : getClearDuration(rand);
@@ -228,12 +244,7 @@ public class CBT_Weather extends CelestialBodyTrait {
                 stateChanged = true;
             }
         }
-
-        prevRainStrength = rainStrength;
-        rainStrength = Mth.clamp(rainStrength + (raining ? 0.01F : -0.01F), 0.0F, 1.0F);
-
-        // 1.7 mixed the dimension number into the periodic save; the body name's hash spreads the bodies the same way
-        return stateChanged || Math.floorMod(body.hashCode() + (int) tick, SAVE_INTERVAL) == 0;
+        return stateChanged;
     }
 
     public float getRainStrength(float partialTicks) {

@@ -1,5 +1,7 @@
 package com.ntmspace.probe;
 
+import com.ntmspace.trait.CBT_Temperature;
+import com.ntmspace.world.CelestialBodies;
 import com.ntmspace.world.SpaceDimensions;
 import dev.golem.core.world.TimeOfDay;
 import java.util.Map;
@@ -28,11 +30,19 @@ public final class ProbeWorld {
 
     private ProbeWorld() {}
 
+    static boolean planetEnabled() {
+        return "1".equals(System.getenv("NTMPROBE_PLANET"));
+    }
+
     public static void init() {
         LEVEL = dev.golem.core.world.Dimensions.dimension(ProbeEntry.MOD_ID, DIMENSION);
         // NTM: Space already gave the Mun its own clock: a second call for the same dimension does nothing (documented)
         TimeOfDay.autoClock(SpaceDimensions.MUN);
-        dev.golem.core.world.TimeOfDay.ownClock(LEVEL);
+        if (planetEnabled()) {
+            CelestialBodies.register("probe", LEVEL, "kerbin", 1e18F, 10, 9000, 12000, 0x8899AA, new CBT_Temperature(42));
+        } else {
+            TimeOfDay.ownClock(LEVEL);
+        }
         dev.golem.core.world.WorldTypes.declare(ProbeEntry.MOD_ID, WORLD_TYPE);
         // idempotent installer of every mod's Dejson biome features (NTM: Space calls it too)
         dev.golem.core.world.BiomeFeatures.install();

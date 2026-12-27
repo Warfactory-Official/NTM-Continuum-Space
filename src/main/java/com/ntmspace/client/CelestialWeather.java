@@ -4,6 +4,7 @@ import com.ntmspace.trait.CBT_Water;
 import com.ntmspace.trait.CBT_Weather;
 import com.ntmspace.trait.CelestialTraits;
 import com.ntmspace.world.SkyMath;
+import com.ntmspace.world.CelestialBodies;
 import com.ntmspace.world.SpaceDimensions;
 import com.ntmspace.world.gen.noise.Noise17Perlin;
 import dev.golem.core.client.Precipitation;
@@ -64,15 +65,10 @@ public final class CelestialWeather {
         Precipitation.Renderer renderer = CelestialWeather::render;
         // Earth's rain is plain water, so a weather mod's rain may stand; the bodies' rain colours stay ours.
         if (!Precipitation.weatherModLoaded()) Precipitation.register(Level.OVERWORLD, renderer);
-        Precipitation.register(SpaceDimensions.MUN, renderer);
-        Precipitation.register(SpaceDimensions.MINMUS, renderer);
-        Precipitation.register(SpaceDimensions.DUNA, renderer);
-        Precipitation.register(SpaceDimensions.IKE, renderer);
-        Precipitation.register(SpaceDimensions.DRES, renderer);
-        Precipitation.register(SpaceDimensions.EVE, renderer);
-        Precipitation.register(SpaceDimensions.MOHO, renderer);
-        Precipitation.register(SpaceDimensions.LAYTHE, renderer);
-        Precipitation.register(SpaceDimensions.TEKTO, renderer);
+        for (var name : CelestialBodies.landableNames()) {
+            var key = CelestialBodies.level(name);
+            if (!key.equals(Level.OVERWORLD)) Precipitation.register(key, renderer);
+        }
         Precipitation.register(SpaceDimensions.THATMO, renderer);
     }
 
