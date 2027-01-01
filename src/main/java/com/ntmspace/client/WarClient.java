@@ -9,6 +9,7 @@ import com.ntmspace.trait.CelestialTraits;
 import com.ntmspace.war.WarSatellites;
 import dev.golem.core.client.ClientRegistrations;
 import dev.golem.core.client.ClientTicks;
+import dev.golem.core.world.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -50,7 +51,7 @@ public final class WarClient {
                     var player = Minecraft.getInstance().player;
                     if (player == null) return;
                     player.playSound(WarContent.ALARM_PING.get(), 10F, 1F);
-                    player.sendSystemMessage(Component.translatable("invasion.hbmspace.incoming").withStyle(ChatFormatting.RED));
+                    Compat.systemMessage(player, Component.translatable("invasion.hbmspace.incoming").withStyle(ChatFormatting.RED));
                 });
             }
 

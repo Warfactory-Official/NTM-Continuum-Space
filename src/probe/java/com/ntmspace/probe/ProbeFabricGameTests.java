@@ -5,7 +5,7 @@ public final class ProbeFabricGameTests {
 
     public ProbeFabricGameTests() {}
 
-    //? if fabric && <26.1 {
+    //? if fabric && <1.21.11 {
     /*@net.minecraft.gametest.framework.GameTestGenerator
     public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> generate() {
         ProbeGameTests.init();

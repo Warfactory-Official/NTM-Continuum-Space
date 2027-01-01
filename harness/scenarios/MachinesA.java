@@ -121,7 +121,8 @@ public final class MachinesA implements Scenario {
     }
 
     private static void open(Client c, int x, int y, int z, String screen) {
-        c.cmd("attribute @s minecraft:player.block_interaction_range base set 6");
+        c.cmd("attribute @s " + (c.node().startsWith("1.20") || c.node().startsWith("1.21.1-") ? "minecraft:player." : "minecraft:")
+                + "block_interaction_range base set 6");
         c.teleport(x + 2.5, y, z + 0.5);
         c.waitTicks(4);
         Fixtures.interact(c, x, y, z);

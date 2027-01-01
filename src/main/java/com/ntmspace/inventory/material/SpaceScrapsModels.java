@@ -13,7 +13,9 @@ public final class SpaceScrapsModels {
         SpaceOreMaterials.register();
         SpaceAlloyMaterials.register();
         SpaceMaterials.register();
-        Dejson.generatedSprites("hbm:items/plate_welded", "_", List.of(SpaceAlloyMaterials.IRIDIUM.name));
+        for (String plate : SpaceAlloyMaterials.IRIDIUM_PLATES) {
+            Dejson.generatedSprites(plate, "_", List.of(SpaceAlloyMaterials.IRIDIUM.name));
+        }
         var json = new JsonObject();
         json.add("model", ScrapsModels.definition("ntmspace").toJson());
         Data.declareAsset("assets/hbm/models/item/scraps.json",

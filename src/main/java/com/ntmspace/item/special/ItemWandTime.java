@@ -1,5 +1,6 @@
 package com.ntmspace.item.special;
 
+import dev.golem.core.world.Compat;
 import dev.golem.core.world.Skies;
 import net.minecraft.server.level.ServerLevel;
 import com.ntmspace.world.SolarSystem;
@@ -46,7 +47,7 @@ public class ItemWandTime extends CompatItem {
         Skies.refreshAfterRateChange(
                 ((ServerLevel) context.getLevel()).getServer());
 
-        player.sendSystemMessage(Component.literal("Celestial Time Multiplier set to: " + SolarSystem.TIME_MULTIPLIER));
+        Compat.systemMessage(player, Component.literal("Celestial Time Multiplier set to: " + SolarSystem.TIME_MULTIPLIER));
         return InteractionResult.SUCCESS;
     }
 }

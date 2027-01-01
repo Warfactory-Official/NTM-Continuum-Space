@@ -4,6 +4,7 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.items.machine.IItemFluidId;
 import com.ntmspace.trait.CelestialTraits;
+import dev.golem.core.world.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +26,7 @@ public final class AtmosphereText {
         if (!CelestialTraits.isGas(type)) return;
         tank.setTankTypeByIdentifier(type);
         machine.setChanged();
-        player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+        Compat.systemMessage(player, Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
                 .append(type.getDisplayName()).append("!"));
     }
 }

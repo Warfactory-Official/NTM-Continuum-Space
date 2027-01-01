@@ -12,6 +12,7 @@ import dev.golem.core.data.GolemComponent;
 import dev.golem.core.net.GolemCodec;
 import dev.golem.core.net.GolemNetwork;
 import dev.golem.core.net.GolemPayload;
+import dev.golem.core.world.Compat;
 import dev.golem.core.world.CompatItem;
 import dev.golem.core.world.CompatTooltipContext;
 import java.util.ArrayList;
@@ -96,7 +97,7 @@ public class ItemTransporterLinker extends CompatItem {
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide()) {
                 addTransporter(context.getItemInHand(), level, transporter);
-                player.sendSystemMessage(Component.literal("Added transporter to linker"));
+                Compat.systemMessage(player, Component.literal("Added transporter to linker"));
             }
         } else if (level.isClientSide()) {
             screenOpener.accept(TransporterInfo.from(dimensionOf(level), transporter));

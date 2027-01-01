@@ -7,6 +7,7 @@ import com.hbm.saveddata.satellites.XSatelliteRegistry;
 import com.ntmspace.orbit.Orbit;
 import com.ntmspace.orbit.OrbitalStation;
 import com.ntmspace.rocket.RocketParts;
+import dev.golem.core.world.Compat;
 import dev.golem.core.world.ItemClicks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -56,7 +57,7 @@ public final class SatelliteItems {
             var target = server.getServer().getLevel(Orbit.levelOf(station.orbiting));
             if (target == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
             Satellite.orbit(target, stack, ISatChip.getFreqS(stack), player.getX(), player.getY(), player.getZ());
-            player.sendSystemMessage(Component.translatable("chat.ntmspace.satellite.launched"));
+            Compat.systemMessage(player, Component.translatable("chat.ntmspace.satellite.launched"));
         }
         stack.shrink(1);
         return InteractionResult.SUCCESS;

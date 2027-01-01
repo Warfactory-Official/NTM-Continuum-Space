@@ -3,6 +3,7 @@ package com.ntmspace.fork;
 import com.hbm.api.data.DepositDataMaps;
 import com.hbm.items.tool.ItemOilDetector;
 import com.hbm.sound.ModSounds;
+import dev.golem.core.world.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -36,7 +37,7 @@ public class SpaceOilDetector extends ItemOilDetector {
             int y = Mth.floor(player.getY());
             int z = Mth.floor(player.getZ());
 
-            player.sendSystemMessage(reading(level, x, y, z));
+            Compat.systemMessage(player, reading(level, x, y, z));
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(), SoundSource.PLAYERS, 1.0F, 1.0F);

@@ -73,7 +73,8 @@ public final class StationLauncher implements Scenario {
         // the screen
         c.cmd("clear @s");
         c.cmd("ntmrocket drive mun 0 0");
-        c.cmd("attribute @s minecraft:player.block_interaction_range base set 6");
+        c.cmd("attribute @s " + (c.node().startsWith("1.20") || c.node().startsWith("1.21.1-") ? "minecraft:player." : "minecraft:")
+                + "block_interaction_range base set 6");
         c.teleport(core[0] + 0.5, core[1] + 2, core[2] + 1.5);
         c.waitTicks(4);
         Fixtures.interact(c, core[0], core[1] + 1, core[2]); // the inner top of the port

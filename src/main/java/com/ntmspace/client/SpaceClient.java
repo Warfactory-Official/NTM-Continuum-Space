@@ -36,10 +36,12 @@ public final class SpaceClient {
         // the recoloured sprites of this mod's autogen shapes (hbm:items/plate_cast_stainless, plate_welded_iridium,
         // wire_fine_zinc ...): on NeoForge/Forge HBM's own call ran at HBM's construction, before these materials existed
         AutogenSprites.install();
-        // This recipe-only form is outside iridium's autogen set; 1.7 draws the base art with its molten tint.
+        // Both recipe-only forms use iridium's molten tint in 1.7.
         var iridium = SpaceAlloyMaterials.IRIDIUM;
-        Sprites.remap(Sprites.Atlas.ITEMS).texture("hbm:items/plate_welded")
-               .tint(iridium.name, iridium.moltenColor).declare();
+        for (String plate : SpaceAlloyMaterials.IRIDIUM_PLATES) {
+            Sprites.remap(Sprites.Atlas.ITEMS).texture(plate)
+                    .tint(iridium.name, iridium.moltenColor).declare();
+        }
         // celestial body traits and the oxygen HUD (hbm-space perma-sync and ModEventHandlerRenderer)
         TraitSync.initClient();
         OxygenSync.initClient();

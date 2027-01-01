@@ -15,6 +15,7 @@ import com.hbm.items.machine.IItemFluidId;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.util.BobMathUtil;
 import com.ntmspace.tileentity.machine.TileEntityMachineAlkylation;
+import dev.golem.core.world.Compat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -88,7 +89,7 @@ public class MachineAlkylation extends BlockMultiblockMachine implements IEnergy
         FluidType type = ident.getType(level, core.getX(), core.getY(), core.getZ(), stack);
         alkylation.tanks[0].setTankType(type);
         alkylation.setChanged();
-        player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+        Compat.systemMessage(player, Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
                 .append(type.getDisplayName()).append(Component.literal("!")));
         return InteractionResult.SUCCESS;
     }

@@ -5,6 +5,7 @@ import com.hbm.inventory.material.MaterialShapes;
 import com.hbm.inventory.material.Mats;
 import com.hbm.inventory.material.NTMMaterial;
 import com.hbm.inventory.material.NTMMaterial.SmeltingBehavior;
+import java.util.List;
 
 /**
  * The hbm-space {@code Mats} entries its recipes need beyond {@link SpaceOreMaterials} and {@link SpaceMaterials}: the
@@ -27,6 +28,7 @@ public final class SpaceAlloyMaterials {
     public static NTMMaterial GAAS;
     public static NTMMaterial STAINLESS;
     public static NTMMaterial IRIDIUM;
+    public static final List<String> IRIDIUM_PLATES = List.of("hbm:items/plate_cast", "hbm:items/plate_welded");
     public static NTMMaterial CONGLOMERATE;
 
     private SpaceAlloyMaterials() {}

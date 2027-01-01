@@ -10,6 +10,7 @@ import com.ntmspace.orbit.Orbit;
 import com.ntmspace.orbit.OrbitalStation;
 import com.ntmspace.registry.RocketItems;
 import com.ntmspace.world.SolarSystem;
+import dev.golem.core.world.Compat;
 import dev.golem.core.world.CompatTooltipContext;
 import java.util.List;
 import java.util.function.Supplier;
@@ -242,7 +243,7 @@ public class ItemVOTVdrive extends ItemEnumMulti {
     }
 
     protected static void message(@Nullable Player player, String text) {
-        if (player != null) player.sendSystemMessage(Component.literal(text).withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
+        if (player != null) Compat.systemMessage(player, Component.literal(text).withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
     }
 
     // ---------------------------------------------------------------------------------------- tooltip

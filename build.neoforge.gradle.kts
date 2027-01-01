@@ -158,6 +158,9 @@ dependencies {
         compileOnly("mezz.jei:jei-$jei-common-api:$jeiVer")
         compileOnly("mezz.jei:jei-$jei-neoforge-api:$jeiVer")
         localRuntime("mezz.jei:jei-$jei-neoforge:$jeiVer")
+        propOrNull("deps.jei_config")?.let { localRuntime("net.mezzdev.config:mezz_config-$jei-neoforge:$it") { isTransitive = false } }
+        propOrNull("deps.jei_config_gui")?.let { localRuntime("net.mezzdev.config:mezz_config_gui-$jei-neoforge:$it") { isTransitive = false } }
+
     }
     // Pipez, dev runs only (`-Ppipez.run=true`): a real mod's energy pipe for the foreign-cable scenario
     if (propOrNull("pipez.run") == "true") propOrNull("deps.pipez")?.let { localRuntime("maven.modrinth:pipez:$it") }
@@ -187,6 +190,7 @@ val modProps = mapOf(
 
 /** The node's resource templating, shared by the mod's resources and the recipe generator's copy of them. */
 fun ProcessResources.expandModResources() {
+    if (propOrNull("pack_format_data") != null) exclude("pack.mcmeta")
     inputs.properties(modProps)
     filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(modProps) }
     exclude("fabric.mod.json", "data/$modId/forge/**", "META-INF/mods.toml")
@@ -194,6 +198,7 @@ fun ProcessResources.expandModResources() {
 
 tasks.processResources { expandModResources() }
 tasks.named<ProcessResources>("processProbeResources") {
+    if (propOrNull("pack_format_data") != null) exclude("pack.mcmeta")
     inputs.properties(modProps)
     filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(modProps) }
     exclude("fabric.mod.json", "META-INF/mods.toml")

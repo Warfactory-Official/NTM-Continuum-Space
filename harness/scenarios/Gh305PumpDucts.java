@@ -30,8 +30,8 @@ public final class Gh305PumpDucts implements Scenario {
         c.cmd("execute in " + dimension + " run tp @s " + X + ".5 " + (G + 1) + " " + (Z + 5) + ".5");
         c.waitTicks(100);
         Expect.equal(dimension, c.status().get("dimension").getAsString(), "dimension");
-        // Tekto's sand falls into a cleared space without a roof
-        c.cmd("fill " + (X - 7) + " " + (G + 9) + " " + (Z - 7) + " " + (X + 9) + " " + (G + 9) + " " + (Z + 9) + " minecraft:glass");
+        // Seal the sides against Tekto's flowing liquid and the roof against falling sand.
+        c.cmd("fill " + (X - 8) + " " + (G - 1) + " " + (Z - 8) + " " + (X + 10) + " " + (G + 9) + " " + (Z + 10) + " minecraft:glass outline");
         c.cmd("fill " + (X - 7) + " " + G + " " + (Z - 7) + " " + (X + 9) + " " + (G + 8) + " " + (Z + 9) + " minecraft:air");
         c.cmd("fill " + (X - 7) + " " + Y + " " + (Z - 7) + " " + (X + 9) + " " + (G - 1) + " " + (Z + 9) + " minecraft:dirt");
         c.waitTicks(20);

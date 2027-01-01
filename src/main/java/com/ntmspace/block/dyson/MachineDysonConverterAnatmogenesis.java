@@ -9,6 +9,7 @@ import com.hbm.items.machine.IItemFluidId;
 import com.ntmspace.tileentity.dyson.TileEntityDysonConverterAnatmogenesis;
 import com.ntmspace.trait.CBT_Atmosphere;
 import com.ntmspace.trait.CelestialTraits;
+import dev.golem.core.world.Compat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -85,7 +86,7 @@ public class MachineDysonConverterAnatmogenesis extends BlockMultiblockMachine i
         if (CelestialTraits.isGas(type)) {
             converter.fluid = type;
             converter.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            Compat.systemMessage(player, Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
         }
         return InteractionResult.SUCCESS;

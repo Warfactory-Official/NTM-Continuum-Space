@@ -4,6 +4,7 @@ import com.hbm.blocks.multiblock.BlockMultiblockMachine;
 import com.ntmspace.tileentity.machine.TileEntityDishControl;
 import com.ntmspace.tileentity.machine.TileEntityMachineStardar;
 import dev.golem.core.gui.Menus;
+import dev.golem.core.world.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -44,7 +45,7 @@ public class MachineDishControl extends BlockMultiblockMachine {
 
         // Check if a dish was not assigned
         if (!control.isLinked) {
-            player.sendSystemMessage(prefix().append(Component.literal("Dish not linked!").withStyle(ChatFormatting.RED)));
+            Compat.systemMessage(player, prefix().append(Component.literal("Dish not linked!").withStyle(ChatFormatting.RED)));
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
@@ -52,7 +53,7 @@ public class MachineDishControl extends BlockMultiblockMachine {
         BlockPos link = control.linkPosition;
         if (!(level.getBlockState(link).getBlock() instanceof MachineStardar)
                 || !(level.getBlockEntity(link) instanceof TileEntityMachineStardar stardar)) {
-            player.sendSystemMessage(prefix().append(Component.literal("Missing control target!").withStyle(ChatFormatting.RED)));
+            Compat.systemMessage(player, prefix().append(Component.literal("Missing control target!").withStyle(ChatFormatting.RED)));
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 

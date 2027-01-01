@@ -117,7 +117,8 @@ public final class Gh10StationPort implements Scenario {
     }
 
     private static void standAt(Client c, double x, double y, double z) {
-        c.cmd("attribute @s minecraft:player.block_interaction_range base set 4.5");
+        c.cmd("attribute @s " + (c.node().startsWith("1.20") || c.node().startsWith("1.21.1-") ? "minecraft:player." : "minecraft:")
+                + "block_interaction_range base set 4.5");
         c.teleport(x, y, z);
         c.waitTicks(4);
     }

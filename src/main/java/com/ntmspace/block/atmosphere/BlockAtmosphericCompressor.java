@@ -10,6 +10,7 @@ import com.hbm.util.BobMathUtil;
 import com.ntmspace.tileentity.atmosphere.TileEntityAtmosphericCompressor;
 import com.ntmspace.trait.CBT_Atmosphere;
 import com.ntmspace.trait.CelestialTraits;
+import dev.golem.core.world.Compat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -71,7 +72,7 @@ public class BlockAtmosphericCompressor extends MachineDeuteriumTower implements
         FluidType type = identifier.getType(level, pos.getX(), pos.getY(), pos.getZ(), stack);
         if (compressor.switchGas(type)) {
             compressor.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            Compat.systemMessage(player, Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
         }
         return InteractionResult.SUCCESS;

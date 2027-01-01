@@ -93,7 +93,7 @@ dependencies {
     if (jei != null && jeiVer != null) {
         "compileOnly"("mezz.jei:jei-$jei-common-api:$jeiVer")
         "compileOnly"("mezz.jei:jei-$jei-fabric-api:$jeiVer")
-        devRuntime("mezz.jei:jei-$jei-fabric:$jeiVer") { exclude(group = "net.fabricmc", module = "fabric-loader") }
+        if (propOrNull("jei.run") != "false") devRuntime("mezz.jei:jei-$jei-fabric:$jeiVer") { exclude(group = "net.fabricmc", module = "fabric-loader") }
     }
 
     // HBM's classes carry jspecify annotations; annotations only.
@@ -163,6 +163,7 @@ val modProps = mapOf(
 )
 
 tasks.processResources {
+    if (propOrNull("pack_format_data") != null) exclude("pack.mcmeta")
     inputs.properties(modProps)
     filesMatching(listOf("fabric.mod.json", "pack.mcmeta", "*.mixins.json")) { expand(modProps) }
     exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml", "META-INF/accesstransformer.cfg",
@@ -170,6 +171,7 @@ tasks.processResources {
 }
 
 tasks.named<ProcessResources>("processProbeResources") {
+    if (propOrNull("pack_format_data") != null) exclude("pack.mcmeta")
     inputs.properties(modProps)
     filesMatching(listOf("fabric.mod.json", "pack.mcmeta")) { expand(modProps) }
     exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml")

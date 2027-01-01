@@ -4,6 +4,7 @@ import com.hbm.blocks.multiblock.MultiblockSurface;
 import com.hbm.items.machine.ItemReactorSensor;
 import com.hbm.sound.ModSounds;
 import com.ntmspace.tileentity.machine.TileEntityDishControl;
+import dev.golem.core.world.Compat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -74,7 +75,7 @@ public final class StardarSensorLink {
     /** 1.7 {@code SendMessage}: {@code [<sensor name>] text}, the brackets and name dark aqua, the text green. */
     private static void message(@Nullable Player player, ItemStack stack, String text) {
         if (player == null) return;
-        player.sendSystemMessage(Component.literal("[").withStyle(ChatFormatting.DARK_AQUA)
+        Compat.systemMessage(player, Component.literal("[").withStyle(ChatFormatting.DARK_AQUA)
                 .append(Component.translatable(stack.getItem().getDescriptionId()).withStyle(ChatFormatting.DARK_AQUA))
                 .append(Component.literal("] ").withStyle(ChatFormatting.DARK_AQUA))
                 .append(Component.literal(text).withStyle(ChatFormatting.GREEN)));

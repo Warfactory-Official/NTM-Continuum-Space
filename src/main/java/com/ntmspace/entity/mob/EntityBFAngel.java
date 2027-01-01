@@ -396,7 +396,7 @@ public class EntityBFAngel extends CompatMob implements Enemy, IRadiationImmune 
             }
 
             for (Player player : server.getEntitiesOfClass(Player.class, getBoundingBox().inflate(200, 200, 200))) {
-                player.sendSystemMessage(Component.translatable("chat.hbmspace.angel.flicker").withStyle(ChatFormatting.RED));
+                Compat.systemMessage(player, Component.translatable("chat.hbmspace.angel.flicker").withStyle(ChatFormatting.RED));
             }
 
             // 1.7: CelestialBody.getBody(world).modifyTraits(new CBT_Invasion(0, 122, false)) when the body had no

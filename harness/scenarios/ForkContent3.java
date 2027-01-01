@@ -93,18 +93,19 @@ public final class ForkContent3 implements Scenario {
         int tx = x - 6, tz = z + 6;
         c.teleport(tx + 4.5, y + 2, tz + 0.5);
         c.lookAt(tx + 0.5, y + 2, tz + 0.5);
-        c.cmd("summon hbm:tnt_ntm " + (tx + 0.5) + " " + (y + 1) + " " + (tz + 0.5));
+        c.cmd("summon hbm:tnt " + (tx + 0.5) + " " + (y + 1) + " " + (tz + 0.5));
         c.waitTicks(10);
         c.screenshot("03-tnt-tumble");
         c.waitTicks(10);
         c.screenshot("04-tnt-tumble");
-        c.cmd("kill @e[type=hbm:tnt_ntm]");
+        c.cmd("kill @e[type=hbm:tnt]");
 
         // ---------------------------------------------------------------- capacitor_complex
         JsonObject cap = Fixtures.placeOnTop(c, "ntmspace:capacitor_complex", x - 3, y, z);
         System.out.println("[fork3] capacitor: " + cap);
         Expect.block(c, x - 3, y + 1, z, "ntmspace:capacitor_complex");
-        c.teleport(x - 0.5, y + 2, z + 2.5);
+        c.teleport(x - 0.5, y + 1, z + 2.5);
+        c.waitTicks(10);
         c.lookAt(x - 2.5, y + 1.5, z + 0.5);
         c.waitTicks(10);
         c.screenshot("05-capacitor-complex");

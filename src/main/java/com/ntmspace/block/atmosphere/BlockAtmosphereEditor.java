@@ -9,6 +9,7 @@ import com.ntmspace.tileentity.atmosphere.TileEntityAtmosphereEditor;
 import com.ntmspace.trait.CBT_Atmosphere;
 import com.ntmspace.trait.CelestialTraits;
 import dev.golem.core.registry.TickingBlock;
+import dev.golem.core.world.Compat;
 import dev.golem.core.world.CompatBlock;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +86,7 @@ public class BlockAtmosphereEditor extends CompatBlock implements TickingBlock, 
         FluidType type = identifier.getType(level, pos.getX(), pos.getY(), pos.getZ(), stack);
         editor.fluid = type;
         editor.setChanged();
-        player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+        Compat.systemMessage(player, Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
                 .append(type.getDisplayName()).append(Component.literal("!")));
         return InteractionResult.SUCCESS;
     }
