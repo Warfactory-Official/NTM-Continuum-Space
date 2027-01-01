@@ -3,6 +3,28 @@
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
+## 1.0.7
+
+Requires Golem Core 1.0.10 and NTM - Continuum 1.0.10. If you use GemRender, install 0.2.2 or later.
+
+### Added
+
+- Minecraft 1.21.11 support on NeoForge and Fabric.
+- Addons can register planets and moons with `CelestialBodies.register`, including their orbit, gravity, clock
+  and default traits (GitHub issue 15).
+
+### Changed
+
+- Celestial rain and thunder pause when the weather cycle gamerule is disabled. Manual weather commands still
+  work, and clearing weather without a duration uses the normal clear-weather interval (GitHub issue 14).
+- Harness scenarios declare their loader and mod requirements and share setup through the harness helpers.
+
+### Fixed
+
+- On Minecraft 1.21.11, each celestial body's sky follows its own clock.
+- On versions before 26.1, terrain stays visible at sunset on airless bodies.
+- Cast and welded iridium plates both show the molten iridium tint.
+
 ## 1.0.6
 
 Requires Golem Core 1.0.9 and NTM - Continuum 1.0.9. Use GemRender 0.2.1; older versions are refused, as
